@@ -8,9 +8,10 @@ export default {
     legal: 'Technotronics Ltd',
     since: 2009,
 
-    // The final web address (used for sitemap, share previews and Google).
-    // Demo: GitHub Pages. At launch: 'https://technotronics.mu/'
-    siteUrl: 'https://webluxe.github.io/HighTier_Technotronics/',
+    // The web address of the live site (used for the sitemap, share previews and Google).
+    siteUrl: 'https://technotronics.mu/',
+    // The same site also runs as a preview on GitHub Pages under this folder, until the domain points there.
+    previewPath: '/HighTier_Technotronics/',
 
     phones: ['5893 6333', '5290 4333', '5290 8861'],
     whatsapp: '23052904333',              // the WhatsApp button on the current site
@@ -35,6 +36,6 @@ export default {
 
     // Demo mode: WhatsApp, calls, email and forms show what would happen instead
     // of contacting the shop, and search engines are asked not to index the site.
-    // Set to false for the live site, then rebuild.
-    demo: true
+    // false = the live site: buttons contact the shop for real and Google may index it.
+    demo: false
 };

@@ -37,16 +37,34 @@
 
 <section class="blk" aria-labelledby="gm-h" id="gaming">
     <div class="wrap">
-        <div class="blk-h"><h2 id="gm-h">Gaming PCs</h2><a class="more" href="{{root}}shop.html?d=gaming&amp;s=pcs">All {{@ gamingCount}} gaming PCs {{icon:arrow}}</a></div>
+        <div class="blk-h"><h2 id="gm-h">Gaming PCs</h2><a class="more" href="{{root}}gaming.html">All {{@ gamingCount}} gaming PCs {{icon:arrow}}</a></div>
         <div class="tabs" role="tablist" aria-label="Gaming PCs by what they can play">{{@ gamingTabs}}</div>
         {{@ gamingPanels}}
     </div>
+</section>
+
+<section class="spot" aria-labelledby="spot-h">
+    <div class="wrap spot-g">{{@ spotlight}}</div>
 </section>
 
 <section class="blk" aria-labelledby="dl-h">
     <div class="wrap">
         <div class="blk-h"><h2 id="dl-h">Price drops</h2><a class="more" href="{{root}}shop.html?sort=save">See all {{@ dealCount}} {{icon:arrow}}</a></div>
         {{@ homeDeals}}
+    </div>
+</section>
+
+<section class="blk" aria-labelledby="lp-h">
+    <div class="wrap">
+        <div class="blk-h"><h2 id="lp-h">Laptops</h2><a class="more" href="{{root}}shop.html?d=laptops">All laptops {{icon:arrow}}</a></div>
+        {{@ laptopRail}}
+    </div>
+</section>
+
+<section class="blk" aria-labelledby="up-h">
+    <div class="wrap">
+        <div class="blk-h"><h2 id="up-h">Upgrade your PC</h2><a class="more" href="{{root}}shop.html?d=components">All components {{icon:arrow}}</a></div>
+        {{@ upgradeRail}}
     </div>
 </section>
 
@@ -58,5 +76,19 @@
             <a class="sv" href="{{root}}repairs.html">{{@ photo repair}}<span class="sv-t"><b>Repairs and upgrades</b><span>Screens, batteries, SSD and memory upgrades, slow machines.</span><span class="go">Open a repair ticket {{icon:arrow}}</span></span></a>
             <a class="sv" href="{{root}}business.html">{{@ photo network}}<span class="sv-t"><b>IT for business</b><span>Networks, servers, UPS, office PCs and Palladium ERP.</span><span class="go">Request a quote {{icon:arrow}}</span></span></a>
         </div>
+    </div>
+</section>
+
+<section class="blk" aria-labelledby="br-h">
+    <div class="wrap">
+        <div class="blk-h"><h2 id="br-h">Shop by brand</h2><a class="more" href="{{root}}shop.html">Every brand {{icon:arrow}}</a></div>
+        <div class="brands">{{@ brands}}</div>
+    </div>
+</section>
+
+<section class="blk" aria-labelledby="fq-h">
+    <div class="wrap faq-w">
+        <div><h2 class="faq-h" id="fq-h">Questions, answered</h2><p>Ordering, delivery, paying monthly, warranty and repairs. Anything else: ask us on WhatsApp.</p><a class="btn line sm" href="{{root}}help.html">All help topics {{icon:arrow}}</a></div>
+        <div class="faq">{{@ faqHome}}</div>
     </div>
 </section>

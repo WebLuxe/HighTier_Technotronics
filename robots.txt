@@ -1,3 +1,4 @@
-# Demo: not for search engines yet
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://technotronics.mu/sitemap.xml

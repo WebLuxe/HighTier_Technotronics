@@ -74,7 +74,8 @@ async function build() {
         const ctx = {
             root, v, page: meta.page, tab: meta.tab || meta.page, title: meta.title, ogTitle: meta.ogTitle || meta.title, description: R.esc(meta.description),
             canonical: TT.siteUrl + (meta.path ?? (meta.page === 'home' ? '' : meta.page + '.html')), ogImage: meta.ogImage || TT.siteUrl + 'assets/img/og.jpg', ogType: meta.ogType || 'website',
-            robots: TT.demo || meta.noindex ? '<meta name="robots" content="noindex">' : '', over: meta.over ? ' data-over' : '', inline: inline(!meta.noBoot), bootHtml: meta.noBoot ? '' : bootHtml, preload: meta.preload || '', jsonld: meta.jsonld || '',
+            robots: TT.demo || meta.noindex ? '<meta name="robots" content="noindex">' : '', over: meta.over ? ' data-over' : '',
+            baseScript: meta.absRoot ? `<script>(function(){var p=${JSON.stringify(TT.previewPath || '/')},b=document.createElement('base');b.href=location.pathname.indexOf(p)===0?p:${JSON.stringify(new URL(TT.siteUrl).pathname)};document.head.appendChild(b)})()</script>` : '', inline: inline(!meta.noBoot), bootHtml: meta.noBoot ? '' : bootHtml, preload: meta.preload || '', jsonld: meta.jsonld || '',
             sprite: spriteSvg, chip: R.chipMark, demo, delivery: TT.delivery, finance: TT.finance, since: TT.since, legal: TT.legal, email: TT.email,
             phone0: TT.phones[0], phone1: TT.phones[1], phones: TT.phones.join(' · '), tel0: tel(TT.phones[0]), waHello: 'https://wa.me/' + TT.whatsapp + '?text=' + encodeURIComponent('Hello Technotronics, '),
             address2: TT.address.slice(0, 2).map(R.esc).join('<br>'), year: new Date().getFullYear(), count: P.length, dealCount: deals.length,
@@ -99,7 +100,7 @@ async function build() {
         if (meta.page === 'home') meta.jsonld = storeLd;
         if (meta.raw) { R.setRoot(''); wr(f, render(body, { root: '', v, title: meta.title })); continue; }
         // 404 and offline pages can be shown at any address, so they link with absolute paths
-        wr(f, page(body, meta, meta.absRoot ? new URL(TT.siteUrl).pathname : ''));
+        wr(f, page(body, meta, ''));
         if (!meta.noindex) urls.push(meta.page === 'home' ? '' : f);
     }
 

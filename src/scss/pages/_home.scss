@@ -120,3 +120,74 @@
     @include hover { &:hover > img { transform: scale(1.04); } }
     @include below('md') { aspect-ratio: 16 / 10; }
 }
+
+// ---------------------------------------------------------------- flagship spotlight (the parts fly in around the case)
+.spot {
+    margin-top: clamp(44px, 5vw, 76px); padding: clamp(48px, 6vw, 96px) 0; color: c('ink-text'); overflow: hidden;
+    background: radial-gradient(60% 80% at 25% 50%, rgba(23, 200, 233, .16), transparent 70%), c('ink');
+    content-visibility: auto; contain-intrinsic-size: auto 760px;
+}
+.spot-g { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(28px, 5vw, 80px); align-items: center; @include below('md') { grid-template-columns: 1fr; } }
+.spot-art {
+    position: relative; aspect-ratio: 1; max-width: 600px; width: 100%; justify-self: center;
+    > img { position: relative; z-index: 1; width: 78%; margin: 11% auto 0; border-radius: 14px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8); transform: translateY(30px) scale(.96); opacity: 0; transition: transform 1.2s $ease, opacity .9s; }
+    &.in > img { transform: none; opacity: 1; }
+    .spot-ring {
+        position: absolute; inset: 4%; border-radius: 50%; z-index: 0;
+        background: conic-gradient(from 0deg, transparent 0 60%, rgba(23, 200, 233, .55) 75%, transparent 90%);
+        -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px)); mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+        animation: spin 9s linear infinite; opacity: .9;
+    }
+    .callout {
+        position: absolute; z-index: 2; display: grid; gap: 2px; padding: 10px 14px; border-radius: 10px;
+        background: rgba(20, 22, 25, .82); border: 1px solid rgba(255, 255, 255, .12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        font-size: 14px; font-weight: 650; white-space: nowrap; box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .8);
+        small { @include mono-label(10px); color: c('cy'); }
+        opacity: 0; transform: translate(var(--x, 0), var(--y, 20px)) scale(.92); transition: opacity .7s $ease, transform .9s $ease; transition-delay: calc(.35s + var(--d) * .14s);
+        @include below('sm') { font-size: 12.5px; padding: 8px 10px; }
+    }
+    .c1 { top: 8%; left: -2%; --x: -30px; } .c2 { top: 30%; right: -4%; --x: 30px; } .c3 { bottom: 22%; left: -4%; --x: -30px; } .c4 { bottom: 4%; right: 2%; --x: 30px; }
+    &.in .callout { opacity: 1; transform: none; }
+    @include below('sm') { .c1 { left: 0; } .c2 { right: 0; } .c3 { left: 0; } .c4 { right: 0; } }
+    @include reduced { > img, .callout { opacity: 1; transform: none; } .spot-ring { animation: none; } }
+}
+.js .spot-art[data-r] { opacity: 1; transform: none; } // the art animates its own parts
+.spot-t {
+    h2 { margin: 12px 0 0; font-stretch: 120%; font-weight: 800; font-size: clamp(2rem, 3.8vw, 3.6rem); line-height: .95; letter-spacing: -.04em; }
+    .kick { color: c('cy'); }
+    .spot-tag { margin: 12px 0 0; color: c('ink-mute'); }
+}
+.spot-specs {
+    margin: 24px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: c('ink-line'); border: 1px solid c('ink-line'); border-radius: var(--r); overflow: hidden;
+    div { background: c('ink-2'); padding: 12px 14px; }
+    dt { @include mono-label(10px); color: c('ink-mute'); }
+    dd { margin: 4px 0 0; font-size: 14px; font-weight: 600; line-height: 1.35; }
+    @include below('sm') { grid-template-columns: 1fr; }
+}
+.spot-buy { display: flex; align-items: center; gap: 16px; margin-top: 24px; b { font-stretch: 118%; font-size: clamp(28px, 3vw, 38px); letter-spacing: -.02em; } .stk { margin: 0; color: c('ink-mute'); } }
+.spot-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.spot-fin { margin: 14px 0 0; font-size: 13px; color: c('ink-mute'); }
+
+// ---------------------------------------------------------------- brands
+.brands {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; @include below('md') { grid-template-columns: repeat(4, 1fr); } @include below('sm') { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    a { display: grid; place-items: center; gap: 4px; padding: 22px 10px; background: #fff; border: 1px solid c('line'); border-radius: var(--r); text-align: center; transition: border-color .2s, transform .4s $ease;
+        b { font-stretch: 122%; font-weight: 800; font-size: clamp(15px, 1.5vw, 20px); letter-spacing: -.01em; color: #2a2c30; }
+        span { font-family: $mono; font-size: 11px; color: c('mute'); }
+        &:hover { border-color: #b3afa6; transform: translateY(-2px); b { color: c('text'); } }
+        @include below('sm') { padding: 16px 6px; } }
+}
+
+// ---------------------------------------------------------------- questions
+.faq-w { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(24px, 5vw, 80px); align-items: start; @include below('md') { grid-template-columns: 1fr; }
+    > div:first-child p { color: c('mute'); margin: 14px 0 20px; max-width: 40ch; } }
+.faq-h { margin: 0; font-stretch: 118%; font-weight: 800; font-size: clamp(1.6rem, 2.5vw, 2.3rem); line-height: 1.05; letter-spacing: -.03em; }
+.faq {
+    border-top: 1px solid c('line');
+    details { border-bottom: 1px solid c('line'); }
+    summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; cursor: pointer; &::-webkit-details-marker { display: none; } }
+    h3 { margin: 0; font-size: 16.5px; font-weight: 700; letter-spacing: -.005em; }
+    .pl { @include round-icon(32px); box-shadow: inset 0 0 0 1.5px c('line'); transition: transform .35s $ease, background .2s; }
+    details[open] .pl { transform: rotate(45deg); background: c('text'); color: #fff; box-shadow: none; }
+    .ans p { margin: 0 0 18px; color: #4a4e55; max-width: 64ch; line-height: 1.6; }
+}

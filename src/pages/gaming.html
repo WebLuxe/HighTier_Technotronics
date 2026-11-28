@@ -1,0 +1,60 @@
+<!--- {"page": "gaming", "tab": "gaming", "title": "Gaming PCs, built in Vacoas · Technotronics", "description": "Ready-built gaming PCs and complete sets from Technotronics Ltd, Vacoas, sorted by what they can play: starter, mid-range and high-end. Graphics card guide, gaming monitors, controllers and chairs.", "noBoot": true} --->
+<section class="phx gx" aria-labelledby="gx-h">
+    <div class="phx-media" aria-hidden="true">{{@ heroPhoto rig}}</div>
+    <div class="wrap">
+        <div>
+            <nav class="crumbs" aria-label="Breadcrumb"><a href="{{root}}index.html">Home</a><span>Gaming PCs</span></nav>
+            <h1 class="phx-h" id="gx-h">Built to game<em>.</em></h1>
+            <p class="lead">{{@ gamingCount}} ready-built gaming PCs and complete sets, every part from the shop's own shelves and a first boot on our bench before it leaves. Or pick every part yourself.</p>
+            <div class="ctas"><a class="btn cyan" href="#tiers">See the gaming PCs {{icon:arrow}}</a><a class="btn glass" href="{{root}}builder.html">Build your own</a></div>
+            <div class="gx-pills"><span><b>{{@ gamingCount}}</b> gaming PCs and sets</span><span><b>{{@ gxRange}}</b> graphics</span><span>from <b>{{@ gamingFrom}}</b></span></div>
+        </div>
+    </div>
+</section>
+
+<section class="blk" id="tiers" aria-labelledby="tiers-h">
+    <div class="wrap">
+        <div class="blk-h"><h2 id="tiers-h">What do you want to play?</h2><a class="more" href="{{root}}shop.html?d=gaming&amp;s=pcs">Filter by price and brand {{icon:arrow}}</a></div>
+        <div class="tabs" role="tablist" aria-label="Gaming PCs by level">{{@ gxTabs}}</div>
+        {{@ gxPanels}}
+    </div>
+</section>
+
+<section class="bench" id="bench" aria-labelledby="bench-h">
+    <div class="wrap stage">
+        <div class="art">{{@ benchArt}}</div>
+        <div class="copy">
+            <p class="kick">On the bench</p>
+            <h2 class="bench-h" id="bench-h">Watch one come together.</h2>
+            <p class="count">{{@ benchName}} · <span id="bstep">01</span>/09</p>
+            <div class="prog"><i id="bprog"></i></div>
+            <ol id="bsteps">{{@ benchSteps}}</ol>
+            <div class="done" id="bdone"><b class="num">{{@ benchPrice}}</b><a class="btn cyan sm" href="{{@ benchUrl}}">See this PC {{icon:arrow}}</a><a class="btn glass sm" href="{{root}}builder.html">Build your own</a></div>
+        </div>
+    </div>
+</section>
+
+<section class="blk" id="gpus" aria-labelledby="gpu-h">
+    <div class="wrap">
+        <div class="blk-h"><h2 id="gpu-h">Upgrading? Start with the graphics card.</h2><a class="more" href="{{root}}shop.html?d=components&amp;s=gpu">All graphics cards {{icon:arrow}}</a></div>
+        <p class="blk-lead">Every graphics card the shop lists, and the resolution it is best at. A guide, not a promise: it depends on the game and the settings.</p>
+        <div class="gpus">{{@ gxGpus}}</div>
+        <p class="note">Check the power supply before upgrading: the <a class="link" href="{{root}}builder.html">PC Builder</a> works out how many watts a build needs.</p>
+    </div>
+</section>
+
+<section class="blk" aria-labelledby="gear-h">
+    <div class="wrap">
+        <div class="blk-h"><h2 id="gear-h">Screens, controllers and seats</h2><a class="more" href="{{root}}shop.html?d=monitors">All monitors {{icon:arrow}}</a></div>
+        {{@ gxGear}}
+    </div>
+</section>
+
+<section class="blk" aria-labelledby="ask-h">
+    <div class="wrap">
+        <div class="ask">
+            <div><h2 id="ask-h">Not sure which one?</h2><p>Tell us your budget and the games you play. We'll suggest a PC from what's on the shelf.</p></div>
+            <a class="btn wa" href="{{waGaming}}" target="_blank" rel="noopener">{{icon:wa}} WhatsApp {{phone1}}</a>
+        </div>
+    </div>
+</section>

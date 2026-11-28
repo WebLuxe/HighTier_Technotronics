@@ -15,6 +15,7 @@ import home from './pages/home.js';
 import shop from './pages/shop.js';
 import product from './pages/product.js';
 import builder from './pages/builder.js';
+import gaming from './pages/gaming.js';
 import business from './pages/business.js';
 import repairs from './pages/repairs.js';
 
@@ -22,7 +23,7 @@ window.TT_APP = 1;
 const html = document.documentElement;
 const page = html.dataset.page;
 const PAGES = {
-    home, shop, product, builder, business, repairs,
+    home, shop, product, builder, gaming, business, repairs,
     404: () => { const p = $('#path'); if (p) { const path = decodeURIComponent(location.pathname); p.textContent = path.length > 44 ? '…' + path.slice(-43) : path; } }
 };
 

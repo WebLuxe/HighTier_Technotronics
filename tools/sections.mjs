@@ -21,7 +21,8 @@ export function makeSections(P, TT) {
     const subsOf = c => Object.entries(DEPT[c.d].subs || {}).filter(([k]) => k !== c.s && !VSUB[k] && count(c.d, k));
     S.catBar = ({ root }) => CATS.map(c => {
         const subs = subsOf(c);
-        const dd = subs.length ? `<div class="dd"><p class="dd-h">${esc(c.n)}</p><ul${subs.length > 5 ? ' class="two"' : ''}>${subs.map(([k, n]) => `<li><a href="${root}shop.html?d=${c.d}&amp;s=${k}">${esc(n)}<small>${count(c.d, k)}</small></a></li>`).join('')}</ul><a class="dd-all" href="${root}${catHref(c).replace('&', '&amp;')}">All ${esc(c.n)} · ${count(c.d, c.s)} ${arrow}</a></div>` : '';
+        const extra = c.href ? `<li><a href="${root}shop.html?d=${c.d}&amp;s=${c.s}">All, with filters<small>${count(c.d, c.s)}</small></a></li>` : '';
+        const dd = subs.length ? `<div class="dd"><p class="dd-h">${esc(c.n)}</p><ul${subs.length > 5 ? ' class="two"' : ''}>${extra}${subs.map(([k, n]) => `<li><a href="${root}shop.html?d=${c.d}&amp;s=${k}">${esc(n)}<small>${count(c.d, k)}</small></a></li>`).join('')}</ul><a class="dd-all" href="${root}${catHref(c).replace('&', '&amp;')}">All ${esc(c.n)} · ${count(c.d, c.s)} ${arrow}</a></div>` : '';
         return `<div class="cat${subs.length ? ' has' : ''}"><a href="${root}${catHref(c).replace('&', '&amp;')}">${esc(c.n)}${subs.length ? icon('chev') : ''}</a>${dd}</div>`;
     }).join('') + `<a class="cat-deal" href="${root}shop.html?sort=save">${icon('tag')}Price drops</a>`;
     S.catChips = ({ root }) => CATS.map(c => `<a href="${root}${catHref(c).replace('&', '&amp;')}">${esc(c.n)}</a>`).join('') + `<a class="deal" href="${root}shop.html?sort=save">Price drops</a>`;
@@ -75,6 +76,123 @@ export function makeSections(P, TT) {
     S.homeDeals = () => rail(deals.slice(0, 10), 'r-deals', { showSave: 1 });
     S.dealCount = () => deals.length;
     S.dealMax = () => off(deals[0]);
+    // ---- home: flagship spotlight, more rows, brands, questions
+    const flagship = pre('gamemax-n90-white-black-edition-gaming-tower') || gamingPCs[0];
+    const short = v => v.replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+@\s*\d+\s*MHz/i, '').trim();
+    S.spotlight = ({ root }) => {
+        const f = flagship; const sp = k => short(spec(f, k));
+        const call = [['Processor', sp('Processor')], ['Graphics', (gpuOf(f) || sp('Graphics')) + (/16GB/.test(spec(f, 'Graphics')) ? ' 16GB' : '')], ['Memory', sp('Memory').replace(/Apacer\s*/i, '')], ['Storage', sp('Storage')]].filter(r => r[1]);
+        const rows = (f.specs || []).filter(r => ['Processor', 'Graphics', 'Memory', 'Storage', 'Motherboard', 'Cooling', 'Power supply', 'Case'].includes(r[0]));
+        return `<div class="spot-art" data-r>
+                <div class="spot-ring" aria-hidden="true"></div>
+                <img src="${imgSrc(f.photo)}" alt="${esc(f.name)}" width="720" height="720" loading="lazy" decoding="async">
+                ${call.map(([k, v], i) => `<span class="callout c${i + 1}" style="--d:${i}" aria-hidden="true"><small>${k}</small>${esc(v)}</span>`).join('')}
+            </div>
+            <div class="spot-t">
+                <p class="kick">Flagship build · on the shelf</p>
+                <h2 id="spot-h">${esc(f.name.replace(/ Gaming Tower$/, ''))}</h2>
+                ${f.tag ? `<p class="spot-tag">${esc(f.tag)}</p>` : ''}
+                <dl class="spot-specs">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+                <div class="spot-buy"><b class="num">${rs(f.price)}</b>${STOCK[f.stock] ? `<span class="stk ${f.stock}"><i></i>${STOCK[f.stock][0]}</span>` : ''}</div>
+                <div class="spot-cta"><button class="btn cyan" type="button" data-add="${esc(f.id)}">${icon('bag')} Add to cart</button><a class="btn glass" href="${purl(f)}">See every part ${arrow}</a></div>
+                <p class="spot-fin">${esc(TT.finance)}.</p>
+            </div>`;
+    };
+    S.laptopRail = () => rail(P.filter(p => p.dept === 'laptops').sort((a, b) => shelfFirst(a, b) || a.price - b.price).slice(0, 10), 'r-laptops');
+    S.upgradeRail = () => {
+        const pick = sub => P.filter(p => p.dept === 'components' && p.sub === sub && p.stock !== 'order').sort((a, b) => b.price - a.price);
+        const mix = []; const lanes = ['gpu', 'cpu', 'ram', 'storage', 'psu', 'motherboard'].map(pick);
+        for (let i = 0; mix.length < 12 && i < 6; i++) lanes.forEach(l => { if (l[i] && mix.length < 12) mix.push(l[i]); });
+        return rail(mix, 'r-upgrade');
+    };
+    S.brands = ({ root }) => {
+        const bc = {}; P.forEach(p => { if (p.brand) bc[p.brand] = (bc[p.brand] || 0) + 1; });
+        return Object.entries(bc).sort((a, b) => b[1] - a[1]).slice(0, 12)
+            .map(([n, c]) => `<a href="${root}shop.html?b=${encodeURIComponent(n)}"><b>${esc(n)}</b><span>${c} products</span></a>`).join('');
+    };
+    // questions: only what the shop states (site, listings, posts). Anything not confirmed says "ask us".
+    const FAQ = [
+        ['order', 'How do I order?', `Add products to the cart and send the order on WhatsApp (${TT.phones[1]}), or call ${TT.phones[0]}. We confirm stock, delivery and payment with you before anything is charged. You can also come to the counter at Vacoas Square Mall.`],
+        ['order', 'What does "Order in" mean?', 'The product is not on the shelf today. We order it in for you: ask us on WhatsApp how long it takes for that item.'],
+        ['delivery', 'Do you deliver?', `Yes. ${TT.delivery}. For smaller orders, ask us about the delivery cost to your area.`],
+        ['delivery', 'Can I collect in the shop?', 'Yes. Collect at Vacoas Square Mall, Quinze Canton, during opening hours: Monday to Saturday 10:30 to 19:30, Sunday 10:30 to 15:00.'],
+        ['pay', 'Can I pay monthly?', `Yes. ${TT.finance}. Choose the laptop, PC or set, then ask at the counter or on WhatsApp: we tell you what the finance company needs, they approve the plan, and you take it home.`],
+        ['pay', 'Do the prices on the website match the shop?', 'Yes. Every price on this website is the price you pay at the counter, in Mauritian rupees. Where a product was cheaper than before, the old price is shown crossed out.'],
+        ['warranty', 'Is there a warranty?', 'When a product comes with a warranty, its page says so. For everything else, ask us before you buy and we tell you exactly what applies to that product.'],
+        ['build', 'Can you build a PC for me?', 'Yes. Pick the parts in the PC Builder: it checks that they fit together, and you send the list to us on WhatsApp. We confirm stock and price, then put it together in the workshop. Or tell us your budget and we suggest a build.'],
+        ['repair', 'Do you repair laptops and PCs?', 'Yes, in our Vacoas workshop: screens, keyboards, batteries, charging ports, overheating and slow machines, plus SSD and memory upgrades. Open a ticket online or bring it in; we find the fault and send you the price before any work starts.'],
+        ['business', 'Do you work with businesses?', 'Yes: networks and WiFi, servers, UPS, office PCs and printers, plus Palladium ERP and accounting services. Send a request from the business page and we reply with a quote.']
+    ];
+    const faqItem = ([, q, a], i, open) => `<details${open && !i ? ' open' : ''}><summary><h3>${esc(q)}</h3><span class="pl">${icon('plus')}</span></summary><div class="ans"><p>${esc(a)}</p></div></details>`;
+    S.faqHome = () => [0, 2, 4, 6, 7, 8].map(i => FAQ[i]).map((f, i) => faqItem(f, i, true)).join('');
+    const HELP = [['order', 'Ordering'], ['delivery', 'Delivery and collection'], ['pay', 'Paying'], ['warranty', 'Warranty'], ['build', 'PC builds'], ['repair', 'Repairs'], ['business', 'Business']];
+    S.helpNav = () => HELP.map(([k, n]) => `<a href="#${k}">${n}</a>`).join('');
+    S.helpBody = () => HELP.map(([k, n]) => `<section class="help-s" id="${k}" aria-labelledby="h-${k}"><h2 id="h-${k}">${n}</h2><div class="faq">${FAQ.filter(f => f[0] === k).map((f, i) => faqItem(f, i, false)).join('')}</div></section>`).join('');
+    S.helpLd = () => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([, q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }).replace(/</g, '\\u003c')}</script>`;
+
+    // ---- gaming page
+    const GPU_ORDER = ['3050', 'A750', '5060', '4060 Ti', '5060 Ti', '9060 XT', '7900 GRE', '7900 XT', '5070', '9070', '5080', '5090'];
+    S.gxRange = () => {
+        const idx = gamingPCs.filter(p => p.stock !== 'order').map(p => { const g = gpuOf(p); let k = -1; GPU_ORDER.forEach((n, i) => { if (g.includes(n)) k = i; }); return k; }).filter(k => k >= 0);
+        const brand = n => /^\d{4}( Ti)?$/.test(n) ? 'RTX ' + n : /^A\d/.test(n) ? 'Arc ' + n : 'RX ' + n;
+        return `${brand(GPU_ORDER[Math.min(...idx)])} → ${GPU_ORDER[Math.max(...idx)]}`;
+    };
+    const GTIERS = [
+        ['all', 'All gaming PCs', '', ''],
+        ['starter', 'Starter', '1080p and esports', 'Fortnite, Valorant, CS2 and GTA V at 1080p. A good first gaming PC, and an easy one to upgrade later.'],
+        ['mid', 'Mid-range', '1080p ultra and 1440p', 'The sweet spot: high settings at 1080p, smooth 1440p in most games, ray tracing in many.'],
+        ['high', 'High-end', '1440p ultra and 4K', 'Top graphics cards and processors for 1440p at high refresh rates and 4K, streaming and creative work.']
+    ];
+    const tierList = k => gamingPCs.filter(p => k === 'all' || tierOf(p) === k).sort((a, b) => shelfFirst(a, b) || a.price - b.price);
+    S.gxTabs = () => GTIERS.map(([k, n, t], i) => `<button type="button" role="tab" id="gt-${k}" aria-controls="gp-${k}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''} data-tier="${k}">${n} <small>${k === 'all' ? gamingPCs.length : tierList(k).length}</small></button>`).join('');
+    S.gxPanels = () => GTIERS.map(([k, n, target, desc], i) => {
+        const list = tierList(k);
+        const gpus = [...new Set(list.map(gpuOf).filter(Boolean))];
+        const head = k === 'all' ? '' : `<div class="tier-head"><div><h3>${esc(target.charAt(0).toUpperCase() + target.slice(1))}</h3><p>${desc}</p><div class="gpu-chips">${gpus.map(g => `<span>${esc(g)}</span>`).join('')}</div></div><div class="from">${list.length} PCs from<b class="num">${rs(list[0].price)}</b></div></div>`;
+        return i ? `<div class="gpan" role="tabpanel" id="gp-${k}" aria-labelledby="gt-${k}" hidden data-ids="${list.map(p => p.id).join(',')}">${head}<div class="grid"></div></div>`
+            : `<div class="gpan" role="tabpanel" id="gp-${k}" aria-labelledby="gt-${k}">${head}<div class="grid">${list.map((p, j) => card(p, { r: 1, i: j % 4, eager: j < 4 })).join('')}</div></div>`;
+    }).join('');
+    const bench = pre('thermaltake-steel-shadow-gaming-tower') || gamingPCs[0];
+    S.benchSteps = () => {
+        const v = k => esc(spec(bench, k));
+        const steps = [['Case', v('Case') || 'Thermaltake Steel Shadow'], ['Motherboard', v('Motherboard')], ['Processor', v('Processor')], ['CPU cooler', v('Cooling')], ['Memory', v('Memory')], ['Graphics card', v('Graphics')], ['Storage', v('Storage')], ['Power supply', v('Power supply')], ['Power on', 'Lights, fans and a first boot on our bench']];
+        return steps.map(([k, val], i) => `<li data-step="${i}" data-n="${String(i + 1).padStart(2, '0')}"><b>${k}</b><small>${val}</small></li>`).join('');
+    };
+    S.benchPrice = () => rs(bench.price);
+    S.benchUrl = () => purl(bench);
+    S.benchName = () => esc(bench.name);
+    S.benchArt = () => `<svg viewBox="0 0 420 500" role="img" aria-label="A gaming PC being assembled, part by part" fill="none" stroke="#e3e5e7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <g class="part" data-step="0" style="--dy:40px"><rect x="40" y="20" width="340" height="460" rx="18"/><rect x="54" y="34" width="312" height="432" rx="10" stroke="#3a3e44"/><path d="M60 470v8M360 470v8" stroke="#3a3e44"/></g>
+        <g class="part" data-step="1" style="--dx:-60px;--dy:0"><rect x="74" y="56" width="214" height="276" rx="5" stroke="#9ba1a9"/><path d="M90 300h60M90 310h40M252 72v80M262 72v80" stroke="#5d626a"/><rect x="230" y="270" width="36" height="36" rx="3" stroke="#5d626a"/><rect x="90" y="72" width="30" height="58" rx="2" stroke="#5d626a"/></g>
+        <g class="part" data-step="2" style="--dy:-50px"><rect x="150" y="112" width="44" height="44" rx="3"/><rect x="158" y="120" width="28" height="28" rx="2" stroke="#17c8e9"/></g>
+        <g class="part" data-step="3" style="--dy:-70px"><rect x="128" y="88" width="88" height="92" rx="5"/><path d="M128 100h88M128 110h88M128 120h88M128 130h88M128 140h88M128 150h88M128 160h88M128 170h88" stroke="#3a3e44"/><circle cx="172" cy="134" r="34" stroke="#17c8e9"/><circle cx="172" cy="134" r="8"/></g>
+        <g class="part" data-step="4" style="--dx:40px;--dy:-40px"><rect x="232" y="78" width="9" height="104" rx="2"/><rect x="247" y="78" width="9" height="104" rx="2"/><path d="M232 74h9M247 74h9" stroke="#17c8e9" stroke-width="2.4"/></g>
+        <g class="part" data-step="5" style="--dx:-80px;--dy:20px"><rect x="80" y="226" width="234" height="52" rx="7"/><circle cx="128" cy="252" r="19" stroke="#17c8e9"/><circle cx="182" cy="252" r="19" stroke="#17c8e9"/><circle cx="236" cy="252" r="19" stroke="#17c8e9"/><circle cx="128" cy="252" r="4"/><circle cx="182" cy="252" r="4"/><circle cx="236" cy="252" r="4"/><path d="M284 236h20M284 268h20" stroke="#5d626a"/></g>
+        <g class="part" data-step="6" style="--dx:-40px;--dy:0"><rect x="150" y="196" width="64" height="12" rx="2" stroke="#17c8e9"/><path d="M162 202h20" stroke="#5d626a"/></g>
+        <g class="part" data-step="7" style="--dy:60px"><rect x="62" y="372" width="296" height="84" rx="8"/><circle cx="128" cy="414" r="26" stroke="#5d626a"/><circle cx="128" cy="414" r="16" stroke="#17c8e9"/><path d="M196 400h120M196 414h90M196 428h110" stroke="#3a3e44"/></g>
+        <g class="part" data-step="8" style="--dx:50px;--dy:0"><circle cx="342" cy="96" r="20"/><circle cx="342" cy="170" r="20"/><circle cx="342" cy="244" r="20"/><circle cx="342" cy="96" r="5"/><circle cx="342" cy="170" r="5"/><circle cx="342" cy="244" r="5"/></g>
+        <g class="rgb glowfx" data-step="8" stroke="#17c8e9" stroke-width="2.2"><circle cx="342" cy="96" r="14.5"/><circle cx="342" cy="170" r="14.5"/><circle cx="342" cy="244" r="14.5"/><path d="M74 344h214"/><path d="M80 282h234" stroke-opacity=".6"/></g>
+    </svg>`;
+    const GPU_RES = [[/5080|9070 XT|7900 XT\b/i, 3], [/5070|9070 GRE|7900 GRE|9060 XT/i, 2], [/5060 Ti|4060 Ti|5060/i, 2], [/.*/, 1]];
+    S.gxGpus = () => {
+        const g = P.filter(p => p.dept === 'components' && p.sub === 'gpu').sort((a, b) => b.price - a.price);
+        const head = `<div class="row th" aria-hidden="true"><span></span><span>Graphics card</span><span class="vr">Memory</span><span>Best at (a guide)</span><span>Price</span><span></span></div>`;
+        return head + g.map(p => {
+            const lvl = GPU_RES.find(([re]) => re.test(p.name + ' ' + (p.code || '')))[1];
+            const vr = (p.key || '').split(' · ')[0];
+            return `<div class="row"><span class="pic mini-plate">${p.photo ? `<img src="${imgSrc(p.photo, true)}" alt="">` : plate(p)}</span>
+                <span class="nm"><b>${esc(p.code || p.name)}</b><small>${esc(p.brand || '')} · ${STOCK[p.stock][0]}</small></span><span class="vr mono">${esc(vr)}</span>
+                <span class="res">${['1080p', '1440p', '4K'].map((r, i) => `<span class="${i < lvl ? 'y' : ''}">${r}</span>`).join('')}</span>
+                <span class="p">${rs(p.price)}</span><button class="add" type="button" data-add="${esc(p.id)}" aria-label="Add ${esc(p.name)} to cart">${icon('plus')}</button>
+                <a class="stretch" href="${purl(p)}" aria-label="${esc(p.name)}"></a></div>`;
+        }).join('');
+    };
+    S.gxGear = () => {
+        const mon = P.filter(p => p.dept === 'monitors' && /1[4-9]\dHz|2\d\dHz/.test(p.tag || '')).sort((a, b) => a.price - b.price);
+        const gear = P.filter(p => p.dept === 'gaming' && (p.sub === 'consoles' || p.sub === 'chairs'));
+        const audio = P.filter(p => p.dept === 'accessories' && /gaming|rog|deathadder|vertux/i.test(p.name));
+        return rail([...mon, ...gear, ...audio], 'gear');
+    };
     const SVC = [
         ['Laptop and PC repairs', 'Screens, keyboards, batteries, charging ports, overheating and slow machines, plus SSD and memory upgrades. Bring it in or open a ticket first so we know what to expect.'],
         ['Hydrogel screen protection', 'Self-healing hydrogel film cut to fit the screen of your phone, tablet or laptop.'],

@@ -31,7 +31,7 @@ export const VSUB = { pcs: ['towers', 'sets'] };
 export const subOk = (p, s) => !s || p.sub === s || (VSUB[s] || []).includes(p.sub);
 // the store's main categories, in the order shoppers look for them (header, menu, home page)
 export const CATS = [
-    { n: 'Gaming PCs', d: 'gaming', s: 'pcs', icon: 'tower' },
+    { n: 'Gaming PCs', d: 'gaming', s: 'pcs', icon: 'tower', href: 'gaming.html' },
     { n: 'Laptops', d: 'laptops', icon: 'laptop' },
     { n: 'Components', d: 'components', icon: 'gpu' },
     { n: 'Monitors', d: 'monitors', icon: 'monitor' },
@@ -42,7 +42,7 @@ export const CATS = [
     { n: 'Printers', d: 'printers', icon: 'printer' },
     { n: 'Renewed', d: 'renewed', icon: 'desktop' }
 ];
-export const catHref = c => `shop.html?d=${c.d}${c.s ? '&s=' + c.s : ''}`;
+export const catHref = c => c.href || `shop.html?d=${c.d}${c.s ? '&s=' + c.s : ''}`;
 // the chip row on the shop: the main categories, or the sub-departments of the one you are in
 export function chips(d, s, count) {
     const chip = (dd, ss, label, n, on) => `<button type="button" data-d="${dd}" data-s="${ss}"${on ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"'}>${esc(label)}${n != null ? ` <small>${n}</small>` : ''}</button>`;

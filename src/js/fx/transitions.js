@@ -7,8 +7,8 @@ import { $, $$, on, ss, reduced, BYID } from '../core.js';
 import { esc, DEPT } from '../render.js';
 
 export const VT = 'onpagereveal' in window && !!(window.CSS && CSS.supports('view-transition-name: none'));
-const ORDER = ['home', 'shop', 'product', 'builder', 'repairs', 'business', 'visit', '404', 'offline'];
-const NAMES = { home: 'Home', shop: 'Shop', business: 'Business', builder: 'Build a PC', repairs: 'Repairs', visit: 'Visit', product: 'Product' };
+const ORDER = ['home', 'gaming', 'shop', 'product', 'builder', 'repairs', 'business', 'help', 'visit', '404', 'offline'];
+const NAMES = { home: 'Home', gaming: 'Gaming PCs', shop: 'Shop', business: 'Business', builder: 'Build a PC', repairs: 'Repairs', help: 'Help', visit: 'Visit', product: 'Product' };
 const keyOf = u => { if (/\/products\//.test(u.pathname)) return 'product'; const f = u.pathname.split('/').pop() || 'index.html'; return f === 'index.html' ? 'home' : f.replace(/\.html$/, ''); };
 const here = keyOf(location);
 const dir = (a, b) => { const x = ORDER.indexOf(a), y = ORDER.indexOf(b); return y > x ? 'forward' : y < x ? 'back' : 'same'; };

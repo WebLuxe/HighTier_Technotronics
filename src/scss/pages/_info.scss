@@ -32,3 +32,14 @@
     .lead { margin: 18px auto 30px; }
     .acts { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 }
+
+// ---------------------------------------------------------------- help page
+.help { display: grid; grid-template-columns: 260px 1fr; gap: clamp(24px, 4vw, 64px); padding-top: 34px; padding-bottom: 90px; align-items: start; @include below('md') { grid-template-columns: 1fr; } }
+.help-nav {
+    position: sticky; top: calc(var(--head) + 16px); display: grid; gap: 2px;
+    .m-h { @include mono-label(11px); color: c('mute'); margin: 0 0 8px; }
+    > a { padding: 9px 12px; border-radius: 6px; font-weight: 600; font-size: 15px; &:hover { background: #fff; } }
+    @include below('md') { position: static; grid-template-columns: 1fr 1fr; .m-h, .help-ask { grid-column: 1 / -1; } }
+}
+.help-ask { display: grid; gap: 8px; margin-top: 18px; padding: 16px; background: #fff; border: 1px solid c('line'); border-radius: var(--r); b { font-size: 15px; } span { font-size: 13px; color: c('mute'); } }
+.help-s { scroll-margin-top: calc(var(--head) + 20px); & + .help-s { margin-top: 40px; } h2 { margin: 0 0 6px; font-stretch: 115%; font-weight: 800; font-size: clamp(1.4rem, 2.2vw, 1.9rem); letter-spacing: -.025em; } }
