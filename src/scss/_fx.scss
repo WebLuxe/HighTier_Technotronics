@@ -1,0 +1,81 @@
+// =============================================================================
+// Mouse effects (html.mfx is set by fx/mouse.js on desktop with a mouse, never with
+// reduced motion): cursor, glow that follows the cursor, the circuit board lighting up,
+// 3D tilt, parallax, magnetic buttons, click burst
+// =============================================================================
+@use 'abstracts' as *;
+
+// ---------------------------------------------------------------- the cursor
+.cur-dot, .cur-ring { position: fixed; left: 0; top: 0; z-index: 400; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.mfx-in .cur-dot, .mfx-in .cur-ring { opacity: 1; }
+.mfx-text .cur-dot, .mfx-text .cur-ring { opacity: 0; }
+.cur-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: c('cy'); box-shadow: 0 0 10px rgba(23, 200, 233, .9); }
+.cur-ring {
+    width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; display: grid; place-items: center;
+    border: 1.5px solid rgba(23, 200, 233, .75); background: rgba(23, 200, 233, 0);
+    transition: opacity .3s, width .35s $ease, height .35s $ease, margin .35s $ease, background .3s, border-color .3s;
+    span { @include mono-label(10.5px); font-weight: 600; color: c('ink'); opacity: 0; transition: opacity .2s; }
+    &[data-k='link'] { width: 52px; height: 52px; margin: -26px 0 0 -26px; background: rgba(23, 200, 233, .14); border-color: rgba(23, 200, 233, .9); }
+    &[data-k='big'] { width: 74px; height: 74px; margin: -37px 0 0 -37px; background: c('cy'); border-color: c('cy'); box-shadow: 0 10px 30px -8px rgba(23, 200, 233, .7); span { opacity: 1; } }
+    &.press { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
+}
+// the system cursor hides where the custom one takes over (text fields keep theirs)
+.mfx.mfx-in, .mfx.mfx-in * { cursor: none !important; }
+.mfx.mfx-in :is(input, textarea, select, [contenteditable='true']) { cursor: text !important; }
+.mfx.mfx-in select { cursor: pointer !important; }
+.cur-burst {
+    position: fixed; z-index: 399; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; pointer-events: none;
+    border: 2px solid c('cy'); animation: burst .6s $ease forwards;
+}
+@keyframes burst { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.9); opacity: 0; } }
+
+// ---------------------------------------------------------------- glow that follows the cursor inside cards and tiles
+.mfx {
+    .pc, .cat-t, .brands a, .usp .wrap > div, .hb-side, .sv, .tier-head, .gpus .row, .help-ask { position: relative; }
+    :is(.pc, .cat-t, .brands a, .usp .wrap > div, .hb-side, .sv, .tier-head, .gpus .row, .help-ask)::after {
+        content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit;
+        background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 50%), rgba(23, 200, 233, .16), transparent 65%);
+        opacity: 0; transition: opacity .35s;
+    }
+    :is(.pc, .cat-t, .brands a, .usp .wrap > div, .hb-side, .sv, .tier-head, .gpus .row, .help-ask):hover::after { opacity: 1; }
+    // tilting things move smoothly between frames
+    :is(.pc, .cat-t, .sv, .brands a, .hb-side) { transition: transform .35s $ease, box-shadow .5s $ease, border-color .3s; will-change: transform; }
+    :is(.pc, .cat-t, .sv, .brands a):hover { box-shadow: 0 30px 50px -28px rgba(0, 0, 0, .45), 0 0 0 1px rgba(23, 200, 233, .35); }
+    // inside a tilting tile, the drawing floats a little further than the tile
+    .cat-t:hover .ci { transform: translate(calc(var(--px, 0) * 10px), calc(var(--py, 0) * 10px)) scale(1.05); }
+    .pc:hover .pc-img img, .pc:hover .plate .pl-i { transform: translate(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 8px)) scale(1.05); }
+}
+
+// ---------------------------------------------------------------- the circuit board lights up around the cursor (dark sections)
+.mfx :is(.ph, .ft, .gz, .brz) { position: relative; isolation: isolate; }
+.mfx :is(.ph, .ft, .gz, .brz)::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: url('../img/tex/circuit-glow.svg') 0 0 / 360px 360px, radial-gradient(320px circle at var(--zx, -999px) var(--zy, -999px), rgba(23, 200, 233, .12), transparent 70%);
+    -webkit-mask-image: radial-gradient(230px circle at var(--zx, -999px) var(--zy, -999px), #000 0%, rgba(0, 0, 0, .45) 45%, transparent 75%);
+    mask-image: radial-gradient(230px circle at var(--zx, -999px) var(--zy, -999px), #000 0%, rgba(0, 0, 0, .45) 45%, transparent 75%);
+    opacity: 0; transition: opacity .5s;
+}
+.mfx :is(.ph, .ft, .gz, .brz).zon::before { opacity: 1; }
+
+// ---------------------------------------------------------------- hero: the photo moves against the cursor, a light follows it
+.mfx .hb-main {
+    .hb-media { transform: translate3d(calc(var(--hpx, 0) * -16px), calc(var(--hpy, 0) * -12px), 0) scale(1.05); transition: transform .8s $ease; }
+    .hb-t { position: relative; z-index: 1; }
+    &::before {
+        content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; mix-blend-mode: screen;
+        background: radial-gradient(420px circle at var(--hx, 50%) var(--hy, 50%), rgba(23, 200, 233, .42), rgba(23, 200, 233, .1) 40%, transparent 65%);
+        opacity: 0; transition: opacity .5s;
+    }
+    &.lit::before { opacity: 1; }
+}
+
+// ---------------------------------------------------------------- the flagship: tilt and depth
+.mfx .spot-art {
+    transition: transform .5s $ease;
+    &.in:hover > img { transform: translate(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -14px)); transition: transform .4s $ease, opacity .9s; }
+    &.in:hover .callout { transform: translate(calc(var(--px, 0) * 22px), calc(var(--py, 0) * 22px)); transition: transform .4s $ease, opacity .7s; transition-delay: 0s; }
+    &.in:hover .spot-ring { animation-duration: 3.5s; }
+}
+
+// ---------------------------------------------------------------- magnetic buttons move smoothly
+.mfx :is(.hb-cta .btn, .phx .ctas .btn, .spot-cta .btn, .ask .btn, .cartb, .blk-h .more, .hd-svc a) { transition: transform .3s $ease, background .25s, box-shadow .25s, color .25s; }

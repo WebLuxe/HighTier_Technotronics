@@ -46,6 +46,11 @@ On every page: the store header, search (press `/` or Ctrl K), the cart drawer t
 
 ## Intro, transitions and motion
 
+- **Mouse effects** (desktop with a mouse; off on phones and for reduced motion), in `src/js/fx/mouse.js` and `src/scss/_fx.scss`:
+  - a cyan cursor: a dot with a ring that trails it, grows over links and buttons, says **"View"** on products and **"Zoom"** on product photos, and bursts on click (text fields keep the normal cursor);
+  - the **circuit board lights up** under the cursor in the dark areas (page headers, the gaming zone, brands, footer);
+  - product cards, category tiles, brand tiles and service cards **tilt in 3D** towards the cursor with a glow that follows it, and their pictures float a little further;
+  - the hero photo moves against the cursor while a light follows it; the flagship PC tilts and its part callouts drift in depth; the main buttons are magnetic.
 - **On the bench** (gaming page): a line drawing of a gaming PC assembles part by part as you scroll (case, motherboard, processor, cooler, memory, graphics card, storage, power supply, then the fans light up), with the real parts of a real PC from the shop listed alongside, and its price at the end.
 - **Flagship spotlight** (home): the case rises into view, a light ring turns behind it, and its processor, graphics card, memory and storage fly in around it.
 - **Opening screen** (first visit, home page only, about a second): the TECHNOTRONICS wordmark fills with light as the page loads, then the screen lifts away and the hero photo settles while the headline rises line by line and the side panels follow. It is part of the HTML, so it shows at once; a tap or any key skips it.

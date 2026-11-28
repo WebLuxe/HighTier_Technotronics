@@ -113,8 +113,8 @@
 .rail-w { position: relative; }
 .rail {
     display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 22%); gap: 14px;
-    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scroll-padding-inline: var(--gut);
-    padding: 4px var(--gut) 24px; margin: 0 calc(var(--gut) * -1); scrollbar-width: none; cursor: grab;
+    overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scroll-padding-inline: var(--gut);
+    padding: 12px var(--gut) 24px; margin: -8px calc(var(--gut) * -1) 0; scrollbar-width: none; cursor: grab;
     &::-webkit-scrollbar { display: none; }
     &.drag { cursor: grabbing; scroll-snap-type: none; a { pointer-events: none; } }
     > * { scroll-snap-align: start; }
