@@ -14,102 +14,40 @@ export function makeSections(P, TT) {
     const tel = n => 'tel:+230' + String(n).replace(/\D/g, '');
     const wa = text => 'https://wa.me/' + TT.whatsapp + (text ? '?text=' + encodeURIComponent(text) : '');
     const arrow = icon('arrow');
-    const spec = (p, k) => (p.specs || []).find(r => r[0] === k)?.[1] || '';
-    const gpuOf = p => {
-        const t = [spec(p, 'Graphics'), p.tag || '', p.name].join(' · ');
-        const m = t.match(/RTX\s?\d{4}(\s?Ti)?|RX\s?\d{4}(\s?(XTX|XT|GRE))?|Arc\s?[AB]\d{3}/i);
-        if (m) return m[0].replace(/\s+/g, ' ').replace(/ti$/i, 'Ti');
-        return /\d{4}G\b/.test(spec(p, 'Processor') + ' ' + (p.tag || '')) ? 'Built-in Radeon' : '';
-    };
-    const tierOf = p => { const g = gpuOf(p); return /5080|5070|7900|9070/.test(g) ? 'high' : /5060|4060|9060/.test(g) ? 'mid' : 'starter'; };
-    const gamingPCs = P.filter(p => p.dept === 'gaming' && (p.sub === 'towers' || p.sub === 'sets'));
-
     const S = {};
 
     /* ------------------------------------------------------------- chrome */
-    S.mega = ({ root }) => {
-        const col = (t, items) => `<div><p class="mh">${t}</p><ul>${items.map(([h, n, c, cls]) => `<li><a href="${root}${h}"${cls ? ` class="${cls}"` : ''}>${n}<small>${c}</small></a></li>`).join('')}</ul></div>`;
-        const feat = pre('gamemax-n90-white-black-edition-gaming-tower');
-        return `<div class="mega" id="mega"><div class="wrap">
-            ${col('Computers', [['shop.html?d=laptops', 'Laptops', count('laptops')], ['gaming.html', 'Gaming PCs', gamingPCs.length], ['shop.html?d=desktops', 'Desktops & sets', count('desktops')], ['shop.html?d=renewed', 'Renewed', count('renewed')], ['shop.html?d=monitors', 'Monitors', count('monitors')]])}
-            ${col('Components', Object.entries(DEPT.components.subs).map(([k, n]) => [`shop.html?d=components&amp;s=${k}`, n, count('components', k)]))}
-            ${col('Everything else', [['deals.html', 'Price drops', deals.length, 'hot'], ['shop.html?d=accessories', 'Accessories', count('accessories')], ['shop.html?d=networking', 'Networking', count('networking')], ['shop.html?d=power', 'Power & UPS', count('power')], ['shop.html?d=printers', 'Printers', count('printers')], ['shop.html', 'Everything', P.length]])}
-            ${feat ? `<a class="feat" href="${purl(feat)}"><span class="eyebrow">Flagship build</span><img src="${imgSrc(feat.photo, true)}" alt="" loading="lazy" width="380" height="238"><b>${esc(feat.name)}</b><small>${rs(feat.price)} · ${esc(feat.tag || '')}</small></a>` : ''}
-        </div></div>`;
-    };
-    S.navLinks = ({ root, page }) => [['gaming', 'gaming.html', 'Gaming'], ['business', 'business.html', 'Business'], ['builder', 'builder.html', 'PC Builder'], ['repairs', 'repairs.html', 'Repairs'], ['visit', 'visit.html', 'Visit']]
-        .map(([k, h, n]) => `<a href="${root}${h}"${page === k ? ' aria-current="page"' : ''}>${n}</a>`).join('');
-    S.footerShop = ({ root }) => DEPTS.slice(0, 7).map(d => `<li><a href="${root}shop.html?d=${d.k}">${d.n}</a></li>`).join('') + `<li><a href="${root}deals.html">Price drops</a></li>`;
+    const NAV = [['shop', 'shop.html', 'Shop'], ['builder', 'builder.html', 'Build a PC'], ['repairs', 'repairs.html', 'Repairs'], ['business', 'business.html', 'Business'], ['visit', 'visit.html', 'Visit']];
+    S.navLinks = ({ root, tab }) => NAV.map(([k, h, n]) => `<a href="${root}${h}"${tab === k ? ' aria-current="page"' : ''}>${n}</a>`).join('');
+    S.menuLinks = ({ root, tab }) => [['home', 'index.html', 'Home'], ...NAV].map(([k, h, n], i) => `<a href="${root}${h}"${tab === k ? ' aria-current="page"' : ''} style="--i:${i}"><small>${String(i + 1).padStart(2, '0')}</small><span>${n}</span></a>`).join('');
+    const DEPT_LINKS = [['shop.html?d=laptops', 'Laptops'], ['shop.html?d=gaming', 'Gaming PCs'], ['shop.html?d=components', 'Components'], ['shop.html?d=desktops', 'Desktops'], ['shop.html?d=monitors', 'Monitors'], ['shop.html?d=networking', 'Networking'], ['shop.html?d=accessories', 'Accessories'], ['shop.html?sort=save', 'Price drops']];
+    S.menuDepts = ({ root }) => DEPT_LINKS.map(([h, n]) => `<li><a href="${root}${h}">${n}</a></li>`).join('');
+    S.footerShop = ({ root }) => DEPT_LINKS.slice(0, 6).map(([h, n]) => `<li><a href="${root}${h}">${n}</a></li>`).join('') + `<li><a href="${root}shop.html?sort=save">Price drops</a></li>`;
     const SOC = { facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube' };
     S.footerSocial = () => { const s = Object.entries(TT.social || {}).filter(([, u]) => u); return s.length ? `<div class="soc">${s.map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${SOC[k] || esc(k)}</a>`).join('')}</div>` : ''; };
-    S.sheetDepts = ({ root }) => DEPTS.map(d => `<a href="${root}shop.html?d=${d.k}">${d.n}</a>`).join('');
 
-    /* ------------------------------------------------------------- home */
+    /* ------------------------------------------------------------- home (landing page) */
     const inStock = P.filter(p => p.stock !== 'order').length;
-    S.homeFacts = () => [[P.length, 'products listed', 'num'], [inStock, 'on the shelf today', 'num'], ['10:30', 'Mon–Sat until 19:30', 'open'], ['Rs 10k', 'free delivery from', '']]
-        .map(([b, s, k]) => `<div${k === 'open' ? ' data-open-fact' : ''}><b class="num"${k === 'num' ? ` data-count-to="${b}"` : ''}>${b}</b><span>${s}</span></div>`).join('');
-    S.homeTicker = () => {
-        const t = [`<b>${P.length}</b> products with real prices`, `<b>${inStock}</b> on the shelf today`, `<b>${deals.length}</b> price drops`, `Free island-wide delivery over <b>Rs 10,000</b>`,
-            `Pay monthly · <b>CIM Finance</b> · <b>Rogers Capital</b>`, `Laptop repairs · <b>hydrogel screen protection</b>`, `<b>Palladium ERP</b> and accounting services`, `Mon–Sat <b>10:30–19:30</b> · Sun <b>10:30–15:00</b>`, `Vacoas Square Mall · <b>since ${TT.since}</b>`]
-            .map(x => `<span>${x}</span>`).join('');
-        return t + t;
+    // responsive photo from assets/img/ph (name-<width>.webp)
+    const PH = { hero: [960, 1600, 2400], build: [960, 1800], rig: [960, 1800], repair: [800, 1400], network: [960, 1800] };
+    const photo = (root, name, { alt = '', sizes = '100vw', eager = false, cls = '' } = {}) => {
+        const w = PH[name]; const big = w[w.length - 1]; const h = name === 'repair' ? Math.round(big * 4 / 3) : Math.round(big * 2 / 3);
+        return `<img${cls ? ` class="${cls}"` : ''} src="${root}assets/img/ph/${name}-${w[1] || w[0]}.webp" srcset="${w.map(x => `${root}assets/img/ph/${name}-${x}.webp ${x}w`).join(', ')}" sizes="${sizes}" alt="${esc(alt)}" width="${big}" height="${h}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
     };
-    const slides = ['gamemax-n90-white', 'jonsbo-d41-mesh-screen', 'gamemax-time-bandit-gaming', 'frozen-warframe-360-white'].map(pre).filter(Boolean);
-    const sheetCells = p => {
-        const s = (p.specs || []).filter(r => ['Processor', 'Graphics', 'Memory', 'Storage', 'Cooling'].includes(r[0])).slice(0, 4);
-        const rows = s.length >= 4 ? s : [['Type', p.key || p.tag || ''], ['Brand', p.brand], ['Radiator', '360 mm, three ARGB fans'], ['Availability', STOCK[p.stock][0]]].filter(r => r[1]).slice(0, 4);
-        return rows.map(([k, v]) => [{ Graphics: 'GPU', Processor: 'CPU', Memory: 'RAM' }[k] || k, v.replace(/\s*\(.*?\)\s*/g, ' ').trim()]);
-    };
-    S.homeSheetData = () => JSON.stringify(slides.map(p => ({ id: p.id, name: p.name, price: rs(p.price), url: purl(p), cells: sheetCells(p) }))).replace(/</g, '\\u003c');
-    S.homeSheetImgs = () => slides.map((p, i) => `<img src="${imgSrc(p.photo)}" alt="${esc(p.name)}" width="720" height="720"${i ? ' loading="lazy"' : ' class="on" fetchpriority="high"'} decoding="async">`).join('');
-    S.homeSheetFirst = () => { const p = slides[0]; return `<div class="sh-name"><b id="sh-name">${esc(p.name)}</b><span class="pr num" id="sh-price">${rs(p.price)}</span></div><dl id="sh-specs">${sheetCells(p).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`; };
-    S.homeSheetDots = () => slides.map((p, i) => `<button type="button" aria-label="Show ${esc(p.name)}" data-i="${i}"${i ? '' : ' class="on"'}></button>`).join('');
-    S.homeSheetUrl = () => purl(slides[0]);
-    S.heroPreload = ({ root }) => `<link rel="preload" as="image" href="${root}assets/img/p/${slides[0].photo}" fetchpriority="high">`;
-    S.homeDepts = ({ root }) => {
-        const tiles = [['gaming', 'w6 ink'], ['laptops', 'w6'], ['components', 'w4'], ['desktops', 'w4'], ['monitors', 'w4'], ['accessories', ''], ['networking', ''], ['power', ''], ['printers', '']];
-        return tiles.map(([k, cls], i) => {
-            const d = DEPT[k]; const href = k === 'gaming' ? `${root}gaming.html` : `${root}shop.html?d=${k}`;
-            const vis = k === 'gaming' ? `<div class="dp-img"><img src="${root}assets/img/p/gamemax-n90-wh-0.webp" alt="" loading="lazy" width="720" height="720"></div><div class="glow"></div>` : `<div class="dp-img">${draw(d.icon)}</div>`;
-            return `<a class="dp ${cls}" href="${href}" data-r style="--i:${i % 4}"><span class="dp-n mono">${String(i + 1).padStart(2, '0')} · ${count(k)} products</span><h3>${d.n}</h3><p>${esc(d.d)}</p>${vis}<div class="dp-f"><span class="mono">From ${rs(fromPrice(k))}</span><span class="arw">${arrow}</span></div></a>`;
-        }).join('');
-    };
-    S.homeShelf = () => ['phanteks-xt-view-tower', 'asus-tuf-gaming-a16-ultimate', 'amd-ryzen-7-9800x3d', 'samsung-odyssey-g5-27', 'thermaltake-ak47-gaming-tower', 'rtx-5060-ti', 'frozen-warframe-360',
-        'hikvision-ds-ups2000', 'intel-arc-a750', 'gamemax-n90-wh', 'd-link-dgs', 'hp-smart-tank-670', 'msi-b650m-gaming-wifi', 'jonsbo-d41-mesh-white'].map(pre).filter(Boolean).map((p, i) => card(p, { r: 1, i: i % 5 })).join('');
-    S.homeDeals = () => deals.slice(0, 10).map((p, i) => card(p, { r: 1, i: i % 5, showSave: 1 })).join('');
-    S.dealCount = () => deals.length;
-    S.dealMax = () => off(deals[0]);
-    S.dealMaxRs = () => rs(Math.max(...deals.map(p => p.was - p.price)));
-    const teaser = [['CPU', 'amd-ryzen-7-9800x3d'], ['Board', 'msi-b650m-gaming-wifi'], ['Memory', 'crucial-32gb-ddr5-desktop'], ['Graphics', 'amd-radeon-rx-9070-xt-steel'], ['Storage', 'pny-cs2230-1tb'], ['Power', 'asus-rog-strix-850g'], ['Cooling', 'frozen-warframe-360-white'], ['Case', 'jonsbo-d41-mesh-white']].map(([k, id]) => [k, pre(id)]).filter(([, p]) => p);
-    S.homeSlots = () => teaser.map(([k, p]) => `<div class="slot"><span class="k">${k}</span><span class="v">${esc(p.name)}</span><span class="ok">${icon('check')}</span></div>`).join('') +
-        `<div class="sum"><span>Example build · all parts fit<br>${teaser.length} parts from the shop</span><b class="num" id="bt-total" data-total="${teaser.reduce((a, [, p]) => a + p.price, 0)}">${rs(teaser.reduce((a, [, p]) => a + p.price, 0))}</b></div>`;
-    S.homeTerm = () => [['$', 'ticket --new'], ['device', 'ASUS Vivobook 15'], ['issue', 'battery lasts an hour'], ['check', 'battery health 41%'], ['quote', 'sent on WhatsApp'], ['approved', '<i>yes</i>'], ['status', '<span class="g">ready to collect ✓</span>']]
-        .map(([k, v]) => `<span class="tl">${k === '$' ? `<i>$</i> <b>${v}</b>` : `${k.padEnd(10, '.')} <b>${v}</b>`}</span>`).join('');
-    S.homeChecks = () => ['Processor ↔ motherboard socket', 'DDR4 or DDR5 memory', 'Power supply headroom', 'Graphics output'].map(c => `<span>${icon('check')}${c}</span>`).join('');
-    const gzCard = (p, i, dark = true) => {
-        const rows = (p.specs || []).filter(r => ['Processor', 'Graphics', 'Memory', 'Storage'].includes(r[0])).map(([k, v]) => `<li><span>${{ Processor: 'CPU', Graphics: 'GPU', Memory: 'RAM', Storage: 'SSD' }[k]}</span>${esc(v)}</li>`).join('');
-        return `<article class="gz-c" data-r style="--i:${i}"><a class="im" href="${purl(p)}" aria-label="${esc(p.name)}" data-morph>${p.photo ? `<img src="${imgSrc(p.photo)}" alt="${esc(p.name)}, shown in its case" loading="lazy" width="720" height="720">` : plate(p, { dark })}</a>
-            <div class="bd"><span class="br">${esc(p.brand)} · ${STOCK[p.stock][0]}</span><h3><a href="${purl(p)}">${esc(p.name)}</a></h3><ul>${rows}</ul>
-            <div class="ft"><b class="num">${p.was ? `<s>${rs(p.was)}</s>` : ''}${rs(p.price)}</b><button class="btn cyan sm" type="button" data-add="${esc(p.id)}">${icon('plus')} Add</button></div></div></article>`;
-    };
-    S.homeGaming = () => ['phanteks-xt-view-tower', 'gamemax-vista-2-ab-gaming', 'thermaltake-ak47-gaming-tower'].map(pre).filter(Boolean).map((p, i) => gzCard(p, i)).join('');
+    S.photo = (ctx, name) => photo(ctx.root, name);
+    S.heroPhoto = (ctx, name) => photo(ctx.root, name, { eager: true });
+    S.heroImg = ({ root }) => photo(root, 'hero', { eager: true });
+    S.heroPreload = ({ root }) => `<link rel="preload" as="image" imagesrcset="${PH.hero.map(x => `${root}assets/img/ph/hero-${x}.webp ${x}w`).join(', ')}" imagesizes="100vw" fetchpriority="high">`;
+    const gamingPCs = P.filter(p => p.dept === 'gaming' && (p.sub === 'towers' || p.sub === 'sets'));
+    S.inStock = () => inStock;
     S.gamingCount = () => gamingPCs.length;
+    S.gamingFrom = () => rs(Math.min(...gamingPCs.map(p => p.price)));
     const SVC = [
         ['Laptop and PC repairs', 'Screens, keyboards, batteries, charging ports, overheating and slow machines, plus SSD and memory upgrades. Bring it in or open a ticket first so we know what to expect.'],
         ['Hydrogel screen protection', 'Self-healing hydrogel film cut to fit the screen of your phone, tablet or laptop.'],
         ['Palladium ERP system', 'Palladium business software for accounting, stock and invoicing, set up and supported for your company.'],
         ['Accounting services', 'Bookkeeping and accounting support for small businesses, from the same team.']
     ];
-    S.homeSvc = ({ root }) => SVC.map(([h, t], i) => `<details${i ? '' : ' open'}><summary><span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${h}</h3><span class="pl">${icon('plus')}</span></summary><div class="ans"><p>${t}</p><a class="link" href="${root}repairs.html">Ask about it ${arrow}</a></div></details>`).join('');
-    S.homeSteps = () => [['Open a ticket', 'Online in a minute, or at the counter.'], ['We diagnose', 'We look at it and find the fault.'], ['You approve', 'We send the price on WhatsApp first.'], ['Collect', 'We message you when it is ready.']]
-        .map(([b, t], i) => `<div><span class="n">STEP ${String(i + 1).padStart(2, '0')}</span><b>${b}</b><p>${t}</p></div>`).join('');
-    S.homeBrands = ({ root }) => {
-        const bc = {}; P.forEach(p => { if (p.brand) bc[p.brand] = (bc[p.brand] || 0) + 1; });
-        const b = Object.entries(bc).sort((a, c) => c[1] - a[1]).slice(0, 18).map(([n]) => `<a href="${root}shop.html?q=${encodeURIComponent(n)}">${esc(n)}</a>`).join('');
-        return b + b.replace(/<a /g, '<a tabindex="-1" aria-hidden="true" ');
-    };
-    S.renewedFrom = () => rs(fromPrice('renewed'));
-    S.renewedCount = () => count('renewed');
     S.vcard = () => `
         <div class="row"><span>Address</span><div>${TT.address.map(esc).join('<br>')}<br><a class="link" href="${TT.directions}" target="_blank" rel="noopener" style="margin-top:8px">Directions ${arrow}</a></div></div>
         <div class="row"><span>Hours</span><div><p class="state" data-open-long>Mon–Sat 10:30–19:30 · Sun 10:30–15:00</p>${hoursTable(TT.hours)}</div></div>
@@ -131,85 +69,8 @@ export function makeSections(P, TT) {
     S.shopGrid = () => featured(P).slice(0, 24).map((p, i) => card(p, { r: 1, i: i % 4, eager: i < 4 })).join('');
     S.shopCount = () => `<b>${P.length}</b> products · ${inStock} on the shelf`;
 
-    /* ------------------------------------------------------------- deals */
-    S.dealChips = () => {
-        const by = {}; deals.forEach(p => { by[p.dept] = (by[p.dept] || 0) + 1; });
-        return `<button type="button" class="on" data-dd="">All <small>${deals.length}</small></button>` + DEPTS.filter(d => by[d.k]).map(d => `<button type="button" data-dd="${d.k}">${d.n} <small>${by[d.k]}</small></button>`).join('');
-    };
-    S.dealGrid = () => deals.map((p, i) => card(p, { r: 1, i: i % 4, showSave: 1, bigSave: 1 })).join('');
-    S.dealTotal = () => rs(deals.reduce((a, p) => a + (p.was - p.price), 0));
-
     /* ------------------------------------------------------------- builder */
     S.builderPresets = () => '<span>Start from</span>';
-
-    /* ------------------------------------------------------------- gaming */
-    S.gxFrom = () => rs(Math.min(...gamingPCs.map(p => p.price)));
-    S.gxHeroImg = ({ root }) => `${root}assets/img/p/gamemax-n90-wh-0.webp`;
-    const flag = pre('gamemax-n90-white-black-edition-gaming-tower');
-    S.gxFlag = () => flag ? `<a class="rig-cap" href="${purl(flag)}"><span>Shown: ${esc(flag.name)}</span><b class="num">${rs(flag.price)}</b>${arrow}</a>` : '';
-    // the range of graphics cards across the ready-built PCs on the shelf, weakest to strongest
-    const GPU_ORDER = ['3050', 'A750', '5060', '4060 Ti', '5060 Ti', '9060 XT', '7900 GRE', '7900 XT', '5070', '9070', '5080', '5090'];
-    S.gxRange = () => {
-        const idx = gamingPCs.filter(p => p.stock !== 'order').map(p => { const g = gpuOf(p); let k = -1; GPU_ORDER.forEach((n, i) => { if (g.includes(n)) k = i; }); return k; }).filter(k => k >= 0);
-        const lo = GPU_ORDER[Math.min(...idx)], hi = GPU_ORDER[Math.max(...idx)];
-        const brand = n => /^\d{4}( Ti)?$/.test(n) ? 'RTX ' + n : /^A\d/.test(n) ? 'Arc ' + n : 'RX ' + n;
-        return `${brand(lo)} → ${hi.replace(/^(\d{4})$/, '$1')}`;
-    };
-    const TIERS = [
-        ['starter', 'Starter', '1080p and esports', 'Fortnite, Valorant, CS2 and GTA V at 1080p. A good first gaming PC, and an easy one to upgrade later.'],
-        ['mid', 'Mid-range', '1080p ultra and 1440p', 'The sweet spot: high settings at 1080p, smooth 1440p in most games, ray tracing in many.'],
-        ['high', 'High-end', '1440p ultra and 4K', 'Top graphics cards and processors for 1440p at high refresh rates and 4K, streaming and creative work.']
-    ];
-    S.gxTabs = () => TIERS.map(([k, n], i) => `<button type="button" role="tab" id="tab-${k}" aria-controls="panel-${k}" aria-selected="${i === 1}" tabindex="${i === 1 ? 0 : -1}" data-tier="${k}">${n}</button>`).join('') + '<span class="ind" aria-hidden="true"></span>';
-    S.gxPanels = () => TIERS.map(([k, n, target, desc], i) => {
-        const list = gamingPCs.filter(p => tierOf(p) === k).sort((a, b) => a.price - b.price);
-        const gpus = [...new Set(list.map(gpuOf).filter(Boolean))];
-        return `<div class="tier-panel" role="tabpanel" id="panel-${k}" aria-labelledby="tab-${k}"${i === 1 ? '' : ' hidden'}>
-            <div class="tier-head"><div><span class="eyebrow">${n} · ${target}</span><h3 style="margin-top:14px">${esc(target.charAt(0).toUpperCase() + target.slice(1))}</h3><p>${desc}</p><div class="gpu-chips">${gpus.map(g => `<span>${esc(g)}</span>`).join('')}</div></div>
-            <div class="from">${list.length} PCs from<b class="num">${list.length ? rs(list[0].price) : '—'}</b></div></div>
-            <div class="grid">${list.map((p, j) => card(p, { dark: 1, i: j % 4 })).join('')}</div></div>`;
-    }).join('');
-    const bench = pre('thermaltake-steel-shadow-gaming-tower');
-    S.benchSteps = () => {
-        const b = bench; const v = k => esc(spec(b, k));
-        const steps = [['Case', v('Case') || 'Thermaltake Steel Shadow'], ['Motherboard', v('Motherboard')], ['Processor', v('Processor')], ['CPU cooler', v('Cooling')], ['Memory', v('Memory')], ['Graphics card', v('Graphics')], ['Storage', v('Storage')], ['Power supply', v('Power supply')], ['Power on', 'Lights, fans and a first boot on our bench']];
-        return steps.map(([k, val], i) => `<li data-step="${i}"><b>${k}</b><small>${val}</small></li>`).join('');
-    };
-    S.benchPrice = () => rs(bench.price);
-    S.benchUrl = () => purl(bench);
-    S.benchName = () => esc(bench.name);
-    S.benchArt = () => `<svg viewBox="0 0 420 500" role="img" aria-label="A gaming PC being assembled, part by part" fill="none" stroke="#e3e5e7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <g class="part" data-step="0" style="--dy:40px"><rect x="40" y="20" width="340" height="460" rx="18"/><rect x="54" y="34" width="312" height="432" rx="10" stroke="#3a3e44"/><path d="M60 470v8M360 470v8" stroke="#3a3e44"/></g>
-        <g class="part" data-step="1" style="--dx:-60px;--dy:0"><rect x="74" y="56" width="214" height="276" rx="5" stroke="#9ba1a9"/><path d="M90 300h60M90 310h40M252 72v80M262 72v80" stroke="#5d626a"/><rect x="230" y="270" width="36" height="36" rx="3" stroke="#5d626a"/><rect x="90" y="72" width="30" height="58" rx="2" stroke="#5d626a"/></g>
-        <g class="part" data-step="2" style="--dy:-50px"><rect x="150" y="112" width="44" height="44" rx="3"/><rect x="158" y="120" width="28" height="28" rx="2" stroke="#17c8e9"/></g>
-        <g class="part" data-step="3" style="--dy:-70px"><rect x="128" y="88" width="88" height="92" rx="5"/><path d="M128 100h88M128 110h88M128 120h88M128 130h88M128 140h88M128 150h88M128 160h88M128 170h88" stroke="#3a3e44"/><circle cx="172" cy="134" r="34" stroke="#17c8e9"/><circle cx="172" cy="134" r="8"/></g>
-        <g class="part" data-step="4" style="--dx:40px;--dy:-40px"><rect x="232" y="78" width="9" height="104" rx="2"/><rect x="247" y="78" width="9" height="104" rx="2"/><path d="M232 74h9M247 74h9" stroke="#17c8e9" stroke-width="2.4"/></g>
-        <g class="part" data-step="5" style="--dx:-80px;--dy:20px"><rect x="80" y="226" width="234" height="52" rx="7"/><circle cx="128" cy="252" r="19" stroke="#17c8e9"/><circle cx="182" cy="252" r="19" stroke="#17c8e9"/><circle cx="236" cy="252" r="19" stroke="#17c8e9"/><circle cx="128" cy="252" r="4"/><circle cx="182" cy="252" r="4"/><circle cx="236" cy="252" r="4"/><path d="M284 236h20M284 268h20" stroke="#5d626a"/></g>
-        <g class="part" data-step="6" style="--dx:-40px;--dy:0"><rect x="150" y="196" width="64" height="12" rx="2" stroke="#17c8e9"/><path d="M162 202h20" stroke="#5d626a"/></g>
-        <g class="part" data-step="7" style="--dy:60px"><rect x="62" y="372" width="296" height="84" rx="8"/><circle cx="128" cy="414" r="26" stroke="#5d626a"/><circle cx="128" cy="414" r="16" stroke="#17c8e9"/><path d="M196 400h120M196 414h90M196 428h110" stroke="#3a3e44"/></g>
-        <g class="part" data-step="8" style="--dx:50px;--dy:0"><circle cx="342" cy="96" r="20"/><circle cx="342" cy="170" r="20"/><circle cx="342" cy="244" r="20"/><circle cx="342" cy="96" r="5"/><circle cx="342" cy="170" r="5"/><circle cx="342" cy="244" r="5"/></g>
-        <g class="rgb glowfx" data-step="8" stroke="#17c8e9" stroke-width="2.2"><circle cx="342" cy="96" r="14.5"/><circle cx="342" cy="170" r="14.5"/><circle cx="342" cy="244" r="14.5"/><path d="M74 344h214"/><path d="M80 282h234" stroke-opacity=".6"/></g>
-    </svg>`;
-    const GPU_RES = [[/5080|9070 XT|7900 XT\b/i, 3], [/5070|9070 GRE|7900 GRE|9060 XT/i, 2], [/5060 Ti|4060 Ti|5060/i, 2], [/.*/, 1]];
-    S.gxGpus = () => {
-        const g = P.filter(p => p.dept === 'components' && p.sub === 'gpu').sort((a, b) => b.price - a.price);
-        const head = `<div class="row th" aria-hidden="true"><span></span><span>Graphics card</span><span class="vr">Memory</span><span>Best at (a guide)</span><span>Price</span><span></span></div>`;
-        return head + g.map(p => {
-            const lvl = GPU_RES.find(([re]) => re.test(p.name + ' ' + (p.code || '')))[1];
-            const vr = (p.key || '').split(' · ')[0];
-            return `<div class="row"><span class="pic mini-plate">${p.photo ? `<img src="${imgSrc(p.photo, true)}" alt="">` : plate(p, { dark: 1 })}</span>
-                <span class="nm"><b>${esc(p.code || p.name)}</b><small>${esc(p.brand || '')} · ${STOCK[p.stock][0]}</small></span><span class="vr mono">${esc(vr)}</span>
-                <span class="res">${['1080p', '1440p', '4K'].map((r, i) => `<span class="${i < lvl ? 'y' : ''}">${r}</span>`).join('')}</span>
-                <span class="p">${rs(p.price)}</span><button class="add" type="button" data-add="${esc(p.id)}" aria-label="Add ${esc(p.name)} to cart">${icon('plus')}</button>
-                <a class="stretch" href="${purl(p)}" aria-label="${esc(p.name)}"></a></div>`;
-        }).join('');
-    };
-    S.gxGear = () => {
-        const mon = P.filter(p => p.dept === 'monitors' && /1[4-9]\dHz|2\d\dHz/.test(p.tag || '')).sort((a, b) => a.price - b.price);
-        const gear = P.filter(p => p.dept === 'gaming' && (p.sub === 'consoles' || p.sub === 'chairs'));
-        const audio = P.filter(p => p.dept === 'accessories' && /gaming|rog|deathadder|vertux/i.test(p.name));
-        return [...mon, ...gear, ...audio].map((p, i) => card(p, { dark: 1, r: 1, i: i % 5 })).join('');
-    };
 
     /* ------------------------------------------------------------- business */
     const bzCount = { net: count('networking'), srv: count('desktops', 'servers') + count('renewed', 'servers'), pwr: count('power'), office: P.filter(p => (p.dept === 'desktops' && p.sub !== 'servers') || (p.dept === 'renewed' && p.sub !== 'servers')).length, prn: count('printers') };

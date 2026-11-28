@@ -1,14 +1,14 @@
 /* Page transitions.
-   - Browsers with cross-document View Transitions (Chrome, Edge, Safari 18.2+): the page slides in the
-     direction of the tab you go to, the header and tab bar stay put, and a tapped product photo grows
-     into the product page. A cyan scan line runs across as the page arrives.
-   - Others: the shutter (dark screen, cyan line, the name of the page you are going to). */
+   - Browsers with cross-document View Transitions (Chrome, Edge, Safari 18.2+): the new page rises over
+     the old one (and comes down from the top when you go back), the header stays put, and a tapped
+     product photo grows into the product page.
+   - Others: the shutter (dark screen with the name of the page you are going to). */
 import { $, $$, on, ss, reduced, BYID } from '../core.js';
 import { esc, DEPT } from '../render.js';
 
 export const VT = 'onpagereveal' in window && !!(window.CSS && CSS.supports('view-transition-name: none'));
-const ORDER = ['home', 'gaming', 'shop', 'deals', 'product', 'builder', 'business', 'repairs', 'visit', '404', 'offline'];
-const NAMES = { home: 'Home', shop: 'Shop', gaming: 'Gaming', business: 'Business', deals: 'Price drops', builder: 'PC Builder', repairs: 'Repairs', visit: 'Visit', product: 'Product' };
+const ORDER = ['home', 'shop', 'product', 'builder', 'repairs', 'business', 'visit', '404', 'offline'];
+const NAMES = { home: 'Home', shop: 'Shop', business: 'Business', builder: 'Build a PC', repairs: 'Repairs', visit: 'Visit', product: 'Product' };
 const keyOf = u => { if (/\/products\//.test(u.pathname)) return 'product'; const f = u.pathname.split('/').pop() || 'index.html'; return f === 'index.html' ? 'home' : f.replace(/\.html$/, ''); };
 const here = keyOf(location);
 const dir = (a, b) => { const x = ORDER.indexOf(a), y = ORDER.indexOf(b); return y > x ? 'forward' : y < x ? 'back' : 'same'; };
@@ -39,9 +39,9 @@ export function initTransitions() {
         on(document, 'click', e => {
             const a = e.target.closest('a[href]'); const u = internal(a, e);
             if (!u || keyOf(u) !== 'product') return;
-            const box = a.id === 'sh-go' ? $('#sh-img img.on') : a.closest('.pc, .gz-c')?.querySelector('[data-morph]') || (a.matches('[data-morph]') ? a : null);
+            const box = a.closest('.pc')?.querySelector('[data-morph]') || (a.matches('[data-morph]') ? a : null);
             if (!box) return;
-            $$('[data-morph], #sh-img img').forEach(x => { x.style.viewTransitionName = ''; });
+            $$('[data-morph]').forEach(x => { x.style.viewTransitionName = ''; });
             const mn = $('#mn'); if (mn) mn.style.viewTransitionName = 'none';
             box.style.viewTransitionName = 'pimg';
         }, true);
@@ -61,12 +61,11 @@ export function initTransitions() {
                 // coming back from a product: its photo shrinks back into its card, if the card is on screen
                 if (fk === 'product' && here !== 'product') {
                     const id = fu.pathname.split('/').pop().replace(/\.html$/, '');
-                    const box = $$('[data-add]').find(b => b.dataset.add === id)?.closest('.pc, .gz-c')?.querySelector('[data-morph]');
+                    const box = $$('[data-add]').find(b => b.dataset.add === id)?.closest('.pc')?.querySelector('[data-morph]');
                     const r = box?.getBoundingClientRect();
                     if (r && r.bottom > 0 && r.top < innerHeight) { box.style.viewTransitionName = 'pimg'; e.viewTransition.finished.finally(() => { box.style.viewTransitionName = ''; }); }
                 }
             }
-            const h = document.documentElement; h.classList.add('vt-in'); setTimeout(() => h.classList.remove('vt-in'), 900);
         });
         // back/forward cache: clear the photo name so the next tap can claim it
         on(window, 'pageshow', e => { if (e.persisted) $$('[data-morph]').forEach(x => { x.style.viewTransitionName = ''; }); });

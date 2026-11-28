@@ -55,8 +55,8 @@ async function build() {
     const inline = boot => `(function(){var d=document.documentElement;d.classList.add('js');setTimeout(function(){if(!window.TT_APP)d.classList.remove('js','tt-boot','tt-nav','tt-q')},8000);try{var s=sessionStorage;if(d.dataset.page==='shop'&&(/[?&](d|s|q|b|st|min|max|sort)=/.test(location.search)||localStorage.getItem('tt_view')==='"list"'))d.classList.add('tt-q');${boot ? '' : "s.setItem('tt_boot','1');"}if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;${boot ? "if(/[?&]boot\\b/.test(location.search)||!s.getItem('tt_boot'))d.classList.add('tt-boot');else " : ''}if(s.getItem('tt_nav'))d.classList.add('tt-nav')}catch(e){}})()`;
     const storeLd = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'ComputerStore', name: TT.legal, url: TT.siteUrl, image: TT.siteUrl + 'assets/img/og.jpg', email: TT.email, telephone: '+230 ' + TT.phones[0], foundingDate: String(TT.since), priceRange: 'Rs', sameAs: Object.values(TT.social || {}).filter(Boolean).length ? Object.values(TT.social).filter(Boolean) : undefined, address: { '@type': 'PostalAddress', streetAddress: 'Vacoas Square Mall, Quinze Canton', addressLocality: 'Vacoas', addressCountry: 'MU' }, openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: TT.hours[1][0], closes: TT.hours[1][1] }, { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Sunday', opens: TT.hours[0][0], closes: TT.hours[0][1] }] })}</script>`;
 
-    // the boot screen is in the HTML so it paints with the very first frame; the script then runs it
-    const bootHtml = `<div id="boot"><div class="half t"></div><div class="half b"></div><div class="bt-in" aria-hidden="true"><pre class="bt-log"><i>TECHNOTRONICS</i> BIOS v26.11 · Vacoas Square Mall</pre><div class="bt-logo">TECHNOTRONICS<span class="fill">TECHNO<span>TRONICS</span></span></div><div class="bt-bar"><i></i></div><div class="bt-meta"><span data-pct>000%</span><span>Vacoas · Mauritius · since ${TT.since}</span></div></div><button class="bt-skip" type="button">Skip intro</button></div>`;
+    // the opening screen (home page, first visit) is in the HTML so it paints with the very first frame; the script then runs it
+    const bootHtml = `<div id="boot" aria-hidden="true"><div class="bt-wm"><span class="o">TECHNO<b>TRONICS</b></span><span class="f">TECHNO<b>TRONICS</b></span></div><div class="bt-row"><span>Vacoas Square Mall · since ${TT.since}</span><span class="num" data-pct>000</span></div></div>`;
     function render(tpl, ctx) {
         let out = tpl;
         for (let i = 0; i < 4 && out.includes('{{> '); i++) out = out.replace(/\{\{>\s*([\w-]+)\s*\}\}/g, (_, n) => layout(n));
@@ -74,7 +74,7 @@ async function build() {
         const ctx = {
             root, v, page: meta.page, tab: meta.tab || meta.page, title: meta.title, ogTitle: meta.ogTitle || meta.title, description: R.esc(meta.description),
             canonical: TT.siteUrl + (meta.path ?? (meta.page === 'home' ? '' : meta.page + '.html')), ogImage: meta.ogImage || TT.siteUrl + 'assets/img/og.jpg', ogType: meta.ogType || 'website',
-            robots: TT.demo || meta.noindex ? '<meta name="robots" content="noindex">' : '', inline: inline(!meta.noBoot), bootHtml: meta.noBoot ? '' : bootHtml, preload: meta.preload || '', jsonld: meta.jsonld || '',
+            robots: TT.demo || meta.noindex ? '<meta name="robots" content="noindex">' : '', over: meta.over ? ' data-over' : '', inline: inline(!meta.noBoot), bootHtml: meta.noBoot ? '' : bootHtml, preload: meta.preload || '', jsonld: meta.jsonld || '',
             sprite: spriteSvg, chip: R.chipMark, demo, delivery: TT.delivery, finance: TT.finance, since: TT.since, legal: TT.legal, email: TT.email,
             phone0: TT.phones[0], phone1: TT.phones[1], phones: TT.phones.join(' · '), tel0: tel(TT.phones[0]), waHello: 'https://wa.me/' + TT.whatsapp + '?text=' + encodeURIComponent('Hello Technotronics, '),
             address2: TT.address.slice(0, 2).map(R.esc).join('<br>'), year: new Date().getFullYear(), count: P.length, dealCount: deals.length,
@@ -126,7 +126,7 @@ async function build() {
         name: 'Technotronics', short_name: 'Technotronics', description: 'Computers, gaming PCs, parts and repairs in Vacoas, Mauritius',
         start_url: './index.html', scope: './', display: 'standalone', background_color: '#0c0d0f', theme_color: '#0c0d0f',
         icons: [{ src: 'assets/img/icons/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'assets/img/icons/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: 'assets/img/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }],
-        shortcuts: [{ name: 'Shop', url: './shop.html' }, { name: 'PC Builder', url: './builder.html' }, { name: 'Price drops', url: './deals.html' }]
+        shortcuts: [{ name: 'Shop', url: './shop.html' }, { name: 'PC Builder', url: './builder.html' }, { name: 'Repairs', url: './repairs.html' }]
     }, null, 2));
     const core = ['offline.html', `assets/css/site.css?v=${v}`, `assets/js/app.js?v=${v}`, `assets/js/catalog.js?v=${v}`, 'assets/fonts/archivo-latin.woff2', 'assets/fonts/jetbrains-mono-latin.woff2', 'assets/favicon.svg'];
     wr('sw.js', rd('src/sw.js').replace('__V__', v).replace('__CORE__', JSON.stringify(core)));

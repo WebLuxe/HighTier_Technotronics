@@ -1,18 +1,8 @@
-/* Business landing: decoding headline, the live office network diagram, and the quote form. */
-import { $, on, TT, wa, reduced, ready } from '../core.js';
-import { scramble } from '../fx/motion.js';
+/* Business page: the quote form (sent on WhatsApp or by email, nothing stored on the site). */
+import { $, TT, wa } from '../core.js';
 import { messageForm, val, checked, phoneOk, reference } from '../ui/forms.js';
 
 export default function business() {
-    ready.then(() => scramble($('.bz-hero'), 120));
-
-    // the signal pulses only run while the diagram is on screen (and never with reduced motion)
-    const svg = $('.net svg');
-    if (svg?.pauseAnimations) {
-        if (reduced) svg.pauseAnimations();
-        else if ('IntersectionObserver' in window) new IntersectionObserver(es => { es[0].isIntersecting ? svg.unpauseAnimations() : svg.pauseAnimations(); }).observe(svg);
-    }
-
     const form = $('#qform');
     messageForm({
         form, mailBtn: $('#qmail'), okBox: $('#qok'), email: TT.email, whatsapp: wa,

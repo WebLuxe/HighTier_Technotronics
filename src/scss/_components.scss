@@ -13,12 +13,10 @@
 
 // ---------------------------------------------------------------- page header (inner pages)
 .ph {
-    background: c('ink'); color: c('ink-text'); padding: clamp(40px, 6vw, 84px) 0 clamp(30px, 4vw, 54px);
-    position: relative; overflow: hidden; isolation: isolate;
-    canvas.pcb { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: .55; }
-    &::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, c('ink') 30%, transparent), linear-gradient(0deg, c('ink'), transparent 60%); pointer-events: none; }
-    .h2 { font-size: clamp(2.2rem, 5vw, 4.4rem); }
-    .lead { margin-top: 16px; }
+    background: c('ink'); color: c('ink-text'); padding: clamp(44px, 6.5vw, 100px) 0 clamp(30px, 4vw, 56px);
+    position: relative;
+    .h2 { font-stretch: 125%; font-size: clamp(2.4rem, 6vw, 6rem); line-height: .9; letter-spacing: -.045em; }
+    .lead { margin-top: 20px; }
 }
 .crumbs {
     display: flex; flex-wrap: wrap; gap: 8px; font-family: $mono; font-size: 11.5px; color: c('ink-mute'); margin-bottom: 22px;
@@ -145,7 +143,7 @@
 }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; @include below('md') { grid-template-columns: 1fr; } }
 .big-tile {
-    position: relative; overflow: hidden; border-radius: 22px; padding: clamp(24px, 3vw, 40px); min-height: 440px; display: flex; flex-direction: column; isolation: isolate;
+    position: relative; overflow: hidden; border-radius: var(--r); padding: clamp(24px, 3vw, 40px); min-height: 440px; display: flex; flex-direction: column; isolation: isolate;
     &.lt { background: c('paper-2'); }
     &.dk { background: c('ink'); color: c('ink-text'); .from { color: c('ink-mute'); b { color: c('ink-text'); } } .im svg { color: #d9dbde; --ac: var(--cy); } }
     .lead { margin: 16px 0 24px; max-width: 34ch; }
@@ -154,25 +152,6 @@
     @include hover { &:hover .im { transform: translate(-6px, -6px) scale(1.03); } }
     @include below('sm') { min-height: 380px; .im { width: 46%; opacity: .35; } }
 }
-.band {
-    background: c('cy'); color: c('ink'); overflow: hidden; position: relative;
-    .wrap { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding-top: clamp(40px, 5vw, 64px); padding-bottom: clamp(40px, 5vw, 64px); flex-wrap: wrap; }
-    .h2 { max-width: 18ch; }
-    .btn { --b: var(--ink); --c: #fff; }
-}
-.brands {
-    overflow: hidden; border-top: 1px solid c('line'); border-bottom: 1px solid c('line'); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-    .tr { display: flex; width: max-content; animation: marquee 50s linear infinite; }
-    a { padding: 30px clamp(22px, 3vw, 44px); font-stretch: 125%; font-weight: 800; font-size: clamp(20px, 2.4vw, 30px); letter-spacing: -.01em; color: #85827a; transition: color .25s; white-space: nowrap; &:hover { color: c('text'); } }
-    .dark & { border-color: c('ink-line'); a { color: #6a6f77; &:hover { color: c('ink-text'); } } }
-}
-.ticker {
-    background: c('ink'); color: c('ink-mute'); border-top: 1px solid c('ink-line'); border-bottom: 1px solid c('ink-line'); overflow: hidden; font-family: $mono; font-size: 12.5px; letter-spacing: .04em;
-    .tr { display: flex; width: max-content; animation: marquee 40s linear infinite; }
-    &:hover .tr { animation-play-state: paused; }
-    span { display: inline-flex; align-items: center; gap: 12px; padding: 17px 26px; white-space: nowrap; b { color: c('ink-text'); font-weight: 500; } &::after { content: '/'; color: #3b3f45; margin-left: 26px; } }
-}
-
 // ---------------------------------------------------------------- visit card + map
 .visit { display: grid; grid-template-columns: 1fr 1.1fr; gap: 14px; @include below('md') { grid-template-columns: 1fr; } }
 .vcard {
@@ -180,7 +159,7 @@
     .row { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid #ecebe6; font-size: 15px; &:first-of-type { border-top: 0; } @include below('sm') { grid-template-columns: 1fr; gap: 4px; } }
     .row > span { @include mono-label; font-weight: 400; color: c('mute'); padding-top: 3px; }
     .row a { font-weight: 600; display: inline-block; padding: 4px 0; &:hover { color: c('cy-ink'); } }
-    .row a.link { padding: 0 0 2px; }
+    .row a.link { display: inline-flex; padding: 0 0 2px; }
     .state { margin: 0 0 10px; font-weight: 650; color: c('mute'); &.on { color: c('ok'); } }
 }
 .hrs { display: grid; gap: 4px; div { display: flex; justify-content: space-between; gap: 16px; font-variant-numeric: tabular-nums; &.today { font-weight: 700; } } }

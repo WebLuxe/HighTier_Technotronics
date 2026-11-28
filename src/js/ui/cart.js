@@ -52,7 +52,7 @@ export function openDrawer(v) {
 
 function fly(from, p) {
     if (reduced || !from) return;
-    const target = ($('#tabbar') && getComputedStyle($('#tabbar')).display !== 'none' ? $('.hd [data-cart]') : $('[data-cart]'))?.getBoundingClientRect();
+    const target = $('.hd [data-cart]')?.getBoundingClientRect();
     if (!target) return;
     const r = from.getBoundingClientRect();
     const f = document.createElement('div'); f.className = 'fly';

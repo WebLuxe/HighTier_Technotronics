@@ -25,12 +25,12 @@
     @each $k, $v in $colors { --#{$k}: #{$v}; }
     --ink-line: rgba(255, 255, 255, .09);
     --cy-soft: rgba(23, 200, 233, .12);
-    --r: 16px;
-    --r-s: 10px;
+    --r: 10px;
+    --r-s: 6px;
     --gut: clamp(16px, 4vw, 48px);
     --max: 1380px;
-    --head: 68px;
-    --tb: 0px;             // height of the phone tab bar while it is showing (set by JS)
+    --head: 72px;
+    --tb: 0px;
     --safe-b: env(safe-area-inset-bottom, 0px);
     color-scheme: light;
     @include below('md') { --head: 62px; }
@@ -71,7 +71,7 @@ input, select, textarea { font-size: max(16px, 1em); } // no zoom-in on iPhone
 .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); }
 .dark { background: c('ink'); color: c('ink-text'); }
 // dark panels inside light sections (and dark sections): muted text switches to the readable dark-theme grey
-.dark, .ws-card, .big-tile.dk, .sol-c.dk, .way.gm, .bsum, .bench, .nf, .gz-c, .pc.dk, .slots, .sheet, .gx-hero, .ft, .demo-card, .ph { --mute: #{map.get($colors, 'ink-mute')}; }
+.dark, .ws-card, .big-tile.dk, .sol-c.dk, .bsum, .nf, .pc.dk, .slots, .ft, .demo-card, .ph, .phx, .hx, .ch-in { --mute: #{map.get($colors, 'ink-mute')}; }
 .num { font-variant-numeric: tabular-nums; }
 .mono { font-family: $mono; }
 
@@ -90,7 +90,7 @@ input, select, textarea { font-size: max(16px, 1em); } // no zoom-in on iPhone
 .eyebrow {
     display: inline-flex; align-items: center; gap: 10px;
     @include mono-label(12px); color: c('mute');
-    &::before { content: ''; width: 8px; height: 8px; background: c('cy'); border-radius: 2px; flex: none; }
+    &::before { content: ''; width: 18px; height: 1px; background: currentColor; flex: none; opacity: .6; }
     .dark & { color: c('ink-mute'); }
 }
 em.ac { font-style: normal; color: c('cy-ink'); .dark & { color: c('cy'); } }
@@ -101,19 +101,19 @@ em.ac { font-style: normal; color: c('cy-ink'); .dark & { color: c('cy'); } }
     display: inline-flex; align-items: center; justify-content: center; gap: 10px;
     min-height: 50px; padding: 0 22px;
     background: var(--b); color: var(--c);
-    border-radius: 999px; font-weight: 650; font-size: 15px; letter-spacing: -.005em;
-    position: relative; overflow: hidden; isolation: isolate; white-space: nowrap;
-    transition: transform .25s $ease, box-shadow .25s $ease, background .2s;
-    &::after {
-        content: ''; position: absolute; inset: 0; z-index: -1;
-        background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .35) 50%, transparent 70%);
-        transform: translateX(-120%); transition: transform .7s $ease;
+    border-radius: 4px; font-weight: 600; font-size: 15px; letter-spacing: -.005em;
+    position: relative; white-space: nowrap;
+    transition: background .25s, box-shadow .25s, color .25s, transform .2s $ease;
+    &:active { transform: scale(.98); }
+    svg { width: 18px; height: 18px; flex: none; transition: transform .35s $ease; }
+    @include hover { &:hover svg:last-child { transform: translateX(3px); } }
+    &.cyan { --b: var(--cy); --c: var(--ink); @include hover { &:hover { --b: var(--cy-hi); } } }
+    &.light { --b: var(--paper); --c: var(--ink); @include hover { &:hover { --b: #fff; } } }
+    &.glass {
+        --b: rgba(255, 255, 255, .08); --c: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .32);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        @include hover { &:hover { --b: rgba(255, 255, 255, .16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6); } }
     }
-    @include hover { &:hover { transform: translateY(-1px); &::after { transform: translateX(120%); } } }
-    &:active { transform: translateY(0) scale(.98); }
-    svg { width: 18px; height: 18px; flex: none; }
-    &.cyan { --b: var(--cy); --c: var(--ink); @include hover { &:hover { box-shadow: 0 10px 30px -10px rgba(23, 200, 233, .7); } } }
-    &.light { --b: var(--paper); --c: var(--ink); }
     &.line {
         --b: transparent; --c: currentColor; box-shadow: inset 0 0 0 1.5px currentColor;
         .dark & { --c: var(--ink-text); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .28); &:hover { box-shadow: inset 0 0 0 1.5px var(--ink-text); } }
@@ -131,7 +131,7 @@ em.ac { font-style: normal; color: c('cy-ink'); .dark & { color: c('cy'); } }
 }
 .ib {
     position: relative; display: inline-grid; place-items: center;
-    width: 44px; height: 44px; border-radius: 50%; color: #d7dade;
+    width: 44px; height: 44px; border-radius: 50%; color: inherit;
     transition: background .2s, color .2s;
     @include hover { &:hover { background: rgba(255, 255, 255, .08); color: #fff; } }
     svg { width: 20px; height: 20px; }

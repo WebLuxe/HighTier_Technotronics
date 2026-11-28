@@ -12,8 +12,8 @@ function build() {
     pal = $('#pal');
     const inp = $('input', pal), res = $('.pal-r', pal);
     const quick = () => `<div class="grp">Go to</div>` + [
-        ['shop.html?d=laptops', 'Laptops', count('laptops') + ' products', 'grid'], ['gaming.html', 'Gaming PCs', 'Sorted by what they can play', 'pad'],
-        ['deals.html', 'Price drops', 'Below the previous price', 'tag'], ['builder.html', 'PC Builder', 'Pick parts, we check they fit', 'build'],
+        ['shop.html?d=laptops', 'Laptops', count('laptops') + ' products', 'grid'], ['shop.html?d=gaming', 'Gaming PCs', count('gaming') + ' products', 'pad'],
+        ['shop.html?sort=save', 'Price drops', 'Biggest savings first', 'tag'], ['builder.html', 'Build a PC', 'Pick parts, we check they fit', 'build'],
         ['repairs.html', 'Repairs', 'Open a repair ticket', 'wrench'], ['visit.html', 'Visit the shop', openState().long, 'pin']
     ].map(([h, n, s, i]) => `<a href="${ROOT}${h}" role="option"><span class="ic">${icon(i)}</span><span><b>${n}</b><small>${esc(s)}</small></span><span></span></a>`).join('');
     const paint = () => { const a = $$('a[role=option]', res); a.forEach((x, i) => x.classList.toggle('sel', i === sel)); a[sel]?.scrollIntoView({ block: 'nearest' }); };

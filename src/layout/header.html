@@ -1,17 +1,19 @@
-<aside class="top" aria-label="Shop information"><div class="wrap">
-    <div class="tk"><span>{{delivery}}</span><span>{{finance}}</span><span><a href="{{root}}deals.html">{{dealCount}} price drops</a></span><span>Repairs and upgrades in our Vacoas workshop since {{since}}</span></div>
-    <div class="tr"><a href="{{tel0}}">Call {{phone0}}</a><a href="{{waHello}}" target="_blank" rel="noopener">WhatsApp {{phone1}}</a></div>
-</div></aside>
 <header class="hd" id="hd"><div class="wrap">
     <a class="logo" href="{{root}}index.html" aria-label="Technotronics, home">{{chip}}<b>TECHNO<span>TRONICS</span></b></a>
-    <nav class="nav" aria-label="Main">
-        <div class="mm" id="mm"><button type="button" aria-expanded="false" aria-controls="mega">Shop {{icon:chev}}</button>{{@ mega}}</div>
-        {{@ navLinks}}
-        <span class="ind" aria-hidden="true"></span>
-    </nav>
+    <nav class="nav" aria-label="Main">{{@ navLinks}}</nav>
     <div class="hd-r">
-        <button class="srch" type="button" data-search aria-label="Search {{count}} products">{{icon:search}}<span>Search {{count}} products</span><kbd aria-hidden="true">/</kbd></button>
-        <span class="open-pill" data-open><i></i><span>Opening hours</span></span>
+        <button class="ib" type="button" data-search aria-label="Search {{count}} products">{{icon:search}}</button>
         <button class="ib" type="button" data-cart aria-label="Open cart">{{icon:bag}}<span class="ct" data-count data-n="0" aria-hidden="true"></span></button>
+        <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
     </div>
 </div></header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
+    <div class="wrap">
+        <nav class="m-main" aria-label="Menu">{{@ menuLinks}}</nav>
+        <div class="m-sub">
+            <div><p class="m-h">Shop by department</p><ul>{{@ menuDepts}}</ul></div>
+            <div><p class="m-h">Vacoas Square Mall</p><p data-open-text>Mon–Sat 10:30–19:30 · Sun 10:30–15:00</p>
+                <div class="acts"><a class="btn wa sm" href="{{waHello}}" target="_blank" rel="noopener">{{icon:wa}} WhatsApp</a><a class="btn line sm" href="{{tel0}}">{{icon:phone}} Call</a></div></div>
+        </div>
+    </div>
+</div>

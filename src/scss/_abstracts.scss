@@ -26,7 +26,7 @@ $colors: (
     'low': #c97f00,
     'order': #767b83,
     'bad': #d2493c,
-    'wa': #1fa855
+    'wa': #0e7c40
 );
 @function c($name) { @return var(--#{$name}); }
 
