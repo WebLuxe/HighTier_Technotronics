@@ -76,6 +76,39 @@ export function makeSections(P, TT) {
     S.homeDeals = () => rail(deals.slice(0, 10), 'r-deals', { showSave: 1 });
     S.dealCount = () => deals.length;
     S.dealMax = () => off(deals[0]);
+    // ---- Chip: the logo's chip come to life (home hero). Four stacked layers so it has real depth when it turns.
+    S.bot = () => {
+        const v = 'viewBox="0 0 240 240"';
+        const pinsAt = [80, 120, 160];
+        const pins = pinsAt.map(c => `<rect x="16" y="${c - 6}" width="28" height="12" rx="4"/><rect x="196" y="${c - 6}" width="28" height="12" rx="4"/><rect x="${c - 6}" y="16" width="12" height="28" rx="4"/><rect x="${c - 6}" y="196" width="12" height="28" rx="4"/>`).join('');
+        return `<div class="bot-stage">
+            <span class="bot-floor" aria-hidden="true"></span>
+            <button class="bot" type="button" aria-label="Chip, the Technotronics mascot: press for a tip">
+                <span class="bot-bob"><span class="bot-body">
+                    <svg class="bot-l bot-pins" ${v} aria-hidden="true"><defs><linearGradient id="bot-pin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3d7dc"/><stop offset="1" stop-color="#6b7078"/></linearGradient></defs><g fill="url(#bot-pin)">${pins}</g></svg>
+                    <svg class="bot-l bot-pkg" ${v} aria-hidden="true"><defs><linearGradient id="bot-pkg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#353a43"/><stop offset=".55" stop-color="#1a1d22"/><stop offset="1" stop-color="#0d0e11"/></linearGradient></defs>
+                        <rect x="38" y="38" width="164" height="164" rx="28" fill="url(#bot-pkg)" stroke="#4a515c" stroke-width="1.5"/>
+                        <rect x="47" y="47" width="146" height="146" rx="21" fill="none" stroke="rgba(255,255,255,.07)"/>
+                        <circle class="bot-led" cx="60" cy="60" r="5"/></svg>
+                    <svg class="bot-l bot-face" ${v} aria-hidden="true"><defs><linearGradient id="bot-face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ef0ff"/><stop offset=".5" stop-color="#17c8e9"/><stop offset="1" stop-color="#0894b3"/></linearGradient>
+                        <pattern id="bot-scan" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 .5H6" stroke="rgba(255,255,255,.16)" stroke-width="1"/></pattern></defs>
+                        <rect x="66" y="66" width="108" height="108" rx="18" fill="url(#bot-face)"/><rect x="66" y="66" width="108" height="108" rx="18" fill="url(#bot-scan)"/>
+                        <path d="M72 86 Q72 72 86 72 H126 L74 124 Q72 126 72 120 Z" fill="rgba(255,255,255,.26)"/></svg>
+                    <svg class="bot-l bot-eyes" ${v} aria-hidden="true">
+                        <ellipse class="bot-cheek" cx="83" cy="141" rx="8" ry="4.5"/><ellipse class="bot-cheek" cx="157" cy="141" rx="8" ry="4.5"/>
+                        <g class="bot-look">
+                            <g class="bot-eye"><ellipse cx="101" cy="116" rx="11.5" ry="14.5"/><circle class="bot-glint" cx="97" cy="110" r="3.4"/></g>
+                            <g class="bot-eye"><ellipse cx="139" cy="116" rx="11.5" ry="14.5"/><circle class="bot-glint" cx="135" cy="110" r="3.4"/></g>
+                            <path class="bot-happy" d="M90 120 Q101 105 112 120M128 120 Q139 105 150 120"/>
+                            <path class="bot-mouth" d="M108 143 Q120 152 132 143"/>
+                        </g></svg>
+                </span></span>
+                <span class="bot-z" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
+            </button>
+            <p class="bot-say" role="status" aria-live="polite"></p>
+        </div>`;
+    };
+
     // ---- home: flagship spotlight, more rows, brands, questions
     const flagship = pre('gamemax-n90-white-black-edition-gaming-tower') || gamingPCs[0];
     const short = v => v.replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+@\s*\d+\s*MHz/i, '').trim();
@@ -161,16 +194,23 @@ export function makeSections(P, TT) {
     S.benchPrice = () => rs(bench.price);
     S.benchUrl = () => purl(bench);
     S.benchName = () => esc(bench.name);
+    // fan blades for the bench: n leaf-shaped blades between the hub (h) and the rim (R); they spin about (cx, cy)
+    const fan = (cx, cy, R, h, n = 7) => {
+        const pt = (r, t) => `${(cx + r * Math.cos(t)).toFixed(1)} ${(cy + r * Math.sin(t)).toFixed(1)}`;
+        let d = '';
+        for (let i = 0; i < n; i++) { const t = (i / n) * Math.PI * 2; d += `M${pt(h, t)}Q${pt(R * .78, t + .12)} ${pt(R, t + .66)}Q${pt(R * .6, t + .64)} ${pt(h, t + .5)}Z`; }
+        return `<g class="fan" style="transform-origin:${cx}px ${cy}px"><path d="${d}" fill="#16181c" stroke="#7b818a" stroke-width="1.2"/></g>`;
+    };
     S.benchArt = () => `<svg viewBox="0 0 420 500" role="img" aria-label="A gaming PC being assembled, part by part" fill="none" stroke="#e3e5e7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <g class="part" data-step="0" style="--dy:40px"><rect x="40" y="20" width="340" height="460" rx="18"/><rect x="54" y="34" width="312" height="432" rx="10" stroke="#3a3e44"/><path d="M60 470v8M360 470v8" stroke="#3a3e44"/></g>
         <g class="part" data-step="1" style="--dx:-60px;--dy:0"><rect x="74" y="56" width="214" height="276" rx="5" stroke="#9ba1a9"/><path d="M90 300h60M90 310h40M252 72v80M262 72v80" stroke="#5d626a"/><rect x="230" y="270" width="36" height="36" rx="3" stroke="#5d626a"/><rect x="90" y="72" width="30" height="58" rx="2" stroke="#5d626a"/></g>
         <g class="part" data-step="2" style="--dy:-50px"><rect x="150" y="112" width="44" height="44" rx="3"/><rect x="158" y="120" width="28" height="28" rx="2" stroke="#17c8e9"/></g>
-        <g class="part" data-step="3" style="--dy:-70px"><rect x="128" y="88" width="88" height="92" rx="5"/><path d="M128 100h88M128 110h88M128 120h88M128 130h88M128 140h88M128 150h88M128 160h88M128 170h88" stroke="#3a3e44"/><circle cx="172" cy="134" r="34" stroke="#17c8e9"/><circle cx="172" cy="134" r="8"/></g>
+        <g class="part" data-step="3" style="--dy:-70px"><rect x="128" y="88" width="88" height="92" rx="5"/><path d="M128 100h88M128 110h88M128 120h88M128 130h88M128 140h88M128 150h88M128 160h88M128 170h88" stroke="#3a3e44"/><circle cx="172" cy="134" r="34" stroke="#17c8e9" fill="#0c0d0f"/>${fan(172, 134, 31, 9)}<circle cx="172" cy="134" r="8" fill="#0c0d0f"/></g>
         <g class="part" data-step="4" style="--dx:40px;--dy:-40px"><rect x="232" y="78" width="9" height="104" rx="2"/><rect x="247" y="78" width="9" height="104" rx="2"/><path d="M232 74h9M247 74h9" stroke="#17c8e9" stroke-width="2.4"/></g>
-        <g class="part" data-step="5" style="--dx:-80px;--dy:20px"><rect x="80" y="226" width="234" height="52" rx="7"/><circle cx="128" cy="252" r="19" stroke="#17c8e9"/><circle cx="182" cy="252" r="19" stroke="#17c8e9"/><circle cx="236" cy="252" r="19" stroke="#17c8e9"/><circle cx="128" cy="252" r="4"/><circle cx="182" cy="252" r="4"/><circle cx="236" cy="252" r="4"/><path d="M284 236h20M284 268h20" stroke="#5d626a"/></g>
+        <g class="part" data-step="5" style="--dx:-80px;--dy:20px"><rect x="80" y="226" width="234" height="52" rx="7"/>${[128, 182, 236].map(x => `<circle cx="${x}" cy="252" r="19" stroke="#17c8e9"/>${fan(x, 252, 17, 5, 5)}<circle cx="${x}" cy="252" r="4" fill="#0c0d0f"/>`).join('')}<path d="M284 236h20M284 268h20" stroke="#5d626a"/></g>
         <g class="part" data-step="6" style="--dx:-40px;--dy:0"><rect x="150" y="196" width="64" height="12" rx="2" stroke="#17c8e9"/><path d="M162 202h20" stroke="#5d626a"/></g>
-        <g class="part" data-step="7" style="--dy:60px"><rect x="62" y="372" width="296" height="84" rx="8"/><circle cx="128" cy="414" r="26" stroke="#5d626a"/><circle cx="128" cy="414" r="16" stroke="#17c8e9"/><path d="M196 400h120M196 414h90M196 428h110" stroke="#3a3e44"/></g>
-        <g class="part" data-step="8" style="--dx:50px;--dy:0"><circle cx="342" cy="96" r="20"/><circle cx="342" cy="170" r="20"/><circle cx="342" cy="244" r="20"/><circle cx="342" cy="96" r="5"/><circle cx="342" cy="170" r="5"/><circle cx="342" cy="244" r="5"/></g>
+        <g class="part" data-step="7" style="--dy:60px"><rect x="62" y="372" width="296" height="84" rx="8"/><circle cx="128" cy="414" r="26" stroke="#5d626a"/><circle cx="128" cy="414" r="16" stroke="#17c8e9"/>${fan(128, 414, 14.5, 4, 5)}<circle cx="128" cy="414" r="3.5" fill="#0c0d0f"/><path d="M196 400h120M196 414h90M196 428h110" stroke="#3a3e44"/></g>
+        <g class="part" data-step="8" data-name="Case fans" style="--dx:50px;--dy:0">${[96, 170, 244].map(y => `<circle cx="342" cy="${y}" r="20"/>${fan(342, y, 18, 6)}<circle cx="342" cy="${y}" r="5" fill="#0c0d0f"/>`).join('')}</g>
         <g class="rgb glowfx" data-step="8" stroke="#17c8e9" stroke-width="2.2"><circle cx="342" cy="96" r="14.5"/><circle cx="342" cy="170" r="14.5"/><circle cx="342" cy="244" r="14.5"/><path d="M74 344h214"/><path d="M80 282h234" stroke-opacity=".6"/></g>
     </svg>`;
     const GPU_RES = [[/5080|9070 XT|7900 XT\b/i, 3], [/5070|9070 GRE|7900 GRE|9060 XT/i, 2], [/5060 Ti|4060 Ti|5060/i, 2], [/.*/, 1]];

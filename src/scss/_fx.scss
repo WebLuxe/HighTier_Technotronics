@@ -79,3 +79,7 @@
 
 // ---------------------------------------------------------------- magnetic buttons move smoothly
 .mfx :is(.hb-cta .btn, .phx .ctas .btn, .spot-cta .btn, .ask .btn, .cartb, .blk-h .more, .hd-svc a) { transition: transform .3s $ease, background .25s, box-shadow .25s, color .25s; }
+
+// ---------------------------------------------------------------- sparks (fx/sparks.js): one canvas over the page
+.sparks { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 398; pointer-events: none; }
+@media print { .sparks, .cur-dot, .cur-ring { display: none; } }

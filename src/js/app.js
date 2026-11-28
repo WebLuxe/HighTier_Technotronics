@@ -12,6 +12,8 @@ import { boot } from './fx/boot.js';
 import { initTransitions, openShutter } from './fx/transitions.js';
 import { initMotion, reveal } from './fx/motion.js';
 import { initMouse } from './fx/mouse.js';
+import { initBot } from './fx/bot.js';
+import { initSparks } from './fx/sparks.js';
 import home from './pages/home.js';
 import shop from './pages/shop.js';
 import product from './pages/product.js';
@@ -38,6 +40,8 @@ safe('transitions', initTransitions);
 safe('page', () => PAGES[page]?.());
 safe('motion', initMotion);
 safe('mouse', initMouse);
+safe('bot', initBot);
+safe('sparks', initSparks);
 
 /* intro: the opening screen on the first visit to the home page, the shutter on later pages
    (browsers without View Transitions), then everything below the fold reveals as it scrolls in */

@@ -46,12 +46,18 @@ On every page: the store header, search (press `/` or Ctrl K), the cart drawer t
 
 ## Intro, transitions and motion
 
+- **Chip, the mascot** (home hero), in `src/js/fx/bot.js`, drawn from the chip in the Technotronics logo (four stacked layers, so it has real depth when it turns):
+  - it turns in 3D towards the mouse and its eyes follow it; on phones it looks around by itself and follows your taps;
+  - it blinks, gets excited when the cursor comes close, looks impressed at the price drops, smiles at products, jumps and looks at the cart when something goes into it, falls asleep after 12 seconds alone and wakes when you move;
+  - press it (or Enter on the keyboard) for a tip: the gaming PCs, the PC Builder, repairs, delivery, today's opening hours, search;
+  - its status light is green while the shop is open and amber when it is closed (the same live hours as the header).
+- **Sparks** (desktop with a mouse), in `src/js/fx/sparks.js`: cyan sparks trail the cursor across the dark areas and burst out where you click. One canvas, drawn only while sparks are alive.
 - **Mouse effects** (desktop with a mouse; off on phones and for reduced motion), in `src/js/fx/mouse.js` and `src/scss/_fx.scss`:
   - a cyan cursor: a dot with a ring that trails it, grows over links and buttons, says **"View"** on products and **"Zoom"** on product photos, and bursts on click (text fields keep the normal cursor);
   - the **circuit board lights up** under the cursor in the dark areas (page headers, the gaming zone, brands, footer);
   - product cards, category tiles, brand tiles and service cards **tilt in 3D** towards the cursor with a glow that follows it, and their pictures float a little further;
   - the hero photo moves against the cursor while a light follows it; the flagship PC tilts and its part callouts drift in depth; the main buttons are magnetic.
-- **On the bench** (gaming page): a line drawing of a gaming PC assembles part by part as you scroll (case, motherboard, processor, cooler, memory, graphics card, storage, power supply, then the fans light up), with the real parts of a real PC from the shop listed alongside, and its price at the end.
+- **On the bench** (gaming page): a line drawing of a gaming PC assembles part by part as you scroll (case, motherboard, processor, cooler, memory, graphics card, storage, power supply, then the fans light up), with the real parts of a real PC from the shop listed alongside, and its price at the end. It is hands-on: point at a part to see what it is (or at a step in the list to see where that part goes); at power-on its eight fans start spinning, faster as the mouse comes close, and a click or tap revs them; with a mouse the drawing turns towards the cursor.
 - **Flagship spotlight** (home): the case rises into view, a light ring turns behind it, and its processor, graphics card, memory and storage fly in around it.
 - **Opening screen** (first visit, home page only, about a second): the TECHNOTRONICS wordmark fills with light as the page loads, then the screen lifts away and the hero photo settles while the headline rises line by line and the side panels follow. It is part of the HTML, so it shows at once; a tap or any key skips it.
 - **Page transitions** (Chrome, Edge, Safari 18.2+): the new page rises over the old one like a sheet, and comes down from the top when you go back. The header stays put. A tapped product photo grows into the product page and shrinks back into its card on the way back. Other browsers get a short dark shutter with the name of the page.
@@ -124,7 +130,7 @@ To add a clean product photo: put it in `assets/img/p/` (WebP, about 720 px, plu
 | The main categories (order and names in the header, menu and home page) | `CATS` in `src/js/render.js` |
 | Sections built from the catalogue (navigation, shop grid, product page, photos…) | `tools/sections.mjs` |
 | Styles | `src/scss/` (tokens and mixins in `_abstracts.scss`, then base, chrome, components, motion, and one file per page group in `pages/`) |
-| Behaviour | `src/js/` (`core.js`, `render.js` shared with the build, `ui/` cart, search, header and menu, forms, demo; `fx/` opening screen, transitions, motion; `pages/` one per page) |
+| Behaviour | `src/js/` (`core.js`, `render.js` shared with the build, `ui/` cart, search, header and menu, forms, demo; `fx/` opening screen, transitions, motion, mouse effects, Chip, sparks; `pages/` one per page) |
 | The build | `tools/build.mjs` |
 
 A product:

@@ -238,3 +238,53 @@
         &:hover { border-color: rgba(23, 200, 233, .55); background: rgba(23, 200, 233, .06); b { color: #fff; } }
     }
 }
+
+// ---------------------------------------------------------------- Chip: the logo's chip, alive (follows the mouse, blinks, talks)
+.hb-main.has-bot .hb-h { font-size: clamp(2.4rem, 4.9vw, 4.4rem); }
+.bot-stage {
+    position: absolute; z-index: 2; top: clamp(14px, 4.5%, 44px); right: clamp(12px, 4%, 52px); width: clamp(120px, 16.5vw, 236px); aspect-ratio: 1;
+    &::before { content: ''; position: absolute; inset: -34%; z-index: -1; pointer-events: none; background: radial-gradient(circle, rgba(23, 200, 233, .3), rgba(23, 200, 233, .08) 40%, transparent 64%); }
+}
+.bot { position: absolute; inset: 0; padding: 0; border-radius: 30%; perspective: 700px; -webkit-tap-highlight-color: transparent; &:focus-visible { outline-offset: 8px; } }
+.bot-bob { position: absolute; inset: 0; animation: botBob 3.4s ease-in-out infinite; }
+.bot-body { position: absolute; inset: 0; transform-style: preserve-3d; }
+.bot-l { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.bot-pins { transform: translateZ(-16px); }
+.bot-pkg { filter: drop-shadow(0 16px 22px rgba(0, 0, 0, .55)); }
+.bot-face { transform: translateZ(20px); filter: drop-shadow(0 0 14px rgba(23, 200, 233, .55)); }
+.bot-eyes { transform: translateZ(34px); }
+.bot-led { fill: #c97f00; }
+.bot.open .bot-led { fill: #2fd27a; animation: ledPulse 2.4s ease-in-out infinite; }
+.bot-eye { transform-box: fill-box; transform-origin: center; transition: transform .12s, opacity .2s; ellipse { fill: #0c0d0f; } }
+.bot-glint { fill: #fff; }
+.bot-look { transition: transform .08s linear; }
+.bot-happy { fill: none; stroke: #0c0d0f; stroke-width: 5.5; stroke-linecap: round; opacity: 0; transition: opacity .2s; }
+.bot-mouth { fill: rgba(12, 13, 15, .9); stroke: #0c0d0f; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.bot-cheek { fill: #ff8fb6; opacity: 0; transition: opacity .3s; }
+.bot.near .bot-eye { transform: scale(1.12); }
+.bot.near .bot-cheek, .bot.happy .bot-cheek { opacity: .6; }
+.bot.blink .bot-eye, .bot.sleep .bot-eye { transform: scaleY(.1); }
+.bot.happy { .bot-eye { opacity: 0; } .bot-happy { opacity: 1; } }
+.bot.jump { animation: botJump .75s cubic-bezier(.3, 1.5, .5, 1); }
+.bot.wake .bot-bob { animation: botShake .5s ease; }
+.bot-z {
+    position: absolute; top: -4%; right: -2%; display: flex; gap: 2px; font: 800 italic 20px/1 $f; color: c('ink-text'); opacity: 0; pointer-events: none; transition: opacity .4s;
+    i { display: block; animation: zz 2.6s ease-in-out infinite; &:nth-child(2) { animation-delay: .5s; font-size: 15px; } &:nth-child(3) { animation-delay: 1s; font-size: 11px; } }
+}
+.bot.sleep .bot-z { opacity: 1; }
+.bot-floor { position: absolute; left: 20%; right: 20%; bottom: -7%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .6), transparent); animation: botFloor 3.4s ease-in-out infinite; pointer-events: none; }
+.bot-say {
+    position: absolute; right: 96%; top: 4%; z-index: 3; width: max-content; max-width: 240px; margin: 0; padding: 11px 14px;
+    background: #fff; color: c('text'); border-radius: 14px 14px 4px 14px; font-size: 13.5px; font-weight: 600; line-height: 1.4;
+    box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .6); pointer-events: none;
+    opacity: 0; transform: translateY(8px) scale(.94); transform-origin: 100% 100%; transition: opacity .25s, transform .35s $ease;
+    &.on { opacity: 1; transform: none; }
+    &:empty { display: none; }
+    @include below('md') { right: calc(100% + 2px); max-width: min(200px, calc(100vw - 196px)); padding: 9px 12px; font-size: 13px; }
+}
+@keyframes botBob { 50% { transform: translateY(-7%); } }
+@keyframes botFloor { 50% { transform: scale(.78); opacity: .7; } }
+@keyframes botJump { 0% { transform: none; } 30% { transform: translateY(-22%) scale(.96, 1.06); } 60% { transform: translateY(0) scale(1.06, .93); } 100% { transform: none; } }
+@keyframes botShake { 20% { transform: rotate(-6deg); } 50% { transform: rotate(5deg); } 80% { transform: rotate(-2deg); } }
+@keyframes ledPulse { 50% { opacity: .45; } }
+@keyframes zz { 0% { transform: translate(0, 6px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(8px, -18px); opacity: 0; } }
