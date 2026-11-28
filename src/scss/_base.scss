@@ -1,0 +1,146 @@
+// =============================================================================
+// Base: fonts, custom properties, reset, type, buttons, utilities
+// =============================================================================
+@use 'sass:map';
+@use 'abstracts' as *;
+
+// ---------------------------------------------------------------- self-hosted fonts (Latin subset)
+@font-face {
+    font-family: 'Archivo';
+    src: url('../fonts/archivo-latin.woff2') format('woff2');
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('../fonts/jetbrains-mono-latin.woff2') format('woff2');
+    font-weight: 400 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    @each $k, $v in $colors { --#{$k}: #{$v}; }
+    --ink-line: rgba(255, 255, 255, .09);
+    --cy-soft: rgba(23, 200, 233, .12);
+    --r: 16px;
+    --r-s: 10px;
+    --gut: clamp(16px, 4vw, 48px);
+    --max: 1380px;
+    --head: 68px;
+    --tb: 0px;             // height of the phone tab bar while it is showing (set by JS)
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    color-scheme: light;
+    @include below('md') { --head: 62px; }
+}
+
+// ---------------------------------------------------------------- reset
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--head) + 16px); }
+body {
+    margin: 0;
+    font-family: $f;
+    font-size: 16px;
+    line-height: 1.55;
+    color: c('text');
+    background: c('paper');
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    &.lock { overflow: hidden; }
+    @include below('sm') { font-size: 15.5px; }
+}
+img, svg, video, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+input, select, textarea { font-size: max(16px, 1em); } // no zoom-in on iPhone
+::selection { background: c('cy'); color: c('ink'); }
+:focus-visible { outline: 2px solid c('cy'); outline-offset: 3px; border-radius: 6px; }
+.sr { @include sr-only; }
+.skip {
+    position: fixed; left: 12px; top: -60px; z-index: 300;
+    background: c('cy'); color: c('ink'); padding: 10px 14px; border-radius: 8px; font-weight: 700;
+    &:focus { top: 12px; }
+}
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); }
+.dark { background: c('ink'); color: c('ink-text'); }
+// dark panels inside light sections (and dark sections): muted text switches to the readable dark-theme grey
+.dark, .ws-card, .big-tile.dk, .sol-c.dk, .way.gm, .bsum, .bench, .nf, .gz-c, .pc.dk, .slots, .sheet, .gx-hero, .ft, .demo-card, .ph { --mute: #{map.get($colors, 'ink-mute')}; }
+.num { font-variant-numeric: tabular-nums; }
+.mono { font-family: $mono; }
+
+// ---------------------------------------------------------------- type
+.display { @include display(2.5rem, 6.4vw, 6.2rem); margin: 0; }
+.h2 {
+    font-stretch: 118%; font-weight: 800;
+    font-size: clamp(1.9rem, 3.8vw, 3.4rem); line-height: 1; letter-spacing: -.03em;
+    margin: 0;
+}
+.h3 { font-stretch: 112%; font-weight: 750; font-size: clamp(1.2rem, 1.7vw, 1.5rem); line-height: 1.12; letter-spacing: -.015em; margin: 0; }
+.lead {
+    font-size: clamp(1.02rem, 1.25vw, 1.2rem); line-height: 1.55; color: c('mute'); max-width: 56ch; margin: 0;
+    .dark & { color: c('ink-mute'); }
+}
+.eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    @include mono-label(12px); color: c('mute');
+    &::before { content: ''; width: 8px; height: 8px; background: c('cy'); border-radius: 2px; flex: none; }
+    .dark & { color: c('ink-mute'); }
+}
+em.ac { font-style: normal; color: c('cy-ink'); .dark & { color: c('cy'); } }
+
+// ---------------------------------------------------------------- buttons
+.btn {
+    --b: var(--text); --c: var(--paper);
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 50px; padding: 0 22px;
+    background: var(--b); color: var(--c);
+    border-radius: 999px; font-weight: 650; font-size: 15px; letter-spacing: -.005em;
+    position: relative; overflow: hidden; isolation: isolate; white-space: nowrap;
+    transition: transform .25s $ease, box-shadow .25s $ease, background .2s;
+    &::after {
+        content: ''; position: absolute; inset: 0; z-index: -1;
+        background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .35) 50%, transparent 70%);
+        transform: translateX(-120%); transition: transform .7s $ease;
+    }
+    @include hover { &:hover { transform: translateY(-1px); &::after { transform: translateX(120%); } } }
+    &:active { transform: translateY(0) scale(.98); }
+    svg { width: 18px; height: 18px; flex: none; }
+    &.cyan { --b: var(--cy); --c: var(--ink); @include hover { &:hover { box-shadow: 0 10px 30px -10px rgba(23, 200, 233, .7); } } }
+    &.light { --b: var(--paper); --c: var(--ink); }
+    &.line {
+        --b: transparent; --c: currentColor; box-shadow: inset 0 0 0 1.5px currentColor;
+        .dark & { --c: var(--ink-text); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .28); &:hover { box-shadow: inset 0 0 0 1.5px var(--ink-text); } }
+    }
+    &.wa { --b: var(--wa); --c: #fff; }
+    &.sm { min-height: 40px; padding: 0 16px; font-size: 14px; }
+    &.block { width: 100%; }
+    &[disabled], &[aria-disabled='true'] { opacity: .45; pointer-events: none; }
+}
+.link {
+    display: inline-flex; align-items: center; gap: 8px; font-weight: 650;
+    border-bottom: 1.5px solid currentColor; padding-bottom: 2px; transition: gap .25s $ease;
+    svg { width: 16px; height: 16px; }
+    @include hover { &:hover { gap: 12px; } }
+}
+.ib {
+    position: relative; display: inline-grid; place-items: center;
+    width: 44px; height: 44px; border-radius: 50%; color: #d7dade;
+    transition: background .2s, color .2s;
+    @include hover { &:hover { background: rgba(255, 255, 255, .08); color: #fff; } }
+    svg { width: 20px; height: 20px; }
+}
+
+// ---------------------------------------------------------------- stock dots
+.stk {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 550; color: c('mute'); margin-top: 6px;
+    i { width: 7px; height: 7px; border-radius: 50%; background: c('ok'); flex: none; }
+    &.low i { background: c('low'); }
+    &.order i { background: transparent; box-shadow: inset 0 0 0 1.5px c('order'); }
+}

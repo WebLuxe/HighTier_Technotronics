@@ -1,0 +1,22 @@
+<div class="scrim" id="scrim"></div>
+<div class="more-sheet" id="moresheet" role="dialog" aria-modal="true" aria-label="Menu" inert>
+    <div class="grab" aria-hidden="true"></div>
+    <a class="big" href="{{root}}deals.html">Price drops <small>{{dealCount}} items</small></a>
+    <a class="big" href="{{root}}business.html">For business <small>networks · servers · ERP</small></a>
+    <a class="big" href="{{root}}repairs.html">Repairs <small>open a ticket</small></a>
+    <a class="big" href="{{root}}visit.html">Visit <small>Vacoas Square Mall</small></a>
+    <div class="grid2">{{@ sheetDepts}}</div>
+    <p class="st" data-open><i></i><span>Mon–Sat 10:30–19:30 · Sun 10:30–15:00</span></p>
+    <div class="acts"><a class="btn wa sm" href="{{waHello}}" target="_blank" rel="noopener">{{icon:wa}} WhatsApp</a><a class="btn light sm" href="{{tel0}}">{{icon:phone}} Call</a></div>
+</div>
+<aside class="drawer" id="drawer" aria-label="Cart" inert>
+    <div class="dh"><b>Your cart</b><button class="ib" type="button" data-close aria-label="Close cart">{{icon:x}}</button></div>
+    <div class="dl"></div>
+    <div class="df" hidden><div class="tot"><span>Total</span><b class="num" data-total></b></div>
+        <div class="freebar"><i></i></div><p class="note" data-free></p>
+        <a class="btn wa block" data-wa-order href="{{waHello}}" target="_blank" rel="noopener">{{icon:wa}} Send order on WhatsApp</a>
+        <a class="btn line block" href="{{tel0}}">{{icon:phone}} Or call {{phone0}}</a>
+        <p class="note" style="margin:12px 0 0">We confirm stock, delivery and payment with you before anything is charged. {{finance}}.</p></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+{{demo}}

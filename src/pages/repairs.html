@@ -1,0 +1,62 @@
+<!--- {"page": "repairs", "title": "Repairs and services · Technotronics", "description": "Laptop and PC repairs, upgrades, hydrogel screen protection, Palladium ERP and accounting services at Technotronics Ltd, Vacoas. Open a repair ticket online.", "noBoot": true} --->
+<section class="ph">
+    <canvas class="pcb" id="pcb" aria-hidden="true"></canvas>
+    <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="{{root}}index.html">Home</a><span>Repairs and services</span></nav>
+        <h1 class="h2">Repairs and services</h1>
+        <p class="lead">The workshop the shop grew out of. Tell us what's wrong in a minute, and we'll confirm the price with you before any work starts.</p>
+    </div>
+</section>
+
+<section class="sec tight" id="svc" aria-labelledby="svc-h">
+    <div class="wrap">
+        <div class="sec-h"><div><span class="eyebrow">Services</span><h2 class="h2" id="svc-h" data-split>What we do at the counter</h2></div></div>
+        <div class="svc-grid">{{@ repairSvc}}</div>
+    </div>
+</section>
+
+<section class="sec flush-top" id="ticket" aria-labelledby="tk-h">
+    <div class="wrap ticket">
+        <div>
+            <span class="eyebrow">Repair ticket</span>
+            <h2 class="h2" id="tk-h" style="margin:16px 0 28px">Open a ticket</h2>
+            <form class="form" id="form" novalidate>
+                <div class="fld full"><span class="lbl">What needs fixing?</span>
+                    <div class="seg" id="dev">
+                        <label><input type="radio" name="dev" value="Laptop" checked><span>Laptop</span></label>
+                        <label><input type="radio" name="dev" value="Desktop PC"><span>Desktop PC</span></label>
+                        <label><input type="radio" name="dev" value="Phone or tablet"><span>Phone or tablet</span></label>
+                        <label><input type="radio" name="dev" value="Printer"><span>Printer</span></label>
+                        <label><input type="radio" name="dev" value="Other"><span>Something else</span></label>
+                    </div></div>
+                <div class="fld"><label for="svc-sel">Service</label><select id="svc-sel" name="svc"><option>Repair</option><option>Upgrade (SSD, memory)</option><option>Hydrogel screen protection</option><option>Palladium ERP</option><option>Accounting services</option><option>Something else</option></select></div>
+                <div class="fld"><label for="brand">Brand and model</label><input id="brand" name="brand" placeholder="e.g. HP ProBook 450 G7" autocomplete="off"></div>
+                <div class="fld full"><label for="issue">What's wrong?</label><textarea id="issue" name="issue" required placeholder="What happens, since when, anything you already tried"></textarea><span class="err">Tell us a little about the problem.</span></div>
+                <div class="fld"><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"><span class="err">We need a name for the ticket.</span></div>
+                <div class="fld"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="5xxx xxxx"><span class="err">A Mauritian number, 7 or 8 digits.</span></div>
+                <div class="fld full"><span class="lbl">Best way to reach you</span>
+                    <div class="seg" id="pref">
+                        <label><input type="radio" name="pref" value="WhatsApp" checked><span>WhatsApp</span></label>
+                        <label><input type="radio" name="pref" value="A call"><span>A call</span></label>
+                        <label><input type="radio" name="pref" value="Email"><span>Email</span></label>
+                    </div></div>
+                <div class="fld full" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px"><button class="btn wa" type="submit">{{icon:wa}} Send ticket on WhatsApp</button><button class="btn line" type="button" id="send-mail">Send by email instead</button></div>
+                <p class="full" style="margin:0;font-size:13px;color:var(--mute)">Your ticket goes to the shop's WhatsApp or email. Nothing is stored on this website.</p>
+            </form>
+            <div class="okmsg" id="ok" tabindex="-1"></div>
+        </div>
+        <aside class="ticket-side"><div class="ws-card">
+            <span class="eyebrow">What happens next</span>
+            <ol class="next"><li><b>Send the ticket</b><span>It arrives on the shop's WhatsApp with a reference.</span></li><li><b>Bring the device in</b><span>Vacoas Square Mall, during opening hours.</span></li><li><b>We find the fault</b><span>Then send you the price on WhatsApp.</span></li><li><b>You say yes, we fix it</b><span>We message you when it is ready to collect.</span></li></ol>
+            <div class="term"><b data-open-long>Mon–Sat 10:30–19:30 · Sun 10:30–15:00</b><br>Mon–Sat 10:30–19:30<br>Sun and public holidays 10:30–15:00</div>
+            <a class="btn cyan block" href="{{tel0}}">{{icon:phone}} Call {{phone0}}</a>
+        </div></aside>
+    </div>
+</section>
+
+<section class="sec tight dark" aria-labelledby="faq-h">
+    <div class="wrap ws">
+        <div><span class="eyebrow">Questions</span><h2 class="h2" id="faq-h" style="margin-top:16px" data-split>Before you bring it in</h2></div>
+        <div class="svc">{{@ repairFaq}}</div>
+    </div>
+</section>

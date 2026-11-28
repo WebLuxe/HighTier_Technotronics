@@ -1,0 +1,61 @@
+/* =============================================================================
+   Line drawings for every kind of product: used on the spec plates (until a
+   product has a clean photo), the department tiles and the PC Builder slots.
+   120 x 96 grid, one stroke colour (currentColor) plus the accent (--ac).
+   Stroke width follows --sw. The build puts the sprite inline in every page.
+   ============================================================================= */
+export function sprite() {
+    const A = 'style="stroke:var(--ac,#17c8e9)"';
+    const fan = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" ${A}/><circle cx="${cx}" cy="${cy}" r="${Math.max(2, r * .24)}"/>` +
+        [0, 72, 144, 216, 288].map(a => `<path transform="rotate(${a} ${cx} ${cy})" d="M${cx} ${cy - r * .26}c${r * .3} ${-r * .3} ${r * .62} ${-r * .44} ${r * .74} ${-r * .3}"/>`).join('');
+    const I = {
+        laptop: `<rect x="26" y="14" width="68" height="46" rx="3"/><rect x="31" y="19" width="58" height="36" rx="1"/><path d="M16 64H104L98 74H22Z"/><path d="M52 64v2h16v-2"/><path ${A} d="M38 29h22M38 36h34M38 43h14"/>`,
+        laptopg: `<path d="M24 16h72a3 3 0 0 1 3 3v40H21V19a3 3 0 0 1 3-3z"/><rect x="26" y="21" width="68" height="34" rx="1"/><path d="M12 62H108L102 76H18Z"/><path ${A} d="M20 70h80"/><path ${A} d="M52 30l12 8-12 8z"/><path d="M30 62l-2 6M90 62l2 6"/>`,
+        desktop: `<rect x="40" y="10" width="40" height="76" rx="4"/><circle cx="60" cy="24" r="4" ${A}/><path d="M48 40h24M48 46h24M48 52h24M48 72h10"/><path d="M46 86v3M74 86v3"/>`,
+        mini: `<rect x="22" y="38" width="76" height="24" rx="4"/><path d="M30 46h28M30 52h20"/><circle cx="88" cy="50" r="2.5" ${A}/><path d="M28 62v4M92 62v4"/><path d="M14 74h92" stroke-dasharray="2 4"/>`,
+        aiopc: `<rect x="14" y="10" width="92" height="62" rx="4"/><rect x="19" y="15" width="82" height="46" rx="1"/><path d="M50 72l-5 14h30l-5-14"/><path ${A} d="M28 50q12-18 26-8t34-16"/>`,
+        server: `<rect x="14" y="16" width="92" height="18" rx="2"/><rect x="14" y="39" width="92" height="18" rx="2"/><rect x="14" y="62" width="92" height="18" rx="2"/><path d="M22 25h34M22 48h34M22 71h34"/><path ${A} d="M90 25h.01M96 25h.01M90 48h.01M96 48h.01M90 71h.01M96 71h.01" stroke-width="4"/>`,
+        tower: `<rect x="30" y="6" width="60" height="84" rx="4"/><rect x="35" y="11" width="50" height="74" rx="2"/>${fan(60, 27, 9)}${fan(60, 48, 9)}${fan(60, 69, 9)}`,
+        set: `<rect x="6" y="12" width="70" height="46" rx="3"/><rect x="10" y="16" width="62" height="38" rx="1"/><path d="M41 58v9M30 69h22"/><rect x="84" y="18" width="30" height="60" rx="3"/>${fan(99, 34, 7)}${fan(99, 56, 7)}<rect x="12" y="78" width="58" height="8" rx="2"/>`,
+        monitor: `<rect x="10" y="10" width="100" height="60" rx="3"/><rect x="15" y="15" width="90" height="50" rx="1"/><path d="M60 70v10M44 82h32"/><path ${A} d="M22 54q14-18 28-8t30-14 18-6"/>`,
+        cpu: `<rect x="34" y="22" width="52" height="52" rx="4"/><rect x="42" y="30" width="36" height="36" rx="2" ${A}/><path d="M40 22v-6M48 22v-6M56 22v-6M64 22v-6M72 22v-6M80 22v-6M40 74v6M48 74v6M56 74v6M64 74v6M72 74v6M80 74v6M34 28h-6M34 36h-6M34 44h-6M34 52h-6M34 60h-6M34 68h-6M86 28h6M86 36h6M86 44h6M86 52h6M86 60h6M86 68h6"/><circle cx="47.5" cy="60.5" r="1.8"/>`,
+        board: `<rect x="14" y="8" width="92" height="80" rx="3"/><rect x="50" y="18" width="26" height="26" rx="1" ${A}/><rect x="56" y="24" width="14" height="14" rx="1"/><rect x="84" y="14" width="3" height="40"/><rect x="90" y="14" width="3" height="40"/><rect x="96" y="14" width="3" height="40"/><rect x="20" y="14" width="22" height="30" rx="1"/><rect x="22" y="56" width="54" height="5" rx="1" ${A}/><rect x="22" y="70" width="54" height="5" rx="1"/><rect x="84" y="62" width="14" height="14" rx="1"/>`,
+        ram: `<path d="M12 34H108a2 2 0 0 1 2 2V58H63v-3h-5v3H10V36a2 2 0 0 1 2-2z"/><rect x="18" y="40" width="12" height="12" rx="1"/><rect x="36" y="40" width="12" height="12" rx="1"/><rect x="70" y="40" width="12" height="12" rx="1"/><rect x="88" y="40" width="12" height="12" rx="1"/><path d="M16 58v4M24 58v4M32 58v4M40 58v4M48 58v4M72 58v4M80 58v4M88 58v4M96 58v4M104 58v4"/><path ${A} d="M14 28H106"/>`,
+        gpu: `<rect x="10" y="24" width="102" height="40" rx="4"/>${fan(40, 44, 14)}${fan(80, 44, 14)}<path d="M26 64v6h50v-6"/><path d="M6 18V72"/><path d="M6 18h6"/>`,
+        ssd: `<rect x="8" y="38" width="104" height="20" rx="2"/><rect x="28" y="42" width="22" height="12" rx="1" ${A}/><rect x="56" y="42" width="22" height="12" rx="1"/><rect x="84" y="43" width="10" height="10" rx="1"/><path d="M112 44a4 4 0 0 0 0 8"/><path d="M8 44h6v8H8"/>`,
+        ssd25: `<rect x="26" y="12" width="68" height="70" rx="4"/><rect x="34" y="22" width="52" height="30" rx="2" ${A}/><path d="M42 30h24M42 38h36M42 44h16"/><path d="M44 82v4h32v-4"/>`,
+        hdd: `<rect x="32" y="8" width="56" height="78" rx="9"/><path d="M42 24h36M42 31h22"/><circle cx="60" cy="72" r="2.5" ${A}/><path d="M60 86v4c0 4 8 4 8 0" stroke-dasharray="3 3"/>`,
+        psu: `<rect x="12" y="20" width="96" height="56" rx="4"/><circle cx="46" cy="48" r="21"/><circle cx="46" cy="48" r="14" ${A}/><circle cx="46" cy="48" r="5"/><path d="M28 38h36M26 48h40M28 58h36" stroke-dasharray="2 3"/><rect x="80" y="32" width="16" height="11" rx="2"/><rect x="82" y="52" width="12" height="9" rx="2" ${A}/>`,
+        aio: `<rect x="6" y="12" width="108" height="34" rx="3"/>${fan(26, 29, 12)}${fan(60, 29, 12)}${fan(94, 29, 12)}<path d="M44 46c0 16 8 20 13 24M76 46c0 16-8 20-13 24"/><circle cx="60" cy="78" r="10"/><circle cx="60" cy="78" r="5" ${A}/>`,
+        air: `<rect x="32" y="8" width="56" height="62" rx="2"/><path d="M32 15h56M32 22h56M32 29h56M32 36h56M32 43h56M32 50h56M32 57h56M32 64h56" stroke-dasharray="1 0"/>${fan(60, 39, 20)}<rect x="44" y="76" width="32" height="8" rx="2"/><path d="M48 70v6M56 70v6M64 70v6M72 70v6"/>`,
+        fan: `<rect x="22" y="10" width="76" height="76" rx="12"/>${fan(60, 48, 31)}<circle cx="30" cy="18" r="2"/><circle cx="90" cy="18" r="2"/><circle cx="30" cy="78" r="2"/><circle cx="90" cy="78" r="2"/>`,
+        case: `<rect x="30" y="6" width="60" height="84" rx="4"/><rect x="34" y="10" width="38" height="76" rx="2" ${A}/><path d="M78 14v68M84 14v68" stroke-dasharray="2 3"/><path d="M40 20h22M40 26h14"/><path d="M36 90v3M84 90v3"/>`,
+        headset: `<path d="M28 58V48a32 32 0 0 1 64 0v10"/><rect x="18" y="54" width="18" height="28" rx="7"/><rect x="84" y="54" width="18" height="28" rx="7"/><path ${A} d="M27 82q2 10 22 9"/><circle cx="51" cy="91" r="2.5" ${A}/>`,
+        speaker: `<rect x="12" y="18" width="38" height="64" rx="5"/><circle cx="31" cy="36" r="7"/><circle cx="31" cy="62" r="12" ${A}/><circle cx="31" cy="62" r="4"/><rect x="70" y="18" width="38" height="64" rx="5"/><circle cx="89" cy="36" r="7"/><circle cx="89" cy="62" r="12" ${A}/><circle cx="89" cy="62" r="4"/>`,
+        mouse: `<path d="M60 12c18 0 26 14 26 34v16c0 18-12 28-26 28S34 80 34 62V46c0-20 8-34 26-34z"/><path d="M60 12v28M34 44h52"/><rect x="57" y="22" width="6" height="11" rx="3" ${A}/>`,
+        keyboard: `<rect x="6" y="28" width="108" height="42" rx="5"/><path d="M15 38h90M15 46h90M15 54h90" stroke-dasharray="7 3"/><path ${A} d="M36 62h48"/>`,
+        webcam: `<circle cx="60" cy="38" r="24"/><circle cx="60" cy="38" r="11" ${A}/><circle cx="60" cy="38" r="4"/><path d="M48 62l-6 18h36l-6-18"/><circle cx="76" cy="22" r="1.5"/>`,
+        tablet: `<rect x="30" y="8" width="60" height="80" rx="7"/><rect x="35" y="15" width="50" height="66" rx="2"/><path ${A} d="M42 26h20M42 33h30M42 40h12"/><circle cx="60" cy="11.5" r="1"/>`,
+        router: `<rect x="14" y="50" width="92" height="24" rx="7"/><path d="M30 50L22 14M60 50V12M90 50l8-36"/><path ${A} d="M34 62h.01M46 62h.01M58 62h.01M70 62h.01M82 62h.01" stroke-width="4"/><path d="M28 80h64" stroke-dasharray="2 4"/>`,
+        mesh: `<rect x="8" y="32" width="30" height="44" rx="12"/><rect x="45" y="20" width="30" height="56" rx="12"/><rect x="82" y="32" width="30" height="44" rx="12"/><path ${A} d="M38 54h7M75 54h7" stroke-dasharray="2 2"/><path ${A} d="M23 40h.01M60 28h.01M97 40h.01" stroke-width="4"/>`,
+        switch: `<rect x="6" y="32" width="108" height="32" rx="3"/><path d="M14 42h8v9h-8zM26 42h8v9h-8zM38 42h8v9h-8zM50 42h8v9h-8zM62 42h8v9h-8zM74 42h8v9h-8zM86 42h8v9h-8z"/><path ${A} d="M14 57h8M26 57h8M38 57h8M50 57h8M62 57h8M74 57h8M86 57h8"/><circle cx="104" cy="47" r="2.5"/>`,
+        ap: `<circle cx="60" cy="48" r="36"/><circle cx="60" cy="48" r="27"/><circle cx="60" cy="48" r="5" ${A}/><path ${A} d="M44 30a24 24 0 0 1 32 0" stroke-dasharray="3 4"/>`,
+        pcie: `<rect x="12" y="28" width="80" height="32" rx="2"/><rect x="32" y="36" width="20" height="16" rx="1" ${A}/><path d="M24 60v6h40v-6"/><path d="M96 20V70M96 20h8"/><path d="M100 28L108 6M100 46l12-18"/>`,
+        dongle: `<rect x="32" y="34" width="46" height="28" rx="7"/><rect x="78" y="40" width="20" height="16" rx="1"/><path d="M84 45h8M84 51h8"/><rect x="20" y="40" width="12" height="16" rx="2"/><circle cx="48" cy="48" r="3" ${A}/>`,
+        ups: `<rect x="34" y="8" width="52" height="80" rx="6"/><rect x="42" y="18" width="36" height="16" rx="2" ${A}/><circle cx="50" cy="46" r="3"/><circle cx="60" cy="46" r="3"/><circle cx="70" cy="46" r="3"/><path d="M44 60h32M44 66h32M44 72h32"/>`,
+        powerbank: `<rect x="36" y="10" width="48" height="78" rx="10"/><rect x="54" y="14" width="12" height="3" rx="1.5"/><path ${A} d="M63 32l-9 15h8l-4 13 11-17h-8z"/><path ${A} d="M48 76h.01M56 76h.01M64 76h.01M72 76h.01" stroke-width="4"/>`,
+        strip: `<rect x="8" y="36" width="104" height="26" rx="9"/><rect x="18" y="42" width="14" height="14" rx="3"/><rect x="38" y="42" width="14" height="14" rx="3"/><rect x="58" y="42" width="14" height="14" rx="3"/><path d="M25 45v3M22 52h6M45 45v3M42 52h6M65 45v3M62 52h6"/><rect x="82" y="43" width="20" height="12" rx="3" ${A}/><path d="M8 49c-6 0-6 16 0 24"/>`,
+        printer: `<rect x="12" y="34" width="96" height="34" rx="4"/><path d="M32 34V12h56v22"/><path d="M30 68v18h60V68"/><path d="M38 76h44M38 81h30"/><rect x="82" y="40" width="18" height="8" rx="2" ${A}/><path d="M22 58h76"/>`,
+        pad: `<path d="M32 30h56c12 0 20 10 22 24l2 14c1 8-6 13-12 9l-12-10H40l-12 10c-6 4-13-1-12-9l2-14c2-14 10-24 22-24z"/><path d="M38 44v12M32 50h12"/><circle cx="82" cy="44" r="2.5" ${A}/><circle cx="88" cy="50" r="2.5" ${A}/><circle cx="82" cy="56" r="2.5" ${A}/><circle cx="76" cy="50" r="2.5" ${A}/><circle cx="50" cy="62" r="5"/><circle cx="70" cy="62" r="5"/>`,
+        wheel: `<circle cx="60" cy="42" r="30"/><circle cx="60" cy="42" r="10" ${A}/><path d="M30 42h20M70 42h20M60 52v20"/><path d="M38 84h44l-6-8H44z"/>`,
+        chair: `<rect x="42" y="8" width="36" height="42" rx="11" ${A}/><path d="M36 50h48l-4 10H40z"/><path d="M34 44v12M86 44v12M60 60v14M40 86l20-12 20 12M60 74v13"/><circle cx="40" cy="88" r="2"/><circle cx="80" cy="88" r="2"/><circle cx="60" cy="89" r="2"/>`,
+        desk: `<rect x="8" y="30" width="104" height="8" rx="2"/><rect x="26" y="38" width="6" height="42"/><rect x="88" y="38" width="6" height="42"/><path d="M16 82h26M78 82h26"/><rect x="96" y="38" width="10" height="5" rx="1" ${A}/><rect x="42" y="10" width="36" height="20" rx="2"/>`,
+        capture: `<rect x="30" y="34" width="60" height="28" rx="6"/><rect x="90" y="42" width="10" height="12" rx="1"/><path d="M30 48H12"/><circle cx="48" cy="48" r="4" ${A}/><path d="M60 44h20M60 52h12"/>`,
+        cable: `<path d="M22 66c0-26 26-26 26 0s26 26 26 0 26-26 26 0" ${A}/><rect x="10" y="62" width="12" height="14" rx="2"/><rect x="100" y="62" width="12" height="14" rx="2"/>`,
+        box: `<path d="M60 12l36 18v36L60 84 24 66V30z"/><path d="M24 30l36 18 36-18M60 48v36"/><path ${A} d="M42 21l36 18"/>`
+    };
+    const sym = Object.entries(I).map(([k, v]) =>
+        `<symbol id="i-${k}" viewBox="0 0 120 96"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--sw,1.6)">${v}</g></symbol>`).join('');
+    return {
+        keys: Object.keys(I), svg: `<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">${sym}</svg>` };
+}

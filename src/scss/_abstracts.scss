@@ -1,0 +1,96 @@
+// =============================================================================
+// Abstracts: tokens and mixins. Every other partial starts with
+//   @use 'abstracts' as *;
+// Nothing in here outputs CSS on its own.
+// =============================================================================
+@use 'sass:map';
+@use 'sass:math';
+
+// ---------------------------------------------------------------- colours
+$colors: (
+    'ink': #0c0d0f,
+    'ink-2': #141619,
+    'ink-3': #1d2024,
+    'ink-text': #eceded,
+    'ink-mute': #9ba1a9,
+    'paper': #f2f1ee,
+    'paper-2': #e8e6e1,
+    'plate': #ffffff,
+    'line': #dad7d0,
+    'text': #111215,
+    'mute': #5d626a,
+    'cy': #17c8e9,
+    'cy-hi': #6fe3f7,
+    'cy-ink': #006c82,
+    'ok': #1c9a57,
+    'low': #c97f00,
+    'order': #767b83,
+    'bad': #d2493c,
+    'wa': #1fa855
+);
+@function c($name) { @return var(--#{$name}); }
+
+// ---------------------------------------------------------------- breakpoints
+$bp: ('sm': 640px, 'md': 980px, 'lg': 1180px, 'xl': 1440px);
+@mixin below($k) { @media (max-width: map.get($bp, $k)) { @content; } }
+@mixin above($k) { @media (min-width: map.get($bp, $k) + 1px) { @content; } }
+@mixin hover { @media (hover: hover) and (pointer: fine) { @content; } }
+@mixin touch { @media (hover: none), (pointer: coarse) { @content; } }
+@mixin reduced { @media (prefers-reduced-motion: reduce) { @content; } }
+
+// ---------------------------------------------------------------- type
+$f: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+$ease: cubic-bezier(.2, .7, .1, 1);
+$ease-io: cubic-bezier(.7, 0, .2, 1);
+
+@mixin display($min, $vw, $max, $stretch: 125%) {
+    font-stretch: $stretch;
+    font-weight: 800;
+    font-size: clamp(#{$min}, #{$vw}, #{$max});
+    letter-spacing: -.035em;
+    line-height: .94;
+}
+@mixin mono-label($size: 11px) {
+    font-family: $mono;
+    font-size: $size;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+@mixin line-clamp($n) {
+    display: -webkit-box;
+    -webkit-line-clamp: $n;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+@mixin sr-only {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+// ---------------------------------------------------------------- surfaces
+@mixin surface($radius: var(--r)) {
+    background: c('plate');
+    border: 1px solid c('line');
+    border-radius: $radius;
+}
+@mixin dark-surface($radius: var(--r)) {
+    --mute: #{map.get($colors, 'ink-mute')};
+    background: c('ink-2');
+    border: 1px solid c('ink-line');
+    border-radius: $radius;
+    color: c('ink-text');
+}
+@mixin lift {
+    transition: border-color .3s, box-shadow .5s $ease, transform .5s $ease;
+    @include hover {
+        &:hover { border-color: #c4c0b7; box-shadow: 0 28px 44px -30px rgba(0, 0, 0, .35); transform: translateY(-3px); }
+    }
+}
+@mixin round-icon($size: 40px) {
+    width: $size; height: $size; border-radius: 50%;
+    display: grid; place-items: center; flex: none;
+    svg { width: math.div($size, 2.3); height: math.div($size, 2.3); }
+}

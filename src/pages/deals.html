@@ -1,0 +1,22 @@
+<!--- {"page": "deals", "tab": "shop", "title": "Price drops · Technotronics", "description": "Products below the shop's previous price at Technotronics Ltd, Vacoas: gaming PCs, components, desktops, laptops and more.", "noBoot": true} --->
+<section class="ph">
+    <canvas class="pcb" id="pcb" aria-hidden="true"></canvas>
+    <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="{{root}}index.html">Home</a><span><a href="{{root}}shop.html">Shop</a></span><span>Price drops</span></nav>
+        <h1 class="h2">Price drops</h1>
+        <p class="lead">Every product here is below the price the shop listed it at before. No made-up "was" prices: the old price is the shop's own.</p>
+        <div class="deal-stats"><div><b class="num" data-count-to="{{@ dealCount}}">{{@ dealCount}}</b>products cheaper</div><div><b class="num">{{@ dealMax}}%</b>biggest drop</div><div><b class="num">{{@ dealMaxRs}}</b>biggest saving</div></div>
+    </div>
+</section>
+<section class="sec tight">
+    <div class="wrap">
+        <div class="deal-top">
+            <div class="chips" id="dchips" role="group" aria-label="Department">{{@ dealChips}}</div>
+            <div class="sel"><select id="dsort" aria-label="Sort"><option value="pct">Biggest drop (%)</option><option value="rs">Biggest saving (Rs)</option><option value="pa">Price: low to high</option><option value="pd">Price: high to low</option></select></div>
+        </div>
+        <h2 class="sr">All price drops</h2>
+        <div class="grid" id="dgrid">{{@ dealGrid}}</div>
+        <p class="note">Old price = the price the shop listed before the drop. Stock and prices are confirmed with you before anything is charged.</p>
+    </div>
+</section>
+<section class="band"><div class="wrap"><h2 class="h2">Looking for something that isn't here? Ask us.</h2><a class="btn mag" href="{{waAdvice}}" target="_blank" rel="noopener">{{icon:wa}} WhatsApp {{phone1}}</a></div></section>

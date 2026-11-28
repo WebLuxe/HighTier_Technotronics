@@ -1,0 +1,33 @@
+<!--- {"page": "shop", "title": "Shop · Technotronics", "description": "Laptops, gaming PCs, components, monitors, networking, UPS and printers from Technotronics Ltd, Vacoas. Real prices in rupees and live stock.", "noBoot": true} --->
+<section class="ph">
+    <canvas class="pcb" id="pcb" aria-hidden="true"></canvas>
+    <div class="wrap">
+        <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"><a href="{{root}}index.html">Home</a><span>Shop</span></nav>
+        <h1 class="h2" id="title">Shop everything</h1>
+        <p class="lead" id="lead">{{count}} products from the shop's own stock, with the price you pay at the counter.</p>
+    </div>
+</section>
+
+<div class="wrap shop">
+    <aside class="flt" id="flt" aria-label="Filters">
+        <div class="fh"><b>Filters</b><button class="ib" type="button" data-fclose aria-label="Close filters">{{icon:x}}</button></div>
+        <section><h2 class="fh">Department</h2><div class="dlist" id="f-dept">{{@ shopDepts}}</div></section>
+        <section><h2 class="fh">Availability</h2><div id="f-stock">{{@ shopStock}}</div></section>
+        <section><h2 class="fh">Price (Rs)</h2><div class="price-in"><label>Min<input type="number" inputmode="numeric" min="0" step="500" id="f-min" placeholder="0"></label><label>Max<input type="number" inputmode="numeric" min="0" step="500" id="f-max" placeholder="any"></label></div></section>
+        <section><h2 class="fh">Brand</h2><div class="brandlist" id="f-brand">{{@ shopBrands}}</div></section>
+        <button class="btn block apply" type="button" data-fclose>Show results</button>
+    </aside>
+    <div>
+        <div class="tb">
+            <button class="btn line sm fbtn" type="button" data-fopen>{{icon:filter}} Filters</button>
+            <label class="q">{{icon:search}}<input type="search" id="q" placeholder="Search in this list" aria-label="Search in this list" autocomplete="off"></label>
+            <div class="sel"><select id="sort" aria-label="Sort"><option value="feat">Featured</option><option value="pa">Price: low to high</option><option value="pd">Price: high to low</option><option value="save">Biggest saving</option><option value="az">Name: A to Z</option></select></div>
+            <div class="view" role="group" aria-label="View"><button type="button" data-view="grid" aria-label="Grid" class="on">{{icon:grid}}</button><button type="button" data-view="list" aria-label="List">{{icon:list}}</button></div>
+        </div>
+        <div class="pills" id="pills"></div>
+        <h2 class="sr">Products</h2>
+        <p class="cnt" id="cnt" aria-live="polite">{{@ shopCount}}</p>
+        <div class="grid" id="grid">{{@ shopGrid}}</div>
+        <div class="more"><button class="btn line" type="button" id="loadmore">Show more</button></div>
+    </div>
+</div>

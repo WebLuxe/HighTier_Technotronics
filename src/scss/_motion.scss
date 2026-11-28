@@ -1,0 +1,133 @@
+// =============================================================================
+// Motion: boot screen, page transitions (View Transitions + shutter fallback),
+// scroll reveals, split headings, keyframes, reduced motion
+// =============================================================================
+@use 'abstracts' as *;
+
+// ---------------------------------------------------------------- cover while the boot screen or shutter is set up
+// (set by the inline script in <head>; fades by itself after 4 s in case scripts fail to load)
+html.tt-nav body::before {
+    content: ''; position: fixed; inset: 0; background: c('ink'); z-index: 199;
+    animation: coverOut .3s 4s forwards;
+}
+
+// ---------------------------------------------------------------- boot screen (first visit of the session)
+#boot { display: none; }
+html.tt-boot #boot { display: grid; animation: coverOut .3s 7s forwards; } // safety: never stuck if the script fails
+#boot.on { display: grid; animation: none; }
+#boot {
+    position: fixed; inset: 0; z-index: 200; place-items: center; font-family: $mono; color: c('ink-text');
+    .half { position: absolute; left: 0; right: 0; height: 50.5%; background: c('ink'); transition: transform .8s $ease-io; &.t { top: 0; } &.b { bottom: 0; &::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: c('cy'); box-shadow: 0 0 20px c('cy'); opacity: 0; transition: opacity .2s; } } }
+    .bt-in { position: relative; z-index: 2; width: min(640px, calc(100% - 40px)); }
+    .bt-log { font-size: 13px; line-height: 1.75; color: c('ink-mute'); min-height: 11.5em; margin: 0 0 34px; white-space: pre-wrap; b { color: c('ink-text'); font-weight: 500; } i { font-style: normal; color: c('cy'); } .cur { display: inline-block; width: .6em; height: 1.1em; background: c('cy'); vertical-align: -2px; animation: blink 1s steps(2) infinite; } @include below('sm') { font-size: 11.5px; } }
+    .bt-logo {
+        font-family: $f; font-stretch: 125%; font-weight: 800; font-size: clamp(30px, 7.4vw, 62px); letter-spacing: .02em; line-height: 1;
+        position: relative; display: inline-block; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, .22);
+        .fill { position: absolute; inset: 0; color: c('ink-text'); -webkit-text-stroke: 0; clip-path: inset(0 100% 0 0); transition: clip-path 1s $ease-io; span { color: c('cy'); } }
+        &::after { content: ''; position: absolute; top: -12%; bottom: -12%; width: 2px; left: 0; background: c('cy'); box-shadow: 0 0 18px 2px c('cy'); opacity: 0; }
+    }
+    .bt-bar { height: 2px; background: rgba(255, 255, 255, .1); margin-top: 26px; position: relative; overflow: hidden; border-radius: 2px; i { position: absolute; inset: 0; background: c('cy'); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .3s linear; } }
+    .bt-meta { display: flex; justify-content: space-between; margin-top: 12px; @include mono-label; font-weight: 400; color: c('ink-mute'); }
+    .bt-skip { position: absolute; right: 20px; bottom: calc(20px + var(--safe-b)); z-index: 3; @include mono-label; font-weight: 400; letter-spacing: .1em; color: c('ink-mute'); padding: 10px 12px; border: 1px solid c('ink-line'); border-radius: 999px; &:hover { color: c('ink-text'); border-color: rgba(255, 255, 255, .3); } }
+    &.lit .bt-logo { .fill { clip-path: inset(0 0 0 0); } &::after { animation: scan 1s $ease-io forwards; } }
+    &.out { pointer-events: none; .bt-in, .bt-skip { opacity: 0; transform: scale(.98); transition: opacity .3s, transform .4s $ease; } .half.b::before { opacity: 1; } .half.t { transform: translateY(-101%); transition-delay: .18s; } .half.b { transform: translateY(101%); transition-delay: .18s; } }
+}
+
+// ---------------------------------------------------------------- View Transitions between pages (Chrome, Edge, Safari 18.2+)
+@view-transition { navigation: auto; }
+::view-transition-group(root) { animation-duration: .55s; animation-timing-function: $ease-io; }
+::view-transition-old(root) { animation: .45s $ease-io both vtOut; }
+::view-transition-new(root) { animation: .55s $ease both vtIn; }
+html:active-view-transition-type(forward)::view-transition-old(root) { animation-name: vtOutL; }
+html:active-view-transition-type(forward)::view-transition-new(root) { animation-name: vtInR; }
+html:active-view-transition-type(back)::view-transition-old(root) { animation-name: vtOutR; }
+html:active-view-transition-type(back)::view-transition-new(root) { animation-name: vtInL; }
+// header and tab bar stay put while the page moves underneath
+::view-transition-group(site-header), ::view-transition-group(tabbar) { animation: none; }
+::view-transition-old(site-header), ::view-transition-old(tabbar) { display: none; }
+::view-transition-new(site-header), ::view-transition-new(tabbar) { animation: none; }
+// the tapped product photo grows into the product page
+::view-transition-group(pimg) { animation-duration: .6s; animation-timing-function: $ease; z-index: 3; }
+::view-transition-old(pimg), ::view-transition-new(pimg) { height: 100%; object-fit: contain; animation-duration: .6s; }
+// a cyan scan line runs across the new page as it arrives
+html.vt-in body::after {
+    content: ''; position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 300; pointer-events: none;
+    background: c('cy'); box-shadow: 0 0 20px c('cy'); animation: vtLine .7s $ease-io forwards;
+}
+
+// same-page View Transition: a grid re-sorts and the cards glide to their new places
+html.vt-grid::view-transition-old(root) { animation: .22s ease both vtFadeOut; }
+html.vt-grid::view-transition-new(root) { animation: .3s ease both vtFadeIn; }
+html.vt-grid::view-transition-group(*) { animation-duration: .5s; animation-timing-function: $ease; }
+
+// ---------------------------------------------------------------- shutter (browsers without View Transitions)
+#shutter {
+    position: fixed; inset: 0; z-index: 190; pointer-events: none; display: grid; place-items: center; color: c('ink-text');
+    @include mono-label(12px); font-weight: 400; letter-spacing: .12em;
+    &::before { content: ''; position: absolute; inset: 0; background: c('ink'); transform: scaleY(0); transform-origin: bottom; transition: transform .5s $ease-io; }
+    &::after { content: ''; position: absolute; left: 0; right: 0; height: 1px; top: 50%; background: c('cy'); box-shadow: 0 0 22px c('cy'); transform: scaleX(0); transition: transform .45s $ease-io; }
+    span { position: relative; z-index: 2; opacity: 0; transform: translateY(8px); transition: opacity .25s, transform .35s $ease; display: flex; gap: 10px; align-items: center; max-width: 80vw; text-align: center; &::before { content: ''; width: 8px; height: 8px; background: c('cy'); border-radius: 2px; flex: none; } }
+    &.on { pointer-events: all; &::before { transform: scaleY(1); } &::after { transform: scaleX(1); transition-delay: .15s; } span { opacity: 1; transform: none; transition-delay: .25s; } }
+    &.open::before { transform-origin: top; }
+}
+
+// ---------------------------------------------------------------- page entrances: pure CSS, so the very first paint already holds the content
+@keyframes riseIn { from { opacity: .02; transform: translateY(22px); } }
+@keyframes scaleIn { from { opacity: .02; transform: scale(.94); } }
+@keyframes lineIn { from { opacity: .02; transform: translateY(62%); } }
+.js {
+    .ph .wrap > *, .gx-hero .wrap > div:first-child > *, .bz-hero .wrap > div:first-child > *, .hero .fade-up { animation: riseIn .9s $ease both; }
+    .ph .wrap > :nth-child(2), .gx-hero .wrap > div:first-child > :nth-child(2), .bz-hero .wrap > div:first-child > :nth-child(2) { animation-delay: .06s; }
+    .ph .wrap > :nth-child(3), .gx-hero .wrap > div:first-child > :nth-child(3), .bz-hero .wrap > div:first-child > :nth-child(3) { animation-delay: .14s; }
+    .ph .wrap > :nth-child(n+4), .gx-hero .wrap > div:first-child > :nth-child(n+4), .bz-hero .wrap > div:first-child > :nth-child(n+4) { animation-delay: .22s; }
+    .gx-hero .wrap > div:first-child > :nth-child(n+6), .bz-hero .wrap > div:first-child > :nth-child(n+6) { animation-delay: .32s; }
+    .hero .display .ln { display: block; overflow: hidden; padding-bottom: .04em; > span { display: inline-block; animation: lineIn 1s $ease both; } }
+    .hero .display .ln:nth-child(2) > span { animation-delay: .08s; } .hero .display .ln:nth-child(3) > span { animation-delay: .16s; }
+    .hero .d1 { animation-delay: .25s; } .hero .d2 { animation-delay: .35s; } .hero .d3 { animation-delay: .45s; } .hero .d4 { animation-delay: .5s; }
+    .gx-hero .rig, .bz-hero .net { animation: scaleIn 1.2s .18s $ease both; }
+}
+// while the boot screen is up, the entrances wait, then play as it opens
+html.tt-boot :is(.hero, .gx-hero, .bz-hero, .ph) * { animation-play-state: paused !important; }
+
+// ---------------------------------------------------------------- scroll reveals (only when JS runs, so content never hides without it)
+.js {
+    [data-r] { opacity: 0; transform: translateY(26px); transition: opacity .9s $ease, transform 1s $ease; transition-delay: calc(var(--i, 0) * 70ms); &.in { opacity: 1; transform: none; } }
+    [data-r='fade'] { transform: none; }
+    [data-r='scale'] { transform: scale(.95); &.in { transform: none; } }
+    [data-r='clip'] { opacity: 1; transform: none; clip-path: inset(0 0 100% 0); transition: clip-path 1.1s $ease-io; transition-delay: calc(var(--i, 0) * 70ms); &.in { clip-path: inset(0); } }
+    [data-split] .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; margin-bottom: -.06em; }
+    [data-split] .w > span { display: inline-block; transform: translateY(108%); transition: transform .95s $ease; transition-delay: calc(var(--i, 0) * 45ms); }
+    [data-split].in .w > span { transform: none; }
+    @include touch { [data-r] { transform: translateY(14px); } [data-r='clip'] { clip-path: none; opacity: 0; transition: opacity .8s $ease; &.in { opacity: 1; } } }
+}
+.scr { font-variant-ligatures: none; }
+.scr .g { color: c('cy'); }
+
+// ---------------------------------------------------------------- keyframes
+@keyframes blink { to { visibility: hidden; } }
+@keyframes scan { 0% { left: 0; opacity: 1; } 90% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+@keyframes coverOut { to { opacity: 0; visibility: hidden; } }
+@keyframes bump { 40% { transform: scale(1.35); } }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(47, 210, 122, .55); } 80%, 100% { box-shadow: 0 0 0 8px rgba(47, 210, 122, 0); } }
+@keyframes shimmer { to { background-position: -150% 0; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes fillx { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes scandown { to { top: 100%; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes vtOut { to { opacity: 0; transform: translateY(-12px) scale(.985); } }
+@keyframes vtIn { from { opacity: 0; transform: translateY(26px); } }
+@keyframes vtOutL { to { opacity: 0; transform: translateX(-60px); } }
+@keyframes vtInR { from { opacity: 0; transform: translateX(80px); } }
+@keyframes vtOutR { to { opacity: 0; transform: translateX(60px); } }
+@keyframes vtInL { from { opacity: 0; transform: translateX(-80px); } }
+@keyframes vtFadeOut { to { opacity: 0; } }
+@keyframes vtFadeIn { from { opacity: 0; } }
+@keyframes vtLine { 0% { transform: scaleX(0); transform-origin: left; } 55% { transform: scaleX(1); transform-origin: left; } 56% { transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
+
+// ---------------------------------------------------------------- reduced motion
+@include reduced {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    .js [data-r], .js [data-r='clip'] { opacity: 1; transform: none; clip-path: none; }
+    .js [data-split] .w > span { transform: none; }
+    @view-transition { navigation: none; }
+}

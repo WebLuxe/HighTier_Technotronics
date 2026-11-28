@@ -1,0 +1,18 @@
+<!--- {"raw": true, "title": "Technotronics"} --->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Technotronics</title>
+<script>
+/* Old product links (product.html?id=…) now live at products/<id>.html */
+(function () {
+    var id = new URLSearchParams(location.search).get('id');
+    location.replace(id ? 'products/' + encodeURIComponent(id) + '.html' : 'shop.html');
+})();
+</script>
+</head>
+<body style="background:#0c0d0f;color:#eceded;font-family:system-ui,sans-serif"><p style="padding:24px"><a href="shop.html" style="color:#17c8e9">Open the shop</a></p></body>
+</html>

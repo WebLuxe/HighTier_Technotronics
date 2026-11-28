@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" data-root="{{root}}" data-page="{{page}}">
+<head>
+{{> head}}
+</head>
+<body>
+{{bootHtml}}
+{{sprite}}
+<a class="skip" href="#main">Skip to content</a>
+{{> header}}
+<main id="main">
+{{body}}
+</main>
+{{> footer}}
+{{> tabbar}}
+{{> overlays}}
+<script src="{{root}}assets/js/catalog.js?v={{v}}" defer></script>
+<script src="{{root}}assets/js/app.js?v={{v}}" defer></script>
+</body>
+</html>

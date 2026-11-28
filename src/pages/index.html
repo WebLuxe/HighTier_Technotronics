@@ -1,0 +1,163 @@
+<!--- {"page": "home", "title": "Technotronics · Computers, gaming PCs and repairs in Vacoas, Mauritius", "description": "Laptops, gaming PCs, components, monitors, networking and UPS from Technotronics Ltd at Vacoas Square Mall. Real prices and stock, a PC Builder that checks parts fit, and repairs in our workshop since 2009.", "preloadHero": true} --->
+<section class="hero" id="hero" aria-labelledby="hero-h">
+    <canvas class="pcb" id="pcb" aria-hidden="true"></canvas>
+    <div class="wrap">
+        <div>
+            <span class="eyebrow fade-up">Vacoas Square Mall · since {{since}}</span>
+            <h1 class="display" id="hero-h">
+                <span class="ln"><span data-scramble>Build.</span></span>
+                <span class="ln"><span data-scramble>Upgrade.</span></span>
+                <span class="ln"><span><span data-scramble>Repair</span><em class="ac">.</em></span></span>
+            </h1>
+            <p class="lead fade-up d1">Computers, gaming PCs and parts from one counter in Vacoas, with a workshop behind it. Real prices, real stock, and people who build PCs every day.</p>
+            <div class="ctas fade-up d2">
+                <a class="btn cyan mag" href="{{root}}shop.html">Shop {{count}} products {{icon:arrow}}</a>
+                <a class="btn line mag" href="{{root}}builder.html">Build a PC</a>
+            </div>
+            <div class="facts fade-up d3">{{@ homeFacts}}</div>
+        </div>
+        <div class="fade-up d4">
+            <div class="sheet" id="sheet" aria-roledescription="carousel" aria-label="Featured from the shop">
+                <div class="sh-top"><span id="sh-count">Spec sheet · 01/04</span><span class="sh-ctl"><span class="dots" id="sh-dots">{{@ homeSheetDots}}</span><button class="sh-pause" id="sh-pause" type="button" aria-label="Pause the slideshow" aria-pressed="false"><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button></span></div>
+                <div class="sh-img" id="sh-img"><span class="scanl"></span>{{@ homeSheetImgs}}</div>
+                <div class="sh-body">{{@ homeSheetFirst}}</div>
+                <a class="sh-go" id="sh-go" href="{{@ homeSheetUrl}}" aria-label="Open this product"></a>
+            </div>
+            <script type="application/json" id="sheet-data">{{@ homeSheetData}}</script>
+        </div>
+    </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="tr">{{@ homeTicker}}</div></div>
+
+<section class="sec" aria-labelledby="dep-h">
+    <div class="wrap">
+        <div class="sec-h">
+            <div><span class="eyebrow">The catalogue</span><h2 class="h2" id="dep-h" data-split>Shop by department</h2></div>
+            <p class="lead">Every listing on this site comes from the shop's own stock, with the price you pay at the counter.</p>
+        </div>
+        <div class="depts">{{@ homeDepts}}</div>
+    </div>
+</section>
+
+<section class="sec tight flush-top" aria-labelledby="ways-h">
+    <div class="wrap">
+        <h2 class="sr" id="ways-h">Gaming and business</h2>
+        <div class="ways">
+            <a class="way gm" href="{{root}}gaming.html" data-r>
+                <img src="{{root}}assets/img/p/phanteks-xt-view-black-0.webp" alt="" loading="lazy" width="720" height="720">
+                <span class="eyebrow">For gamers</span>
+                <h3 class="h2">Gaming PCs, built on our bench.</h3>
+                <p class="lead">{{@ gamingCount}} ready-built towers and sets from {{@ gxFrom}}, sorted by what they can play. Watch one come together part by part.</p>
+                <span class="go"><span class="arw">{{icon:arrow}}</span>Enter the gaming floor</span>
+            </a>
+            <a class="way bz" href="{{root}}business.html" data-r style="--i:1">
+                <span class="art"><svg viewBox="0 0 120 96" aria-hidden="true"><use href="#i-server" width="120" height="96"/></svg></span>
+                <span class="eyebrow">For business</span>
+                <h3 class="h2">Networks, servers, UPS and Palladium ERP.</h3>
+                <p class="lead">Kit out an office from one counter, and keep it running with repairs and support.</p>
+                <span class="go"><span class="arw">{{icon:arrow}}</span>See business IT</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="sec tight flush-top" aria-labelledby="shelf-h">
+    <div class="wrap rail-w" id="shelf">
+        <div class="sec-h">
+            <div><span class="eyebrow">On the shelf</span><h2 class="h2" id="shelf-h" data-split>Picked from the shelf</h2></div>
+            <div class="rail-ctl"><button type="button" data-dir="-1" aria-label="Scroll back">{{icon:back}}</button><button type="button" data-dir="1" aria-label="Scroll forward">{{icon:arrow}}</button></div>
+        </div>
+        <div class="rail">{{@ homeShelf}}</div>
+        <div class="rail-prog"><i></i></div>
+    </div>
+</section>
+
+<section class="sec dark" aria-labelledby="bt-h" id="builder-teaser">
+    <div class="wrap">
+        <div class="bt">
+            <div data-r>
+                <span class="eyebrow">PC Builder</span>
+                <h2 class="h2" id="bt-h" style="margin-top:18px">Pick the parts.<br>We check <em class="ac">they fit.</em></h2>
+                <p class="lead" style="margin-top:22px">Choose a processor, motherboard, memory, graphics card and power supply from what the shop actually stocks. The builder checks they work together before you send the list. We assemble and test it in the workshop.</p>
+                <div class="checks">{{@ homeChecks}}</div>
+                <a class="btn cyan mag" href="{{root}}builder.html">Open the PC Builder {{icon:arrow}}</a>
+            </div>
+            <div class="slots" id="slots" data-r style="--i:2" aria-label="Example build">{{@ homeSlots}}</div>
+        </div>
+        <div class="sec-h" style="margin-top:clamp(80px,9vw,130px)">
+            <div><span class="eyebrow">Gaming PCs</span><h2 class="h2" data-split>Built and tested in Vacoas</h2></div>
+            <a class="link" href="{{root}}gaming.html">All {{@ gamingCount}} gaming PCs {{icon:arrow}}</a>
+        </div>
+        <div class="gz">{{@ homeGaming}}</div>
+    </div>
+</section>
+
+<section class="sec tight" aria-labelledby="deals-h">
+    <div class="wrap rail-w" id="dealrail">
+        <div class="sec-h">
+            <div><span class="eyebrow">Price drops</span><h2 class="h2" id="deals-h" data-split>Now cheaper</h2><p class="lead">{{@ dealCount}} products are below the shop's previous price, by up to {{@ dealMax}}%.</p></div>
+            <div style="display:flex;gap:14px;align-items:center"><a class="link" href="{{root}}deals.html">See all {{@ dealCount}} {{icon:arrow}}</a><div class="rail-ctl"><button type="button" data-dir="-1" aria-label="Scroll back">{{icon:back}}</button><button type="button" data-dir="1" aria-label="Scroll forward">{{icon:arrow}}</button></div></div>
+        </div>
+        <div class="rail">{{@ homeDeals}}</div>
+        <div class="rail-prog"><i></i></div>
+    </div>
+</section>
+
+<section class="sec" aria-labelledby="ws-h" id="workshop">
+    <div class="wrap ws">
+        <div>
+            <span class="eyebrow">The workshop</span>
+            <h2 class="h2" id="ws-h" style="margin-top:18px" data-split>It started as a repair bench. It still is one.</h2>
+            <p class="lead" style="margin-top:22px">Technotronics opened in {{since}} as a small workshop repairing and assembling PCs. The shop grew around it; the bench is still where the gaming PCs are built and the laptops are fixed.</p>
+            <div class="svc" style="margin-top:40px">{{@ homeSvc}}</div>
+            <div class="steps">{{@ homeSteps}}</div>
+        </div>
+        <aside class="ws-card" data-r>
+            <span class="eyebrow">Example repair ticket</span>
+            <h3 class="h3" style="margin-top:14px">Tell us what's wrong. We'll tell you what it costs before we touch it.</h3>
+            <div class="term" id="term" aria-hidden="true">{{@ homeTerm}}</div>
+            <a class="btn cyan block" href="{{root}}repairs.html">Open a repair ticket</a>
+        </aside>
+    </div>
+</section>
+
+<section class="sec tight flush-top">
+    <div class="wrap split">
+        <a class="big-tile lt" href="{{root}}shop.html?d=renewed" data-r>
+            <span class="eyebrow">Renewed</span><h2 class="h2" style="margin-top:16px">Business PCs,<br>second life.</h2>
+            <p class="lead">Dell OptiPlex, HP EliteDesk and business laptops, checked in our workshop and sold with the specs written down.</p>
+            <span class="link" style="align-self:flex-start">See {{@ renewedCount}} renewed machines {{icon:arrow}}</span>
+            <div class="from">from<b class="num">{{@ renewedFrom}}</b></div>
+            <div class="im"><svg viewBox="0 0 120 96" aria-hidden="true"><use href="#i-desktop" width="120" height="96"/></svg></div></a>
+        <a class="big-tile dk" href="{{root}}visit.html#finance" data-r style="--i:1">
+            <span class="eyebrow">Pay monthly</span><h2 class="h2" style="margin-top:16px">Spread the cost<br>with <em class="ac">CIM</em> or<br><em class="ac">Rogers Capital.</em></h2>
+            <p class="lead">Finance through CIM Finance and Rogers Capital on laptops, gaming PCs and complete sets. Ask at the counter or on WhatsApp.</p>
+            <span class="link" style="align-self:flex-start;color:var(--cy)">How it works {{icon:arrow}}</span>
+            <div class="from">Available on<b>Laptops · PCs · sets</b></div>
+            <div class="im"><svg viewBox="0 0 120 96" aria-hidden="true"><use href="#i-tower" width="120" height="96"/></svg></div></a>
+    </div>
+</section>
+
+<section aria-label="Brands in the shop"><div class="brands"><div class="tr">{{@ homeBrands}}</div></div></section>
+
+<section class="sec" aria-labelledby="visit-h" id="visit">
+    <div class="wrap">
+        <div class="sec-h">
+            <div><span class="eyebrow">Visit</span><h2 class="h2" id="visit-h" data-split>Vacoas Square Mall</h2></div>
+            <p class="lead">Try it before you buy it: see the screens, hold the laptops, and talk it through with the people who build the PCs.</p>
+        </div>
+        <div class="visit">
+            <div class="vcard" data-r>{{@ vcard}}</div>
+            <div class="map" data-r style="--i:1"><div class="map-load">Loading map…</div><iframe title="Map: Vacoas Square Mall" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src="{{map}}"></iframe>
+                <div class="pin"><b>Technotronics Ltd</b>Vacoas Square Mall, Quinze Canton<br><a class="link" href="{{directions}}" target="_blank" rel="noopener">Get directions</a></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="band">
+    <div class="wrap">
+        <h2 class="h2">Not sure what you need? Send us a message.</h2>
+        <a class="btn mag" href="{{waAdvice}}" target="_blank" rel="noopener">{{icon:wa}} WhatsApp {{phone1}}</a>
+    </div>
+</section>

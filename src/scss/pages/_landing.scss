@@ -1,0 +1,162 @@
+// =============================================================================
+// Landing pages: Gaming, Business, Price drops
+// =============================================================================
+@use '../abstracts' as *;
+
+@property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+// ================================================================= GAMING
+.gx-hero {
+    position: relative; overflow: hidden; isolation: isolate; background: c('ink'); color: c('ink-text');
+    canvas.pcb { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; opacity: .8; }
+    &::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(55% 60% at 72% 50%, rgba(23, 200, 233, .16), transparent 70%), linear-gradient(180deg, transparent 75%, c('ink')); }
+    > .wrap {
+        display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(24px, 5vw, 80px); align-items: center;
+        min-height: min(calc(100svh - var(--head) - 34px), 880px); padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(40px, 6vw, 80px);
+        @include below('md') { grid-template-columns: 1fr; min-height: 0; }
+    }
+    .display { font-size: clamp(3rem, 8.4vw, 8rem); margin-top: 20px; }
+    .lead { margin: 26px 0 32px; max-width: 46ch; }
+    .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+}
+.gx-stats {
+    display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 12px 36px; margin-top: 44px; padding-top: 22px; border-top: 1px solid c('ink-line'); font-family: $mono; font-size: 12px; color: c('ink-mute');
+    b { display: block; font-family: $f; font-stretch: 118%; font-size: clamp(22px, 2.4vw, 30px); font-weight: 800; color: c('ink-text'); letter-spacing: -.02em; margin-bottom: 2px; }
+    @include below('sm') { grid-template-columns: 1fr 1fr; }
+}
+.rig {
+    position: relative; max-width: 560px; justify-self: center; width: 100%;
+    .frame { position: relative; border-radius: 30px; padding: 2px; background: conic-gradient(from var(--a), rgba(23, 200, 233, 0) 0deg, c('cy') 70deg, rgba(23, 200, 233, 0) 140deg, rgba(23, 200, 233, 0) 360deg); animation: spinA 6s linear infinite; box-shadow: 0 60px 120px -50px rgba(23, 200, 233, .45); }
+    .glass { border-radius: 28px; overflow: hidden; background: #0d0f11; aspect-ratio: 4 / 4.6; img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); } }
+    .chipf {
+        position: absolute; display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: 14px;
+        background: rgba(12, 13, 15, .82); border: 1px solid c('ink-line'); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        font-size: 13px; font-weight: 650; box-shadow: 0 20px 40px -18px rgba(0, 0, 0, .7); animation: float 7s ease-in-out infinite;
+        small { @include mono-label(10px); font-weight: 400; color: c('cy'); }
+        &.a { left: -6%; top: 14%; } &.b { right: -5%; top: 46%; animation-delay: -2.3s; } &.c { left: 4%; bottom: 8%; animation-delay: -4.6s; }
+        @include below('sm') { font-size: 11.5px; padding: 8px 10px; &.a { left: 2%; } &.b { right: 2%; } }
+    }
+}
+.rig-cap {
+    display: flex; align-items: center; gap: 10px; margin-top: 16px; padding: 10px 14px; border-radius: 14px; border: 1px solid c('ink-line'); font-size: 13px; color: c('ink-mute'); transition: border-color .2s, color .2s;
+    span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    b { color: c('ink-text'); font-family: $mono; font-weight: 500; }
+    svg { width: 16px; height: 16px; flex: none; color: c('cy'); transition: transform .3s $ease; }
+    &:hover { border-color: rgba(23, 200, 233, .5); color: c('ink-text'); svg { transform: translateX(3px); } }
+}
+@keyframes spinA { to { --a: 360deg; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+// ---------------------------------------------------------------- tier tabs
+.tabs {
+    position: relative; display: inline-grid; grid-auto-flow: column; gap: 2px; padding: 5px; border-radius: 999px; background: rgba(255, 255, 255, .06); border: 1px solid c('ink-line'); max-width: 100%; overflow-x: auto; scrollbar-width: none;
+    button { position: relative; z-index: 1; padding: 12px 20px; border-radius: 999px; font-weight: 650; font-size: 14.5px; color: c('ink-mute'); white-space: nowrap; transition: color .3s; &[aria-selected='true'] { color: c('ink'); } @include below('sm') { padding: 11px 14px; font-size: 13.5px; } }
+    .ind { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: 999px; background: c('cy'); box-shadow: 0 8px 24px -8px rgba(23, 200, 233, .7); transition: transform .5s $ease, width .5s $ease; }
+    .lt & { background: c('plate'); border-color: c('line'); button { color: c('mute'); &[aria-selected='true'] { color: #fff; } } .ind { background: c('text'); box-shadow: none; } }
+}
+.tier-head {
+    display: grid; grid-template-columns: 1fr auto; gap: 18px 40px; align-items: end; margin: 34px 0 26px;
+    h3 { font-stretch: 118%; font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.6rem); letter-spacing: -.03em; line-height: 1; margin: 0; }
+    p { margin: 10px 0 0; color: c('ink-mute'); max-width: 60ch; }
+    .gpu-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; span { font-family: $mono; font-size: 11.5px; padding: 6px 10px; border-radius: 999px; border: 1px solid c('ink-line'); color: #c9ccd1; } }
+    .from { text-align: right; font-family: $mono; font-size: 12px; color: c('ink-mute'); b { display: block; font-family: $f; font-stretch: 118%; font-size: 32px; color: c('ink-text'); letter-spacing: -.02em; } }
+    @include below('sm') { grid-template-columns: 1fr; .from { text-align: left; } }
+}
+.tier-panel { transition: opacity .35s $ease, transform .45s $ease; &.out { opacity: 0; transform: translateY(12px); } }
+
+// ---------------------------------------------------------------- the bench: a PC assembles as you scroll
+.bench {
+    position: relative; height: 460vh; background: c('ink'); color: c('ink-text');
+    @include reduced { height: auto; }
+    .stage {
+        position: sticky; top: var(--head); height: calc(100svh - var(--head)); display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(20px, 4vw, 60px); align-items: center;
+        @include reduced { position: relative; height: auto; padding: 60px 0; }
+        @include below('md') { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-content: center; gap: 14px; padding-top: 14px; }
+    }
+    .art { position: relative; height: 100%; max-height: min(78vh, 720px); display: grid; place-items: center; @include below('md') { max-height: 44svh; } }
+    .art svg { width: 100%; height: 100%; overflow: visible; }
+    .part { opacity: 0; transform: translate(var(--dx, 0), var(--dy, 60px)); transition: transform .9s $ease, opacity .6s $ease; &.on { opacity: 1; transform: none; } }
+    .rgb { opacity: 0; transition: opacity .8s; &.on { opacity: 1; } }
+    .glowfx { filter: drop-shadow(0 0 6px rgba(23, 200, 233, .9)); }
+    .copy { position: relative; }
+    .count { font-family: $mono; font-size: 12px; color: c('ink-mute'); letter-spacing: .08em; }
+    .copy .h2 { font-size: clamp(2rem, 3.6vw, 3.4rem); }
+    // shorter screens: only the current step shows its detail line, so the price and buttons stay in view
+    @media (max-height: 860px) { li { padding: 7px 0; } li:not(.cur) small { display: none; } .copy .h2 { font-size: clamp(1.8rem, 3vw, 2.8rem); } .done { margin-top: 16px; } }
+    .prog { height: 2px; background: c('ink-line'); margin: 14px 0 24px; border-radius: 2px; overflow: hidden; i { display: block; height: 100%; background: c('cy'); transform-origin: left; transform: scaleX(var(--p, 0)); } }
+    ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; counter-reset: s; }
+    li {
+        counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 2px 12px; padding: 10px 0; border-top: 1px solid c('ink-line'); opacity: .3; transition: opacity .4s;
+        &::before { content: counter(s, decimal-leading-zero); grid-row: span 2; font-family: $mono; font-size: 12px; color: c('ink-mute'); padding-top: 3px; }
+        b { font-size: 15px; font-weight: 650; } small { font-size: 13.5px; color: c('ink-mute'); }
+        &.on { opacity: 1; } &.cur { &::before { color: c('cy'); } b { color: #fff; } }
+        @include below('md') { display: none; &.cur { display: grid; opacity: 1; } }
+    }
+    .done { margin-top: 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; opacity: 0; transform: translateY(10px); transition: opacity .5s, transform .6s $ease; &.on { opacity: 1; transform: none; } b { font-stretch: 118%; font-size: 30px; letter-spacing: -.02em; } }
+    @include reduced { .part, .rgb, li, .done { opacity: 1; transform: none; } }
+}
+
+// ---------------------------------------------------------------- GPU guide
+.gpus {
+    display: grid; gap: 1px; background: c('ink-line'); border: 1px solid c('ink-line'); border-radius: var(--r); overflow: hidden;
+    .row { display: grid; grid-template-columns: 56px 1.6fr .6fr 1.2fr .8fr 44px; gap: 18px; align-items: center; padding: 14px 18px; background: c('ink-2'); position: relative; transition: background .2s; &:hover { background: c('ink-3'); } }
+    .th { background: #101215; @include mono-label(10.5px); font-weight: 400; color: c('ink-mute'); padding-top: 12px; padding-bottom: 12px; &:hover { background: #101215; } }
+    .pic { width: 56px; height: 56px; border-radius: 10px; overflow: hidden; }
+    b { font-size: 15px; font-weight: 650; display: block; line-height: 1.3; }
+    small { font-family: $mono; font-size: 11px; color: c('ink-mute'); }
+    .res { display: flex; gap: 6px; flex-wrap: wrap; span { font-family: $mono; font-size: 11px; padding: 4px 8px; border-radius: 6px; background: rgba(255, 255, 255, .05); color: #6c7178; &.y { background: rgba(23, 200, 233, .14); color: c('cy'); } } }
+    .p { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .stretch { position: absolute; inset: 0; }
+    .add { position: relative; z-index: 2; @include round-icon(40px); background: rgba(255, 255, 255, .08); color: c('ink-text'); &:hover { background: c('cy'); color: c('ink'); } }
+    @include below('md') {
+        .row { grid-template-columns: 56px 1fr auto; grid-template-areas: 'pic name add' 'pic res p'; gap: 6px 14px; }
+        .th { display: none; } .pic { grid-area: pic; } .nm { grid-area: name; } .res { grid-area: res; } .p { grid-area: p; text-align: right; } .add { grid-area: add; } .vr { display: none; }
+    }
+}
+.note { font-size: 13px; color: c('mute'); margin: 14px 0 0; .dark & { color: c('ink-mute'); } }
+
+// ================================================================= BUSINESS
+.bz-hero {
+    position: relative; overflow: hidden; background: c('paper'); isolation: isolate; border-bottom: 1px solid c('line');
+    &::before { content: ''; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(17, 18, 21, .08) 1px, transparent 1.3px); background-size: 22px 22px; mask-image: linear-gradient(180deg, #000, transparent); }
+    > .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 80px); align-items: center; padding-top: clamp(48px, 7vw, 96px); padding-bottom: clamp(48px, 7vw, 96px); @include below('md') { grid-template-columns: 1fr; } }
+    .display { font-size: clamp(2.6rem, 6vw, 5.6rem); margin-top: 20px; }
+    .lead { margin: 24px 0 30px; max-width: 48ch; }
+    .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+    .crumbs { color: c('mute'); margin-bottom: 0; }
+}
+.net {
+    width: 100%; max-width: 600px; justify-self: center;
+    svg { width: 100%; height: auto; overflow: visible; }
+    .wire { fill: none; stroke: #bdb9b0; stroke-width: 1.5; stroke-dasharray: 4 5; animation: dash 18s linear infinite; }
+    .node rect, .node circle { fill: #fff; stroke: #26282c; stroke-width: 1.6; }
+    .node text { font-family: $mono; font-size: 10px; letter-spacing: .06em; fill: c('mute'); text-transform: uppercase; }
+    .node .acc { stroke: #0aa5c6; }
+    .pulse { fill: c('cy'); filter: drop-shadow(0 0 4px rgba(23, 200, 233, .9)); }
+}
+@keyframes dash { to { stroke-dashoffset: -400; } }
+.sol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; @include below('md') { grid-template-columns: 1fr 1fr; } @include below('sm') { grid-template-columns: 1fr; } }
+.sol-c {
+    position: relative; @include surface(20px); padding: 24px; min-height: 280px; display: flex; flex-direction: column; overflow: hidden; isolation: isolate; @include lift;
+    svg.art { width: 44%; height: auto; color: #26282c; --ac: #0aa5c6; --sw: 1.15; margin: 0 0 18px auto; transition: transform .8s $ease; }
+    @include hover { &:hover svg.art { transform: translateY(-4px) scale(1.04); } }
+    .n { font-family: $mono; font-size: 11px; color: c('mute'); }
+    h3 { font-stretch: 115%; font-weight: 800; font-size: 1.45rem; letter-spacing: -.02em; margin: 6px 0 8px; }
+    p { margin: 0 0 18px; color: c('mute'); font-size: 14.5px; }
+    .f { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-family: $mono; font-size: 12px; .arw { @include round-icon(38px); background: c('paper'); transition: background .3s, color .3s, transform .4s $ease; } }
+    @include hover { &:hover .f .arw { background: c('text'); color: c('paper'); transform: rotate(-45deg); } }
+    &.dk { background: c('ink'); color: c('ink-text'); border-color: c('ink'); p, .n { color: c('ink-mute'); } svg.art { color: #d9dbde; --ac: var(--cy); } .f .arw { background: rgba(255, 255, 255, .08); } }
+}
+.quote {
+    display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(24px, 4vw, 60px); align-items: start; @include below('md') { grid-template-columns: 1fr; }
+    .side { position: sticky; top: calc(var(--head) + 18px); @include below('md') { position: relative; top: 0; } }
+}
+.needs { display: flex; flex-wrap: wrap; gap: 8px; }
+
+// ================================================================= PRICE DROPS
+.deal-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 22px; }
+.deal-stats {
+    display: flex; gap: 10px 34px; flex-wrap: wrap; margin-top: 28px; font-family: $mono; font-size: 12px; color: c('ink-mute');
+    b { display: block; font-family: $f; font-stretch: 118%; font-size: 28px; font-weight: 800; color: c('ink-text'); letter-spacing: -.02em; }
+}
+.pc .flag.sale.big { font-size: 12px; padding: 6px 9px; }

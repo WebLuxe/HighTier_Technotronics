@@ -1,0 +1,15 @@
+{
+  "name": "technotronics",
+  "private": true,
+  "description": "Technotronics Ltd, Vacoas: computers, gaming PCs, parts and repairs",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "watch": "node tools/build.mjs --watch",
+    "serve": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "sass": "1.108.2"
+  }
+}
