@@ -51,18 +51,22 @@
 .usp {
     margin-top: clamp(12px, 1.6vw, 20px);
     .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; @include below('md') { grid-template-columns: 1fr 1fr; } }
-    .wrap > div { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: #fff; border: 1px solid c('line'); border-radius: var(--r); @include below('sm') { padding: 12px; gap: 10px; } }
-    svg { width: 26px; height: 26px; flex: none; color: c('cy-ink'); @include below('sm') { width: 22px; height: 22px; } }
+    .wrap > div {
+        display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: var(--r); color: c('ink-text');
+        background: $grain-l 0 0 / 120px 120px, $circuit-l 0 0 / 360px 360px, linear-gradient(135deg, #16181c, c('ink')); border: 1px solid c('ink-line');
+        @include below('sm') { padding: 12px; gap: 10px; }
+    }
+    svg { width: 40px; height: 40px; padding: 9px; flex: none; border-radius: 50%; color: c('cy'); background: rgba(23, 200, 233, .12); box-shadow: 0 0 22px -6px rgba(23, 200, 233, .55); @include below('sm') { width: 34px; height: 34px; padding: 8px; } }
     p { margin: 0; display: grid; gap: 2px; line-height: 1.3; }
     b { font-size: 14.5px; @include below('sm') { font-size: 13px; } }
-    span { font-size: 13px; color: c('mute'); @include below('sm') { display: none; } }
+    span { font-size: 13px; color: c('ink-mute'); @include below('sm') { display: none; } }
 }
 
 // ---------------------------------------------------------------- blocks: same head everywhere
 .blk { padding-top: clamp(44px, 5vw, 76px); &:last-of-type { padding-bottom: clamp(60px, 7vw, 104px); } & + .blk { content-visibility: auto; contain-intrinsic-size: auto 560px; } }
 .blk-h {
     display: flex; justify-content: space-between; align-items: baseline; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 20px;
-    h2 { margin: 0; font-stretch: 118%; font-weight: 800; font-size: clamp(1.6rem, 2.5vw, 2.3rem); line-height: 1.05; letter-spacing: -.03em; }
+    h2 { margin: 0; display: flex; align-items: center; font-stretch: 118%; font-weight: 800; font-size: clamp(1.6rem, 2.5vw, 2.3rem); line-height: 1.05; letter-spacing: -.03em; }
     .more { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14.5px; color: c('cy-ink'); white-space: nowrap; svg { width: 16px; height: 16px; transition: transform .3s $ease; } &:hover svg { transform: translateX(3px); } }
 }
 
@@ -71,10 +75,18 @@
 .cat-t {
     display: flex; flex-direction: column; gap: 4px; padding: 16px 18px 18px; background: #fff; border: 1px solid c('line'); border-radius: var(--r);
     @include lift;
-    .ci { width: 100%; height: clamp(70px, 7vw, 96px); margin-bottom: 10px; color: #1d1f23; --ac: #0aa5c6; --sw: 1.5; transition: transform .6s $ease; }
+    .ci {
+        width: 100%; height: clamp(92px, 8.4vw, 120px); padding: 12px; margin-bottom: 12px; border-radius: 8px; color: #1d1f23; --ac: #0aa5c6; --sw: 1.5;
+        background: radial-gradient(circle at 50% 62%, rgba(23, 200, 233, .16), transparent 62%), radial-gradient(rgba(17, 18, 21, .09) 1px, transparent 1.2px) 0 0 / 12px 12px, #f6f5f2;
+        transition: transform .6s $ease, background-color .3s;
+    }
     b { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
     span { font-size: 12.5px; color: c('mute'); }
-    &:first-child { background: c('ink'); border-color: c('ink'); color: c('ink-text'); .ci { color: #e5e7ea; --ac: var(--cy); } span { color: c('ink-mute'); } }
+    &:first-child {
+        background: $grain-l 0 0 / 120px 120px, $circuit-l 0 0 / 360px 360px, radial-gradient(80% 70% at 50% 30%, rgba(23, 200, 233, .2), transparent 70%), c('ink'); border-color: c('ink'); color: c('ink-text');
+        .ci { color: #e5e7ea; --ac: var(--cy); background: radial-gradient(circle at 50% 62%, rgba(23, 200, 233, .22), transparent 62%), radial-gradient(rgba(255, 255, 255, .08) 1px, transparent 1.2px) 0 0 / 12px 12px; filter: drop-shadow(0 0 10px rgba(23, 200, 233, .35)); }
+        span { color: c('ink-mute'); }
+    }
     @include hover { &:hover .ci { transform: translateY(-3px) scale(1.03); } }
     @include below('sm') { padding: 12px 12px 14px; b { font-size: 14.5px; } span { font-size: 11.5px; } }
 }
@@ -123,8 +135,8 @@
 
 // ---------------------------------------------------------------- flagship spotlight (the parts fly in around the case)
 .spot {
-    margin-top: clamp(44px, 5vw, 76px); padding: clamp(48px, 6vw, 96px) 0; color: c('ink-text'); overflow: hidden;
-    background: radial-gradient(60% 80% at 25% 50%, rgba(23, 200, 233, .16), transparent 70%), c('ink');
+    padding: clamp(48px, 6vw, 96px) 0; color: c('ink-text'); overflow: hidden;
+    background: radial-gradient(50% 70% at 25% 50%, rgba(23, 200, 233, .14), transparent 70%);
     content-visibility: auto; contain-intrinsic-size: auto 760px;
 }
 .spot-g { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(28px, 5vw, 80px); align-items: center; @include below('md') { grid-template-columns: 1fr; } }
@@ -190,4 +202,39 @@
     .pl { @include round-icon(32px); box-shadow: inset 0 0 0 1.5px c('line'); transition: transform .35s $ease, background .2s; }
     details[open] .pl { transform: rotate(45deg); background: c('text'); color: #fff; box-shadow: none; }
     .ans p { margin: 0 0 18px; color: #4a4e55; max-width: 64ch; line-height: 1.6; }
+}
+
+// ---------------------------------------------------------------- icon badges on section titles
+.tib {
+    display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; margin-right: 14px; border-radius: 10px;
+    background: rgba(23, 200, 233, .14); color: c('cy-ink');
+    svg { width: 22px; height: 22px; }
+    &.lg { width: 48px; height: 48px; margin: 0 0 18px; svg { width: 26px; height: 26px; } }
+    .dz &, .brz & { color: c('cy'); box-shadow: 0 0 26px -8px rgba(23, 200, 233, .7); }
+    @include below('sm') { width: 34px; height: 34px; margin-right: 10px; svg { width: 19px; height: 19px; } }
+}
+
+// ---------------------------------------------------------------- dark zones on the home page: gaming (+ the flagship), brands
+.gz {
+    margin-top: clamp(44px, 5vw, 76px); overflow: hidden;
+    > .blk { padding-top: clamp(48px, 5.4vw, 84px); }
+    .more { color: c('cy'); }
+    .blk-h h2 { color: #fff; }
+}
+.dz .tabs button, .brz .tabs button {
+    background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .14); color: c('ink-text');
+    small { color: c('ink-mute'); }
+    &:hover { border-color: rgba(255, 255, 255, .35); }
+    &[aria-selected='true'] { background: c('cy'); border-color: c('cy'); color: c('ink'); small { color: rgba(12, 13, 15, .62); } }
+}
+.dz .rail-prog { background: c('ink-line'); i { background: c('cy'); } }
+.brz {
+    @include dark-zone(100% 100%, 0% 0%); margin-top: clamp(44px, 5vw, 76px); padding-bottom: clamp(44px, 5vw, 76px);
+    .more { color: c('cy'); }
+    .blk-h h2 { color: #fff; }
+    .brands a {
+        background: rgba(255, 255, 255, .04); border-color: rgba(255, 255, 255, .1);
+        b { color: #e7e9ec; } span { color: c('ink-mute'); }
+        &:hover { border-color: rgba(23, 200, 233, .55); background: rgba(23, 200, 233, .06); b { color: #fff; } }
+    }
 }

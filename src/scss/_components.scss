@@ -13,14 +13,14 @@
 
 // ---------------------------------------------------------------- page header (inner pages)
 .ph {
-    background: c('ink'); color: c('ink-text'); padding: clamp(28px, 3.4vw, 48px) 0 clamp(28px, 3.4vw, 44px);
+    @include dark-zone(90% 0%, 10% 120%); padding: clamp(28px, 3.4vw, 48px) 0 clamp(28px, 3.4vw, 44px);
     position: relative;
     .crumbs { margin-bottom: 14px; }
     .h2 { font-stretch: 122%; font-size: clamp(2rem, 4.2vw, 3.6rem); line-height: .95; letter-spacing: -.04em; }
     .lead { margin-top: 12px; font-size: clamp(15px, 1.1vw, 17px); }
 }
 // the chip row of categories under a store page header
-.chipbar { background: c('paper'); border-bottom: 1px solid c('line'); }
+.chipbar { border-bottom: 1px solid c('line'); background: rgba(255, 255, 255, .35); }
 .chips {
     display: flex; gap: 8px; overflow-x: auto; padding: 14px 0; scrollbar-width: none; overscroll-behavior-x: contain;
     &::-webkit-scrollbar { display: none; }

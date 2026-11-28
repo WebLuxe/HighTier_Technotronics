@@ -6,7 +6,7 @@ import { rail, images, showNow } from '../fx/motion.js';
 
 const fill = panel => {
     const ids = panel.dataset.ids; if (!ids) return; delete panel.dataset.ids;
-    const cards = ids.split(',').map(id => BYID.get(id)).filter(Boolean).map((p, i) => card(p, { r: 1, i: i % 5 })).join('');
+    const cards = ids.split(',').map(id => BYID.get(id)).filter(Boolean).map((p, i) => card(p, { r: 1, i: i % 5, dark: 1 })).join('');
     panel.innerHTML = `<div class="rail-w sides"><div class="rail">${cards}</div><div class="rail-ctl"><button type="button" data-dir="-1" aria-label="Scroll back">${icon('back')}</button><button type="button" data-dir="1" aria-label="Scroll forward">${icon('arrow')}</button></div><div class="rail-prog"><i></i></div></div>`;
 };
 

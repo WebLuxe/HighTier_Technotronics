@@ -156,7 +156,7 @@ body.menu-on { overflow: hidden; }
 
 // ---------------------------------------------------------------- footer (it is also the "visit us" call to action on every page)
 .ft {
-    background: c('ink'); color: c('ink-mute'); padding: clamp(72px, 10vw, 140px) 0 26px; font-size: 14.5px;
+    @include dark-zone(100% 0%, 0% 100%); color: c('ink-mute'); padding: clamp(72px, 10vw, 140px) 0 26px; font-size: 14.5px;
     .ft-top { display: grid; grid-template-columns: 1.1fr 1.4fr; gap: 48px; align-items: end; @include below('md') { grid-template-columns: 1fr; gap: 44px; } }
     .ft-say {
         margin: 0; color: c('ink-text'); font-stretch: 125%; font-weight: 800; font-size: clamp(54px, 8.4vw, 132px); line-height: .86; letter-spacing: -.045em;

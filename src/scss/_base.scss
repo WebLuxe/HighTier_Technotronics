@@ -46,7 +46,7 @@ body {
     font-size: 16px;
     line-height: 1.55;
     color: c('text');
-    background: c('paper');
+    background: $grain-d 0 0 / 120px 120px, $circuit-d 0 0 / 360px 360px, c('paper');
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
@@ -70,6 +70,7 @@ input, select, textarea { font-size: max(16px, 1em); } // no zoom-in on iPhone
 }
 .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); }
 .dark { background: c('ink'); color: c('ink-text'); }
+.dz { @include dark-zone; }
 // dark panels inside light sections (and dark sections): muted text switches to the readable dark-theme grey
 .dark, .ws-card, .big-tile.dk, .sol-c.dk, .bsum, .nf, .pc.dk, .slots, .ft, .demo-card, .ph, .phx, .hx, .ch-in { --mute: #{map.get($colors, 'ink-mute')}; }
 .num { font-variant-numeric: tabular-nums; }

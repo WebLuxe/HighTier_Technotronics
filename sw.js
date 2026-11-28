@@ -1,7 +1,7 @@
 /* Technotronics service worker: makes repeat visits instant and keeps the site usable offline.
    Built by tools/build.mjs (the version changes on every build, which clears old caches). */
-const V = 'tt-0d14a5cb';
-const CORE = ["offline.html","assets/css/site.css?v=0d14a5cb","assets/js/app.js?v=0d14a5cb","assets/js/catalog.js?v=0d14a5cb","assets/fonts/archivo-latin.woff2","assets/fonts/jetbrains-mono-latin.woff2","assets/favicon.svg"];
+const V = 'tt-375d409c';
+const CORE = ["offline.html","assets/css/site.css?v=375d409c","assets/js/app.js?v=375d409c","assets/js/catalog.js?v=375d409c","assets/fonts/archivo-latin.woff2","assets/fonts/jetbrains-mono-latin.woff2","assets/favicon.svg"];
 
 self.addEventListener('install', e => {
     e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

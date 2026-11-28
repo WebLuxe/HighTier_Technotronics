@@ -4,7 +4,7 @@ New website proposal for **Technotronics Ltd**, the computer and gaming shop at 
 
 The finished site is plain static files (HTML, CSS, JavaScript, images). It is ready for GitHub Pages, Netlify or any web host, with nothing to install on the server. The source is SCSS and JavaScript modules in `src/`, built with one command.
 
-> **Live mode.** WhatsApp, call, email and map buttons contact the shop for real, and search engines may index the site. The site is built for **https://technotronics.mu/**; until the domain points here it also runs as a preview at https://webluxe.github.io/HighTier_Technotronics/. See *Launch on technotronics.mu*.
+> **Demo mode is on (proposal).** The WhatsApp, call, email and map buttons show a preview of what would happen instead of contacting the shop, a small label says it is a new website proposal by WebLuxe, and search engines are asked not to list it. Everything else is ready for **https://technotronics.mu/**: when the shop signs, set `demo: false` in `src/data/config.mjs`, run `npm run build`, and follow *Launch on technotronics.mu*.
 
 ## Quick start
 
@@ -142,7 +142,7 @@ The build writes: every page, `products/*.html` (and removes pages for products 
 
 ## Launch on technotronics.mu
 
-The site is already built for **technotronics.mu** (`siteUrl` in `src/data/config.mjs`) with demo mode off: Google gets the sitemap and every page's canonical address on the domain. Until the domain points here, the same site keeps running as a preview at https://webluxe.github.io/HighTier_Technotronics/ (the 404 and offline pages work at both addresses).
+The site is already built for **technotronics.mu** (`siteUrl` in `src/data/config.mjs`): the sitemap, every page's canonical address and the share previews point to the domain. **First set `demo: false` and run `npm run build`** so the buttons contact the shop for real and Google may list the site. Until the domain points here, the same site keeps running as a preview at https://webluxe.github.io/HighTier_Technotronics/ (the 404 and offline pages work at both addresses).
 
 To switch the domain over (whoever manages technotronics.mu's DNS; it currently points to the old site):
 

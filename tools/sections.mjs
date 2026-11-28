@@ -71,7 +71,7 @@ export function makeSections(P, TT) {
     S.gamingPanels = () => TIERS.map(([k], i) => {
         const list = gamingPCs.filter(p => k === 'all' || tierOf(p) === k).sort((a, b) => shelfFirst(a, b) || a.price - b.price).slice(0, 10);
         return i ? `<div class="gpan" role="tabpanel" id="gp-${k}" aria-labelledby="gt-${k}" hidden data-ids="${list.map(p => p.id).join(',')}"></div>`
-            : `<div class="gpan" role="tabpanel" id="gp-${k}" aria-labelledby="gt-${k}">${rail(list)}</div>`;
+            : `<div class="gpan" role="tabpanel" id="gp-${k}" aria-labelledby="gt-${k}">${rail(list, null, { dark: 1 })}</div>`;
     }).join('');
     S.homeDeals = () => rail(deals.slice(0, 10), 'r-deals', { showSave: 1 });
     S.dealCount = () => deals.length;

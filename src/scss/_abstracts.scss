@@ -13,8 +13,8 @@ $colors: (
     'ink-3': #1d2024,
     'ink-text': #eceded,
     'ink-mute': #9ba1a9,
-    'paper': #f2f1ee,
-    'paper-2': #e8e6e1,
+    'paper': #eae8e3,
+    'paper-2': #dfddd6,
     'plate': #ffffff,
     'line': #dad7d0,
     'text': #111215,
@@ -29,6 +29,23 @@ $colors: (
     'wa': #0e7c40
 );
 @function c($name) { @return var(--#{$name}); }
+
+// ---------------------------------------------------------------- textures
+// fine film grain (dark specks for light grounds, light specks for dark ones) and a faint circuit board
+$grain-d: url('../img/tex/grain-d.webp');
+$grain-l: url('../img/tex/grain-l.webp');
+$circuit-d: url('../img/tex/circuit-light.svg');   // dark lines, for light grounds
+$circuit-l: url('../img/tex/circuit-dark.svg');    // light lines and cyan vias, for dark grounds
+// a dark, textured ground with two soft glows (header bands, the gaming zone, the footer)
+@mixin dark-zone($a: 85% 0%, $b: 0% 100%) {
+    color: c('ink-text');
+    background:
+        $grain-l 0 0 / 120px 120px,
+        $circuit-l 0 0 / 360px 360px,
+        radial-gradient(55% 70% at $a, rgba(23, 200, 233, .17), transparent 70%),
+        radial-gradient(45% 60% at $b, rgba(40, 92, 255, .13), transparent 70%),
+        c('ink');
+}
 
 // ---------------------------------------------------------------- breakpoints
 $bp: ('sm': 640px, 'md': 980px, 'lg': 1180px, 'xl': 1440px);

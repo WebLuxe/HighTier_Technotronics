@@ -37,5 +37,6 @@ export default {
     // Demo mode: WhatsApp, calls, email and forms show what would happen instead
     // of contacting the shop, and search engines are asked not to index the site.
     // false = the live site: buttons contact the shop for real and Google may index it.
-    demo: false
+    // On (true) while the site is a proposal: set to false when Technotronics signs, then rebuild.
+    demo: true
 };
