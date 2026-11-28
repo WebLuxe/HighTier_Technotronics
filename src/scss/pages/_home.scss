@@ -288,3 +288,5 @@
 @keyframes botShake { 20% { transform: rotate(-6deg); } 50% { transform: rotate(5deg); } 80% { transform: rotate(-2deg); } }
 @keyframes ledPulse { 50% { opacity: .45; } }
 @keyframes zz { 0% { transform: translate(0, 6px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(8px, -18px); opacity: 0; } }
+// off screen: Chip's idle animations pause (fx/bot.js sets .off)
+.bot-stage.off * { animation-play-state: paused !important; }

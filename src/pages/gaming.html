@@ -38,7 +38,7 @@
     <div class="wrap">
         <div class="blk-h"><h2 id="gpu-h">Upgrading? Start with the graphics card.</h2><a class="more" href="{{root}}shop.html?d=components&amp;s=gpu">All graphics cards {{icon:arrow}}</a></div>
         <p class="blk-lead">Every graphics card the shop lists, and the resolution it is best at. A guide, not a promise: it depends on the game and the settings.</p>
-        <div class="gpus">{{@ gxGpus}}</div>
+        <div class="gpus{{@ gxGpuClamp}}">{{@ gxGpus}}</div>{{@ gxGpuMore}}
         <p class="note">Check the power supply before upgrading: the <a class="link" href="{{root}}builder.html">PC Builder</a> works out how many watts a build needs.</p>
     </div>
 </section>

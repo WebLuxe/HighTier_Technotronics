@@ -1,0 +1,160 @@
+// =============================================================================
+// Phones: everything sized for a hand. A tighter header, denser sections, products
+// two to a row everywhere, the buy button in the first screen, bigger tap targets,
+// no text under 10px. Loaded last, so it refines the rules above for small screens.
+// =============================================================================
+@use 'abstracts' as *;
+
+// ---------------------------------------------------------------- long lists: the first rows, then "Show all" (gaming page)
+.grid.clamp > :nth-child(n + 13) { display: none; }
+.gpus.clamp > .row:nth-child(n + 12) { display: none; }
+.showall { display: flex; width: fit-content; margin: 22px auto 0; }
+// the gaming levels: whole rows (12 = 3 rows of 4, or 4 rows of 3)
+@include above('lg') { .gpan .grid { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 981px) and (max-width: 1180px) { .gpan .grid { grid-template-columns: repeat(3, 1fr); } }
+@include above('sm') { .showall.sm-only { display: none; } }
+@include below('sm') { .grid.clamp > :nth-child(n + 9) { display: none; } .gpus.clamp > .row:nth-child(n + 8) { display: none; } }
+
+// drawn product tiles: their small print never goes under 10px
+.plate {
+    .pl-b { font-size: clamp(10px, 4cqi, 13px); }
+    .pl-s { font-size: clamp(10px, 3.7cqi, 13px); }
+    .pl-b, .pl-k, .pl-s { flex-shrink: 0; }   // on small cards only the drawing gives up room, never the name
+    &[data-l='2'] .pl-k { font-size: max(10.6cqi, 12px); }
+    &[data-l='3'] .pl-k { font-size: max(8cqi, 11px); }
+    // a sale badge sits where the brand is printed: the brand is in the card text just below anyway
+    .pc-img:has(.flag) & .pl-b { visibility: hidden; }
+    // very small tiles drop the category badge (the card already says what it is)
+    @container (max-width: 180px) { .pl-c { display: none; } .pl-b { max-width: 100%; } }
+}
+
+@include below('sm') {
+    // ------------------------------------------------------------ header: about 50px less, the search and categories stay
+    .ub { display: none; }
+    .hd-main { padding-top: 2px; padding-bottom: 8px; }
+    .logo { height: 46px; }
+    .sbar { height: 42px; margin-top: 2px; font-size: 14px; }
+    .catchips {
+        .wrap { padding-top: 8px; padding-bottom: 10px; }
+        a { height: 34px; padding: 0 13px; font-size: 13px; }
+    }
+    .crumbs a { display: inline-block; padding: 6px 0; margin: -6px 0; }
+
+    // ------------------------------------------------------------ sections: same rhythm, less air
+    .blk { padding-top: 38px; }
+    .blk-h {
+        margin-bottom: 14px; gap: 4px 16px;
+        h2 { font-size: 1.42rem; }
+        .more { padding: 10px 0; margin: -10px 0; font-size: 14px; }   // a bigger finger target, same look
+    }
+    .tib { width: 32px; height: 32px; margin-right: 10px; border-radius: 9px; svg { width: 18px; height: 18px; } }
+    .gz { margin-top: 38px; > .blk { padding-top: 40px; } }
+    .brz { margin-top: 38px; padding-bottom: 38px; }
+
+    // products: two to a row in rows that slide, like the grids
+    .rail { grid-auto-columns: 44%; gap: 10px; padding-top: 10px; padding-bottom: 18px; }
+    .pc {
+        .flag { top: 8px; left: 8px; font-size: 10.5px; padding: 4px 7px; }
+        .br { font-size: 10.5px; }
+        .pc-f { padding-top: 10px; }
+    }
+
+    // ------------------------------------------------------------ home: the hero fits the first screen with the header
+    .hb-main { min-height: min(520px, 70svh); }
+    .hb-t { padding: 20px 18px 18px; }
+    .hb-p { margin: 12px 0 18px; font-size: 14.5px; }
+    .hb-cta {
+        flex-wrap: nowrap; gap: 8px;
+        .btn { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 0 10px; font-size: 14px; svg { display: none; } }
+    }
+    // the two side doors: full-width banners instead of two squeezed squares
+    .hb-g { grid-template-columns: 1fr; gap: 10px; }
+    .hb-side { min-height: 0; padding: 15px 18px 16px; gap: 3px; b { font-size: 17px; } .go { margin-top: 4px; font-size: 14px; } }
+    .hb-deal .hb-big { font-size: 2.15rem; }
+    .hb-rep { min-height: 112px; .hb-media::after { background: linear-gradient(90deg, rgba(10, 11, 13, .9) 30%, rgba(10, 11, 13, .45)); } }
+    // reasons to buy here: four small tiles
+    .usp .wrap { gap: 8px; }
+    .usp .wrap > div { padding: 10px 12px; min-height: 58px; }
+    // categories: compact tiles, drawing on the left
+    .cat-g { gap: 8px; }
+    .cat-t {
+        display: grid; grid-template-columns: 46px 1fr; grid-template-rows: auto auto; column-gap: 11px; row-gap: 2px; align-content: center;
+        min-height: 66px; padding: 10px 12px 10px 10px;
+        .ci { grid-row: 1 / span 2; align-self: center; width: 46px; height: 46px; padding: 5px; margin: 0; border-radius: 8px; }
+        b { align-self: end; font-size: 14px; line-height: 1.2; }
+        > span { align-self: start; font-size: 12px; }
+        .cf { display: none; }
+    }
+    // the flagship: the case, four key parts, the price
+    .spot { padding: 38px 0 42px; }
+    .spot-art { max-width: 330px; .callout { display: none; } }
+    .spot-t h2 { font-size: 2.1rem; }
+    .spot-specs {
+        grid-template-columns: 1fr 1fr; margin-top: 18px;
+        div { padding: 10px 12px; } div:nth-child(n + 5) { display: none; }
+        dt { font-size: 10.5px; } dd { font-size: 13px; }
+    }
+    .spot-buy { margin-top: 18px; }
+    .spot-cta { .btn { flex: 1 1 0; min-width: 0; padding: 0 12px; } }
+    // services: a row that slides
+    .svc3 {
+        grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; gap: 10px;
+        overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+        margin: 0 calc(var(--gut) * -1); padding: 0 var(--gut) 4px; scroll-padding-inline: var(--gut);
+        &::-webkit-scrollbar { display: none; }
+    }
+    .sv { aspect-ratio: 4 / 3.4; scroll-snap-align: start; .sv-t { padding: 16px; } b { font-size: 18px; } .sv-t > span:not(.go) { font-size: 13px; } }
+    // brands: three rows (every brand is one tap away)
+    .brands { gap: 8px; a { padding: 13px 6px; } a:nth-child(n + 10) { display: none; } }
+    // questions
+    .faq { summary { padding: 15px 0; } h3 { font-size: 15.5px; } .pl { width: 30px; height: 30px; } }
+    .faq-w > div:first-child p { margin: 10px 0 16px; }
+
+    // ------------------------------------------------------------ inner pages
+    .ph { padding: 22px 0 24px; .crumbs { margin-bottom: 10px; } .lead { margin-top: 8px; font-size: 14.5px; } }
+    .phx {
+        min-height: 0;
+        > .wrap { padding-top: 40px; padding-bottom: 34px; }
+        .crumbs { margin-bottom: 16px; }
+        .lead { margin: 16px 0 20px; font-size: 15px; }
+        .ctas { flex-wrap: nowrap; gap: 8px; .btn { flex: 1 1 0; min-width: 0; padding: 0 10px; font-size: 14px; svg { display: none; } } }
+    }
+    .gx-pills { margin-top: 16px; }
+    // service cards (repairs, business): the drawing sits beside the title instead of on top of it
+    .svc-card, .sol-c {
+        min-height: 0; padding: 18px;
+        svg.art { position: absolute; top: 14px; right: 14px; width: 64px; margin: 0; opacity: 1; }
+        .n, h3 { padding-right: 78px; }
+        p { margin-bottom: 14px; }
+    }
+
+    // product page: price and Add to cart in the first screen
+    .pd { padding-top: 12px; gap: 6px; }
+    .gal { margin-top: 10px; }
+    .gal .mn { aspect-ratio: 4 / 3; border-radius: 18px; }
+    .gal .mn.swipe > img { height: 100%; }
+    .gal-note { margin-top: 8px; font-size: 12.5px; }
+    .pi {
+        .br { margin-top: 12px; font-size: 11px; }
+        h1 { font-size: 1.5rem; margin: 6px 0; }
+        .tg { font-size: 14px; }
+        .prw { margin: 14px 0 2px; gap: 10px; b { font-size: 1.95rem; } s { font-size: 15px; } }
+        .stockline { margin: 12px 0; padding: 11px 14px; }
+    }
+    .specs { margin-top: 30px; }
+
+    // the bench builds over a shorter scroll on phones
+    .bench .art { height: 34svh; }
+
+    // ------------------------------------------------------------ footer: the same invitation, less height, bigger targets
+    .ft {
+        padding-top: 56px; font-size: 14px;
+        .ft-top { gap: 30px; }
+        .ft-say { font-size: clamp(40px, 12.4vw, 54px); }
+        .ft-v { gap: 22px 18px; a:not(.link) { display: inline-block; padding: 5px 0; } }
+        .fh { margin-bottom: 8px; }
+        .ft-nav { margin-top: 22px; padding: 12px 0; ul { gap: 0 22px; } a { display: inline-block; padding: 8px 0; } }
+        .ft-b { padding-top: 16px; a { display: inline-block; padding: 6px 0; } }
+    }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) { .bench { height: 330vh; } }

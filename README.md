@@ -67,7 +67,9 @@ On every page: the store header, search (press `/` or Ctrl K), the cart drawer t
 
 ## Phone and desktop
 
-- **Phone**: search bar always at the top, swipeable category chips, side menu with every category and sub-department, filters in a side panel, a sticky "Add" bar on product pages and a build summary bar in the PC Builder, swipe through product photos, safe areas for notched phones, 16 px form fields so iPhones don't zoom.
+- **Phone**, sized for a hand (`src/scss/_phone.scss`): a compact header (search and category chips, no info strip), the home hero and its two banners in the first screen, compact category tiles, products two to a row in every sliding row, the flagship's four key parts, services in a sliding row, the gaming PCs and graphics cards showing their first rows with a "Show all" button, the price and Add to cart in the first screen of every product page, finger-sized links in the footer and section heads, and no text under 10 px. The home page is 7.6 phone screens long instead of 10.5, the gaming page 9 instead of 16.
+- **Phone speed**: phones get photos sized for them (the dimmed hero photos in their 960 px version instead of 1600 to 2400 px, a 480 px workshop photo, 380 px product thumbnails), product photos below the first screen wait their turn, the two fonts are trimmed to the weights and characters the site uses (121 KB down to 44 KB), and Chip pauses when it is off screen.
+- **Phone basics**: search bar always at the top, swipeable category chips, side menu with every category and sub-department, filters in a side panel, a sticky "Add" bar on product pages and a build summary bar in the PC Builder, swipe through product photos, safe areas for notched phones, 16 px form fields so iPhones don't zoom.
 - **Desktop**: category drop-downs, hover zoom on product photos, product rows with arrows, keyboard shortcuts (`/` to search).
 - **Installable** (manifest and icons) and **works offline**: pages already opened keep working without signal, and the cart is saved on the device.
 
@@ -77,17 +79,17 @@ Lighthouse (mobile, throttled, served compressed as on GitHub Pages), with the l
 
 | Page | Performance | Accessibility | Best practices | SEO | Largest paint | Layout shift |
 |---|---|---|---|---|---|---|
-| Home | 96 | 100 | 100 | 100 | 2.7 s | 0 |
-| Gaming PCs | 94 | 100 | 100 | 100 | 3.1 s | 0 |
-| Shop | 97 | 100 | 100 | 100 | 2.5 s | 0 |
-| Product page | 98 | 100 | 100 | 100 | 2.4 s | 0 |
+| Home | 97 | 100 | 100 | 100 | 2.4 s | 0 |
+| Gaming PCs | 97 | 100 | 100 | 100 | 2.5 s | 0 |
+| Shop | 99 | 100 | 100 | 100 | 2.1 s | 0 |
+| Product page | 100 | 100 | 100 | 100 | 1.8 s | 0 |
 | PC Builder | 99 | 100 | 100 | 100 | 2.2 s | 0 |
 | Repairs | 97 | 100 | 100 | 100 | 2.6 s | 0 |
 | Business | 98 | 100 | 100 | 100 | 2.3 s | 0 |
 | Help | 99 | 100 | 100 | 100 | 2.1 s | 0 |
 | Visit | 99 | 100 | 100 | 100 | 2.0 s | 0 |
 
-axe accessibility checks: **0 violations** on every page, desktop and phone. Tested: 57 interaction checks (search, category drop-downs, every gaming PC in one click or tap, gaming tabs, the bench, the flagship spotlight, product rows, cart, shop chips, filters and sort, product page, builder, repair ticket and quote opening the shop's WhatsApp, help page, phone menu), and no sideways scrolling on any page at phone or desktop size.
+axe accessibility checks: **0 violations** on every page, desktop and phone. Tested: 57 interaction checks plus 40 for Chip, the sparks and the hands-on bench (search, category drop-downs, every gaming PC in one click or tap, gaming tabs, the bench, the flagship spotlight, product rows, cart, shop chips, filters and sort, product page, builder, repair ticket and quote opening the shop's WhatsApp, help page, phone menu), and no sideways scrolling on any page at phone or desktop size.
 
 **Google**: every product page has its own title, description, canonical address and share picture, with Product and Breadcrumb structured data; the home page describes the shop (ComputerStore, opening hours); `sitemap.xml` lists every public page.
 

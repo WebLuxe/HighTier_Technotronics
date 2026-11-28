@@ -115,7 +115,7 @@ export function media(p, o = {}) {
     if (!p.photo) return plate(p, o);
     const alt = p.photoNote ? `${p.name}, shown in its case` : p.name;
     if (o.big) return `<img src="${imgSrc(p.photo)}" alt="${esc(alt)}" width="720" height="720"${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
-    return `<img src="${imgSrc(p.photo, true)}" srcset="${imgSrc(p.photo, true)} 380w, ${imgSrc(p.photo)} 720w" sizes="(max-width: 640px) 46vw, (max-width: 1180px) 30vw, 300px" alt="${esc(alt)}" width="380" height="380"${o.eager ? '' : ' loading="lazy"'} decoding="async">`;
+    return `<img src="${imgSrc(p.photo, true)}" srcset="${imgSrc(p.photo, true)} 380w, ${imgSrc(p.photo)} 720w" sizes="(max-width: 640px) 32vw, (max-width: 1180px) 30vw, 300px" alt="${esc(alt)}" width="380" height="380"${o.eager ? '' : ' loading="lazy"'} decoding="async">`;
 }
 export const stockTag = p => { const s = STOCK[p.stock] || STOCK.in; return `<span class="stk ${p.stock}" title="${esc(s[1])}"><i></i>${s[0]}</span>`; };
 export const off = p => p.was ? Math.round((1 - p.price / p.was) * 100) : 0;

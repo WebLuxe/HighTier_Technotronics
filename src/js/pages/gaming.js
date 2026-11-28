@@ -142,4 +142,14 @@ function handsOn(sec, steps) {
     return api;
 }
 
-export default function gaming() { tabs(); bench(); }
+// "Show all": the list just before the button shows the rest of its rows
+function showAll() {
+    on(document, 'click', e => {
+        const b = e.target.closest && e.target.closest('[data-showall]'); if (!b) return;
+        const list = b.previousElementSibling; if (!list) return;
+        list.classList.remove('clamp'); b.remove();
+        images(list); showNow(list);
+    });
+}
+
+export default function gaming() { tabs(); bench(); showAll(); }

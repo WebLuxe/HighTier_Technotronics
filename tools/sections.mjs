@@ -38,15 +38,19 @@ export function makeSections(P, TT) {
     /* ------------------------------------------------------------- home (landing page) */
     const inStock = P.filter(p => p.stock !== 'order').length;
     // responsive photo from assets/img/ph (name-<width>.webp)
-    const PH = { hero: [960, 1600, 2400], build: [960, 1800], rig: [960, 1800], repair: [800, 1400], network: [960, 1800] };
-    const photo = (root, name, { alt = '', sizes = '100vw', eager = false, cls = '' } = {}) => {
+    const PH = { hero: [960, 1600, 2400], build: [960, 1800], rig: [960, 1800], repair: [480, 800, 1400], network: [960, 1800] };
+    // photos behind text are dimmed, so phones get the 960 version, not the retina 1600/1800 one (a third of the bytes)
+    const PHONE = '(max-width: 640px) 62vw';
+    const photo = (root, name, { alt = '', sizes = `${PHONE}, 100vw`, eager = false, cls = '' } = {}) => {
         const w = PH[name]; const big = w[w.length - 1]; const h = name === 'repair' ? Math.round(big * 4 / 3) : Math.round(big * 2 / 3);
         return `<img${cls ? ` class="${cls}"` : ''} src="${root}assets/img/ph/${name}-${w[1] || w[0]}.webp" srcset="${w.map(x => `${root}assets/img/ph/${name}-${x}.webp ${x}w`).join(', ')}" sizes="${sizes}" alt="${esc(alt)}" width="${big}" height="${h}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
     };
-    S.photo = (ctx, name) => photo(ctx.root, name);
+    S.photo = (ctx, name) => photo(ctx.root, name, { sizes: `${PHONE}, (max-width: 980px) 50vw, 34vw` });
+    S.panelPhoto = (ctx, name) => photo(ctx.root, name, { sizes: '(max-width: 640px) 40vw, (max-width: 980px) 50vw, 29vw' });
     S.heroPhoto = (ctx, name) => photo(ctx.root, name, { eager: true });
-    S.heroImg = ({ root }) => photo(root, 'hero', { eager: true, sizes: '(max-width: 980px) 100vw, 66vw' });
-    S.heroPreload = ({ root }) => `<link rel="preload" as="image" imagesrcset="${PH.hero.map(x => `${root}assets/img/ph/hero-${x}.webp ${x}w`).join(', ')}" imagesizes="(max-width: 980px) 100vw, 66vw" fetchpriority="high">`;
+    const HERO_SIZES = `${PHONE}, (max-width: 980px) 100vw, 66vw`;
+    S.heroImg = ({ root }) => photo(root, 'hero', { eager: true, sizes: HERO_SIZES });
+    S.heroPreload = ({ root }) => `<link rel="preload" as="image" imagesrcset="${PH.hero.map(x => `${root}assets/img/ph/hero-${x}.webp ${x}w`).join(', ')}" imagesizes="${HERO_SIZES}" fetchpriority="high">`;
     const gamingPCs = P.filter(p => p.dept === 'gaming' && (p.sub === 'towers' || p.sub === 'sets'));
     S.inStock = () => inStock;
     S.gamingCount = () => gamingPCs.length;
@@ -65,7 +69,7 @@ export function makeSections(P, TT) {
     const rail = (list, id, o = {}) => `<div class="rail-w sides"${id ? ` id="${id}"` : ''}><div class="rail">${list.map((p, i) => card(p, { r: 1, i: i % 5, ...o })).join('')}</div>${railArrows}<div class="rail-prog"><i></i></div></div>`;
     S.usp = () => [['truck', 'Free island-wide delivery', 'On orders over Rs 10,000'], ['card', 'Pay monthly', 'With CIM Finance or Rogers Capital'], ['wrench', 'Our own workshop', 'Builds, upgrades and repairs since ' + TT.since], ['pin', 'Collect in Vacoas', 'Vacoas Square Mall, Quinze Canton']]
         .map(([ic, b, t]) => `<div>${icon(ic)}<p><b>${b}</b><span>${t}</span></p></div>`).join('');
-    S.homeCats = ({ root }) => CATS.map((c, i) => `<a class="cat-t" href="${root}${catHref(c).replace('&', '&amp;')}" data-r style="--i:${i % 5}">${draw(c.icon, 'ci')}<b>${esc(c.n)}</b><span>${count(c.d, c.s)} products · from ${rs(fromPrice(c.d, c.s))}</span></a>`).join('');
+    S.homeCats = ({ root }) => CATS.map((c, i) => `<a class="cat-t" href="${root}${catHref(c).replace('&', '&amp;')}" data-r style="--i:${i % 5}">${draw(c.icon, 'ci')}<b>${esc(c.n)}</b><span>${count(c.d, c.s)} products<span class="cf"> · from ${rs(fromPrice(c.d, c.s))}</span></span></a>`).join('');
     const TIERS = [['all', 'All gaming PCs', ''], ['starter', 'Starter', '1080p'], ['mid', 'Mid-range', '1440p'], ['high', 'High-end', '1440p & 4K']];
     S.gamingTabs = () => TIERS.map(([k, n, r], i) => `<button type="button" role="tab" id="gt-${k}" aria-controls="gp-${k}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${n}${r ? ` <small>${r}</small>` : ''}</button>`).join('');
     S.gamingPanels = () => TIERS.map(([k], i) => {
@@ -157,7 +161,7 @@ export function makeSections(P, TT) {
         ['business', 'Do you work with businesses?', 'Yes: networks and WiFi, servers, UPS, office PCs and printers, plus Palladium ERP and accounting services. Send a request from the business page and we reply with a quote.']
     ];
     const faqItem = ([, q, a], i, open) => `<details${open && !i ? ' open' : ''}><summary><h3>${esc(q)}</h3><span class="pl">${icon('plus')}</span></summary><div class="ans"><p>${esc(a)}</p></div></details>`;
-    S.faqHome = () => [0, 2, 4, 6, 7, 8].map(i => FAQ[i]).map((f, i) => faqItem(f, i, true)).join('');
+    S.faqHome = () => [0, 2, 4, 6, 7, 8].map(i => FAQ[i]).map((f, i) => faqItem(f, i, false)).join('');
     const HELP = [['order', 'Ordering'], ['delivery', 'Delivery and collection'], ['pay', 'Paying'], ['warranty', 'Warranty'], ['build', 'PC builds'], ['repair', 'Repairs'], ['business', 'Business']];
     S.helpNav = () => HELP.map(([k, n]) => `<a href="#${k}">${n}</a>`).join('');
     S.helpBody = () => HELP.map(([k, n]) => `<section class="help-s" id="${k}" aria-labelledby="h-${k}"><h2 id="h-${k}">${n}</h2><div class="faq">${FAQ.filter(f => f[0] === k).map((f, i) => faqItem(f, i, false)).join('')}</div></section>`).join('');
@@ -177,13 +181,16 @@ export function makeSections(P, TT) {
         ['high', 'High-end', '1440p ultra and 4K', 'Top graphics cards and processors for 1440p at high refresh rates and 4K, streaming and creative work.']
     ];
     const tierList = k => gamingPCs.filter(p => k === 'all' || tierOf(p) === k).sort((a, b) => shelfFirst(a, b) || a.price - b.price);
+    // long lists show their first rows (8 on phones, 12 on bigger screens), then a button shows the rest
+    const showAll = (n, what, phone = 8, big = 12) => n > phone ? `<button type="button" class="btn line showall${n > big ? '' : ' sm-only'}" data-showall>Show all ${n} ${what}</button>` : '';
     S.gxTabs = () => GTIERS.map(([k, n, t], i) => `<button type="button" role="tab" id="gt-${k}" aria-controls="gp-${k}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''} data-tier="${k}">${n} <small>${k === 'all' ? gamingPCs.length : tierList(k).length}</small></button>`).join('');
     S.gxPanels = () => GTIERS.map(([k, n, target, desc], i) => {
         const list = tierList(k);
         const gpus = [...new Set(list.map(gpuOf).filter(Boolean))];
         const head = k === 'all' ? '' : `<div class="tier-head"><div><h3>${esc(target.charAt(0).toUpperCase() + target.slice(1))}</h3><p>${desc}</p><div class="gpu-chips">${gpus.map(g => `<span>${esc(g)}</span>`).join('')}</div></div><div class="from">${list.length} PCs from<b class="num">${rs(list[0].price)}</b></div></div>`;
-        return i ? `<div class="gpan" role="tabpanel" id="gp-${k}" aria-labelledby="gt-${k}" hidden data-ids="${list.map(p => p.id).join(',')}">${head}<div class="grid"></div></div>`
-            : `<div class="gpan" role="tabpanel" id="gp-${k}" aria-labelledby="gt-${k}">${head}<div class="grid">${list.map((p, j) => card(p, { r: 1, i: j % 4, eager: j < 4 })).join('')}</div></div>`;
+        const more = showAll(list.length, k === 'all' ? 'gaming PCs' : `${n.toLowerCase()} PCs`);
+        return i ? `<div class="gpan" role="tabpanel" id="gp-${k}" aria-labelledby="gt-${k}" hidden data-ids="${list.map(p => p.id).join(',')}">${head}<div class="grid${more ? ' clamp' : ''}"></div>${more}</div>`
+            : `<div class="gpan" role="tabpanel" id="gp-${k}" aria-labelledby="gt-${k}">${head}<div class="grid${more ? ' clamp' : ''}">${list.map((p, j) => card(p, { r: 1, i: j % 4 })).join('')}</div>${more}</div>`;
     }).join('');
     const bench = pre('thermaltake-steel-shadow-gaming-tower') || gamingPCs[0];
     S.benchSteps = () => {
@@ -214,6 +221,9 @@ export function makeSections(P, TT) {
         <g class="rgb glowfx" data-step="8" stroke="#17c8e9" stroke-width="2.2"><circle cx="342" cy="96" r="14.5"/><circle cx="342" cy="170" r="14.5"/><circle cx="342" cy="244" r="14.5"/><path d="M74 344h214"/><path d="M80 282h234" stroke-opacity=".6"/></g>
     </svg>`;
     const GPU_RES = [[/5080|9070 XT|7900 XT\b/i, 3], [/5070|9070 GRE|7900 GRE|9060 XT/i, 2], [/5060 Ti|4060 Ti|5060/i, 2], [/.*/, 1]];
+    const allGpus = () => P.filter(p => p.dept === 'components' && p.sub === 'gpu');
+    S.gxGpuMore = () => showAll(allGpus().length, 'graphics cards', 6, 10);
+    S.gxGpuClamp = () => allGpus().length > 6 ? ' clamp' : '';
     S.gxGpus = () => {
         const g = P.filter(p => p.dept === 'components' && p.sub === 'gpu').sort((a, b) => b.price - a.price);
         const head = `<div class="row th" aria-hidden="true"><span></span><span>Graphics card</span><span class="vr">Memory</span><span>Best at (a guide)</span><span>Price</span><span></span></div>`;

@@ -120,6 +120,6 @@ export function initBot() {
     }, true);
 
     // only while on screen
-    new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) { lastMove = Date.now(); aim(px, py); } }).observe(stage);
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; stage.classList.toggle('off', !visible); if (visible) { lastMove = Date.now(); aim(px, py); } }).observe(stage);
     express();
 }
