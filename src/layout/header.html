@@ -1,19 +1,33 @@
-<header class="hd" id="hd"><div class="wrap">
-    <a class="logo" href="{{root}}index.html" aria-label="Technotronics, home">{{chip}}<b>TECHNO<span>TRONICS</span></b></a>
-    <nav class="nav" aria-label="Main">{{@ navLinks}}</nav>
-    <div class="hd-r">
-        <button class="ib" type="button" data-search aria-label="Search {{count}} products">{{icon:search}}</button>
-        <button class="ib" type="button" data-cart aria-label="Open cart">{{icon:bag}}<span class="ct" data-count data-n="0" aria-hidden="true"></span></button>
-        <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+<aside class="ub" aria-label="Shop information"><div class="wrap">
+    <p class="ub-l"><span>{{icon:truck}}Free island-wide delivery over Rs 10,000</span><span class="ub-x">{{icon:card}}Pay monthly with CIM Finance or Rogers Capital</span><span class="ub-x">{{icon:wrench}}Built and repaired in our Vacoas workshop since {{since}}</span></p>
+    <p class="ub-r"><span class="ub-open" data-open><i></i><span>Mon–Sat 10:30–19:30</span></span><a href="{{tel0}}">{{phone0}}</a><a href="{{waHello}}" target="_blank" rel="noopener">WhatsApp {{phone1}}</a></p>
+</div></aside>
+<header class="hd" id="hd">
+    <div class="wrap hd-main">
+        <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+        <a class="logo" href="{{root}}index.html" aria-label="Technotronics, home">{{chip}}<b>TECHNO<span>TRONICS</span></b></a>
+        <button class="sbar" type="button" data-search>{{icon:search}}<span>Search {{count}} products: RTX 5060, Ryzen 7, gaming laptop…</span><kbd aria-hidden="true">/</kbd></button>
+        <nav class="hd-svc" aria-label="Services">
+            <a href="{{root}}builder.html"{{cur:builder}}>{{icon:build}}<span>Build a PC</span></a>
+            <a href="{{root}}repairs.html"{{cur:repairs}}>{{icon:wrench}}<span>Repairs</span></a>
+        </nav>
+        <button class="cartb" type="button" data-cart aria-label="Open cart">{{icon:bag}}<span class="lbl">Cart</span><span class="ct" data-count data-n="0" aria-hidden="true"></span></button>
     </div>
-</div></header>
-<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
-    <div class="wrap">
-        <nav class="m-main" aria-label="Menu">{{@ menuLinks}}</nav>
-        <div class="m-sub">
-            <div><p class="m-h">Shop by department</p><ul>{{@ menuDepts}}</ul></div>
-            <div><p class="m-h">Vacoas Square Mall</p><p data-open-text>Mon–Sat 10:30–19:30 · Sun 10:30–15:00</p>
-                <div class="acts"><a class="btn wa sm" href="{{waHello}}" target="_blank" rel="noopener">{{icon:wa}} WhatsApp</a><a class="btn line sm" href="{{tel0}}">{{icon:phone}} Call</a></div></div>
+    <nav class="cats" aria-label="Shop categories"><div class="wrap">{{@ catBar}}</div></nav>
+</header>
+<nav class="catchips" aria-label="Shop categories"><div class="wrap">{{@ catChips}}</div></nav>
+<aside class="menu" id="menu" aria-label="Menu" inert>
+    <div class="m-top"><a class="logo" href="{{root}}index.html" aria-label="Technotronics, home">{{chip}}<b>TECHNO<span>TRONICS</span></b></a><button class="ib" type="button" data-mclose aria-label="Close menu">{{icon:x}}</button></div>
+    <div class="m-body">
+        <p class="m-h">Shop by category</p>
+        <div class="m-cats">{{@ menuCats}}</div>
+        <a class="m-deal" href="{{root}}shop.html?sort=save">{{icon:tag}}Price drops</a>
+        <p class="m-h">Services</p>
+        <div class="m-svc">
+            <a href="{{root}}builder.html">{{icon:build}}Build a PC</a><a href="{{root}}repairs.html">{{icon:wrench}}Repairs</a>
+            <a href="{{root}}business.html">{{icon:briefcase}}For business</a><a href="{{root}}visit.html">{{icon:pin}}Visit the shop</a>
         </div>
     </div>
-</div>
+    <div class="m-foot"><p class="m-open" data-open><i></i><span>Mon–Sat 10:30–19:30</span></p>
+        <div class="acts"><a class="btn wa sm" href="{{waHello}}" target="_blank" rel="noopener">{{icon:wa}} WhatsApp</a><a class="btn line sm" href="{{tel0}}">{{icon:phone}} Call</a></div></div>
+</aside>

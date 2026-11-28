@@ -1,5 +1,6 @@
-/* Chrome: the header (hides while you scroll down, comes back when you scroll up, turns solid
-   once it leaves a photo hero), the full-screen menu, open/closed state, lazy map. */
+/* Chrome: the header (hides while you scroll down, comes back when you scroll up), the side menu
+   on phones and tablets, open/closed state, lazy map. The category drop-downs are pure CSS
+   (hover, and keyboard focus), so they work before this script runs. */
 import { $, $$, on, openState, nowMU } from '../core.js';
 
 const docEl = document.documentElement;
@@ -7,37 +8,42 @@ const docEl = document.documentElement;
 /* ------------------------------------------------------------------ header */
 function header() {
     const hd = $('#hd'); if (!hd) return;
-    const over = docEl.hasAttribute('data-over');
     let lastY = scrollY, acc = 0, raf = 0;
     const run = () => {
         raf = 0;
         const y = scrollY, dy = y - lastY; lastY = y;
         acc = Math.sign(dy) === Math.sign(acc) ? acc + dy : dy;
-        if (over) hd.classList.toggle('solid', y > innerHeight * .6);
-        hd.classList.toggle('scrolled', y > 8);
-        if (document.body.classList.contains('menu-on') || docEl.classList.contains('tt-lock')) return;
-        if (y < 120 || acc < -10) hd.classList.remove('hide');
-        else if (acc > 18 && !hd.contains(document.activeElement)) hd.classList.add('hide');
+        hd.classList.toggle('scrolled', y > 40);
+        if (document.body.classList.contains('menu-on')) return;
+        const top = ($('.ub')?.offsetHeight || 0) + hd.offsetHeight; // where the header ends before it sticks
+        if (y < top + 80 || acc < -10) hd.classList.remove('hide');
+        else if (acc > 24 && !hd.contains(document.activeElement)) hd.classList.add('hide');
     };
     on(window, 'scroll', () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true });
     on(hd, 'focusin', () => hd.classList.remove('hide'));
     run();
 }
 
-/* ------------------------------------------------------------------ full-screen menu (phones and tablets) */
+/* ------------------------------------------------------------------ side menu (phones and tablets) */
 function menu() {
-    const m = $('#menu'), btn = $('#burger'); if (!m || !btn) return;
+    const m = $('#menu'), btn = $('#burger'), scrim = $('#scrim'); if (!m || !btn) return;
     const set = v => {
         m.classList.toggle('on', v); m.inert = !v;
-        btn.setAttribute('aria-expanded', v); btn.setAttribute('aria-label', v ? 'Close menu' : 'Menu');
+        btn.setAttribute('aria-expanded', v);
+        scrim?.classList.toggle('on', v); scrim?.classList.toggle('hi', v);
         document.body.classList.toggle('menu-on', v);
-        if (v) setTimeout(() => $('.m-main a', m)?.focus({ preventScroll: true }), 350);
+        if (v) setTimeout(() => $('[data-mclose]', m)?.focus({ preventScroll: true }), 300);
     };
-    on(btn, 'click', () => set(!m.classList.contains('on')));
+    on(btn, 'click', () => set(true));
+    on($('[data-mclose]', m), 'click', () => { set(false); btn.focus(); });
+    on(scrim, 'click', () => { if (m.classList.contains('on')) set(false); });
     on(document, 'keydown', e => { if (e.key === 'Escape' && m.classList.contains('on')) { set(false); btn.focus(); } });
-    // links inside the menu close it (same-page anchors would otherwise leave it open)
     $$('a', m).forEach(a => on(a, 'click', () => setTimeout(() => set(false), 60)));
     on(matchMedia('(min-width: 981px)'), 'change', e => { if (e.matches) set(false); });
+    // swipe the menu closed
+    let x0 = null;
+    on(m, 'touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    on(m, 'touchend', e => { if (x0 != null && x0 - e.changedTouches[0].clientX > 70) set(false); x0 = null; });
 }
 
 /* ------------------------------------------------------------------ open / closed, everywhere it is shown */

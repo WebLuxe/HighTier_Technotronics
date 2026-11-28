@@ -3,13 +3,13 @@
    readable without JavaScript, fast on first paint and indexable by Google.
    The browser scripts then add the interaction on top.
    ============================================================================= */
-import { esc, rs, purl, imgSrc, DEPTS, DEPT, STOCK, icon, draw, plate, media, card, off, hoursTable } from '../src/js/render.js';
+import { esc, rs, purl, imgSrc, DEPTS, DEPT, STOCK, CATS, catHref, subOk, chips, VSUB, icon, draw, plate, media, card, off, hoursTable } from '../src/js/render.js';
 
 export function makeSections(P, TT) {
     const BYID = new Map(P.map(p => [p.id, p]));
     const pre = s => P.find(p => p.id.startsWith(s));
-    const count = (d, s) => P.filter(p => p.dept === d && (!s || p.sub === s)).length;
-    const fromPrice = (d, s) => Math.min(...P.filter(p => p.dept === d && (!s || p.sub === s)).map(p => p.price));
+    const count = (d, s) => P.filter(p => p.dept === d && subOk(p, s)).length;
+    const fromPrice = (d, s) => Math.min(...P.filter(p => p.dept === d && subOk(p, s)).map(p => p.price));
     const deals = P.filter(p => p.was && off(p) >= 2).sort((a, b) => off(b) - off(a) || (b.was - b.price) - (a.was - a.price));
     const tel = n => 'tel:+230' + String(n).replace(/\D/g, '');
     const wa = text => 'https://wa.me/' + TT.whatsapp + (text ? '?text=' + encodeURIComponent(text) : '');
@@ -17,12 +17,20 @@ export function makeSections(P, TT) {
     const S = {};
 
     /* ------------------------------------------------------------- chrome */
-    const NAV = [['shop', 'shop.html', 'Shop'], ['builder', 'builder.html', 'Build a PC'], ['repairs', 'repairs.html', 'Repairs'], ['business', 'business.html', 'Business'], ['visit', 'visit.html', 'Visit']];
-    S.navLinks = ({ root, tab }) => NAV.map(([k, h, n]) => `<a href="${root}${h}"${tab === k ? ' aria-current="page"' : ''}>${n}</a>`).join('');
-    S.menuLinks = ({ root, tab }) => [['home', 'index.html', 'Home'], ...NAV].map(([k, h, n], i) => `<a href="${root}${h}"${tab === k ? ' aria-current="page"' : ''} style="--i:${i}"><small>${String(i + 1).padStart(2, '0')}</small><span>${n}</span></a>`).join('');
-    const DEPT_LINKS = [['shop.html?d=laptops', 'Laptops'], ['shop.html?d=gaming', 'Gaming PCs'], ['shop.html?d=components', 'Components'], ['shop.html?d=desktops', 'Desktops'], ['shop.html?d=monitors', 'Monitors'], ['shop.html?d=networking', 'Networking'], ['shop.html?d=accessories', 'Accessories'], ['shop.html?sort=save', 'Price drops']];
-    S.menuDepts = ({ root }) => DEPT_LINKS.map(([h, n]) => `<li><a href="${root}${h}">${n}</a></li>`).join('');
-    S.footerShop = ({ root }) => DEPT_LINKS.slice(0, 6).map(([h, n]) => `<li><a href="${root}${h}">${n}</a></li>`).join('') + `<li><a href="${root}shop.html?sort=save">Price drops</a></li>`;
+    // categories: the header row (with a drop-down of sub-departments on desktop), the phone chip row and the menu
+    const subsOf = c => Object.entries(DEPT[c.d].subs || {}).filter(([k]) => k !== c.s && !VSUB[k] && count(c.d, k));
+    S.catBar = ({ root }) => CATS.map(c => {
+        const subs = subsOf(c);
+        const dd = subs.length ? `<div class="dd"><p class="dd-h">${esc(c.n)}</p><ul${subs.length > 5 ? ' class="two"' : ''}>${subs.map(([k, n]) => `<li><a href="${root}shop.html?d=${c.d}&amp;s=${k}">${esc(n)}<small>${count(c.d, k)}</small></a></li>`).join('')}</ul><a class="dd-all" href="${root}${catHref(c).replace('&', '&amp;')}">All ${esc(c.n)} · ${count(c.d, c.s)} ${arrow}</a></div>` : '';
+        return `<div class="cat${subs.length ? ' has' : ''}"><a href="${root}${catHref(c).replace('&', '&amp;')}">${esc(c.n)}${subs.length ? icon('chev') : ''}</a>${dd}</div>`;
+    }).join('') + `<a class="cat-deal" href="${root}shop.html?sort=save">${icon('tag')}Price drops</a>`;
+    S.catChips = ({ root }) => CATS.map(c => `<a href="${root}${catHref(c).replace('&', '&amp;')}">${esc(c.n)}</a>`).join('') + `<a class="deal" href="${root}shop.html?sort=save">Price drops</a>`;
+    S.menuCats = ({ root }) => CATS.map(c => {
+        const subs = subsOf(c); const href = `${root}${catHref(c).replace('&', '&amp;')}`;
+        if (!subs.length) return `<a class="m-cat" href="${href}">${draw(c.icon, 'mi')}<span>${esc(c.n)}</span><small>${count(c.d, c.s)}</small></a>`;
+        return `<details class="m-grp"><summary>${draw(c.icon, 'mi')}<span>${esc(c.n)}</span><small>${count(c.d, c.s)}</small>${icon('chev', 'mc')}</summary><div class="m-subs"><a href="${href}">All ${esc(c.n)} <small>${count(c.d, c.s)}</small></a>${subs.map(([k, n]) => `<a href="${root}shop.html?d=${c.d}&amp;s=${k}">${esc(n)} <small>${count(c.d, k)}</small></a>`).join('')}</div></details>`;
+    }).join('');
+    S.footerShop = ({ root }) => CATS.slice(0, 6).map(c => `<li><a href="${root}${catHref(c).replace('&', '&amp;')}">${esc(c.n)}</a></li>`).join('') + `<li><a href="${root}shop.html?sort=save">Price drops</a></li>`;
     const SOC = { facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube' };
     S.footerSocial = () => { const s = Object.entries(TT.social || {}).filter(([, u]) => u); return s.length ? `<div class="soc">${s.map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${SOC[k] || esc(k)}</a>`).join('')}</div>` : ''; };
 
@@ -32,16 +40,41 @@ export function makeSections(P, TT) {
     const PH = { hero: [960, 1600, 2400], build: [960, 1800], rig: [960, 1800], repair: [800, 1400], network: [960, 1800] };
     const photo = (root, name, { alt = '', sizes = '100vw', eager = false, cls = '' } = {}) => {
         const w = PH[name]; const big = w[w.length - 1]; const h = name === 'repair' ? Math.round(big * 4 / 3) : Math.round(big * 2 / 3);
-        return `<img${cls ? ` class="${cls}"` : ''} src="${root}assets/img/ph/${name}-${w[1] || w[0]}.webp" srcset="${w.map(x => `${root}assets/img/ph/${name}-${x}.webp ${x}w`).join(', ')}" sizes="${sizes}" alt="${esc(alt)}" width="${big}" height="${h}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+        return `<img${cls ? ` class="${cls}"` : ''} src="${root}assets/img/ph/${name}-${w[1] || w[0]}.webp" srcset="${w.map(x => `${root}assets/img/ph/${name}-${x}.webp ${x}w`).join(', ')}" sizes="${sizes}" alt="${esc(alt)}" width="${big}" height="${h}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
     };
     S.photo = (ctx, name) => photo(ctx.root, name);
     S.heroPhoto = (ctx, name) => photo(ctx.root, name, { eager: true });
-    S.heroImg = ({ root }) => photo(root, 'hero', { eager: true });
-    S.heroPreload = ({ root }) => `<link rel="preload" as="image" imagesrcset="${PH.hero.map(x => `${root}assets/img/ph/hero-${x}.webp ${x}w`).join(', ')}" imagesizes="100vw" fetchpriority="high">`;
+    S.heroImg = ({ root }) => photo(root, 'hero', { eager: true, sizes: '(max-width: 980px) 100vw, 66vw' });
+    S.heroPreload = ({ root }) => `<link rel="preload" as="image" imagesrcset="${PH.hero.map(x => `${root}assets/img/ph/hero-${x}.webp ${x}w`).join(', ')}" imagesizes="(max-width: 980px) 100vw, 66vw" fetchpriority="high">`;
     const gamingPCs = P.filter(p => p.dept === 'gaming' && (p.sub === 'towers' || p.sub === 'sets'));
     S.inStock = () => inStock;
     S.gamingCount = () => gamingPCs.length;
     S.gamingFrom = () => rs(Math.min(...gamingPCs.map(p => p.price)));
+    // ---- store home
+    const spec = (p, k) => (p.specs || []).find(r => r[0] === k)?.[1] || '';
+    const gpuOf = p => {
+        const t = [spec(p, 'Graphics'), p.tag || '', p.name].join(' · ');
+        const m = t.match(/RTX\s?\d{4}(\s?Ti)?|RX\s?\d{4}(\s?(XTX|XT|GRE))?|Arc\s?[AB]\d{3}/i);
+        if (m) return m[0].replace(/\s+/g, ' ').replace(/ti$/i, 'Ti');
+        return /\d{4}G\b/.test(spec(p, 'Processor') + ' ' + (p.tag || '')) ? 'Built-in Radeon' : '';
+    };
+    const tierOf = p => { const g = gpuOf(p); return /5080|5070|7900|9070/.test(g) ? 'high' : /5060|4060|9060/.test(g) ? 'mid' : 'starter'; };
+    const shelfFirst = (a, b) => ({ in: 0, low: 1, order: 2 }[a.stock] - { in: 0, low: 1, order: 2 }[b.stock]) || (b.photo ? 1 : 0) - (a.photo ? 1 : 0);
+    const railArrows = `<div class="rail-ctl"><button type="button" data-dir="-1" aria-label="Scroll back">${icon('back')}</button><button type="button" data-dir="1" aria-label="Scroll forward">${icon('arrow')}</button></div>`;
+    const rail = (list, id, o = {}) => `<div class="rail-w sides"${id ? ` id="${id}"` : ''}><div class="rail">${list.map((p, i) => card(p, { r: 1, i: i % 5, ...o })).join('')}</div>${railArrows}<div class="rail-prog"><i></i></div></div>`;
+    S.usp = () => [['truck', 'Free island-wide delivery', 'On orders over Rs 10,000'], ['card', 'Pay monthly', 'With CIM Finance or Rogers Capital'], ['wrench', 'Our own workshop', 'Builds, upgrades and repairs since ' + TT.since], ['pin', 'Collect in Vacoas', 'Vacoas Square Mall, Quinze Canton']]
+        .map(([ic, b, t]) => `<div>${icon(ic)}<p><b>${b}</b><span>${t}</span></p></div>`).join('');
+    S.homeCats = ({ root }) => CATS.map((c, i) => `<a class="cat-t" href="${root}${catHref(c).replace('&', '&amp;')}" data-r style="--i:${i % 5}">${draw(c.icon, 'ci')}<b>${esc(c.n)}</b><span>${count(c.d, c.s)} products · from ${rs(fromPrice(c.d, c.s))}</span></a>`).join('');
+    const TIERS = [['all', 'All gaming PCs', ''], ['starter', 'Starter', '1080p'], ['mid', 'Mid-range', '1440p'], ['high', 'High-end', '1440p & 4K']];
+    S.gamingTabs = () => TIERS.map(([k, n, r], i) => `<button type="button" role="tab" id="gt-${k}" aria-controls="gp-${k}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${n}${r ? ` <small>${r}</small>` : ''}</button>`).join('');
+    S.gamingPanels = () => TIERS.map(([k], i) => {
+        const list = gamingPCs.filter(p => k === 'all' || tierOf(p) === k).sort((a, b) => shelfFirst(a, b) || a.price - b.price).slice(0, 10);
+        return i ? `<div class="gpan" role="tabpanel" id="gp-${k}" aria-labelledby="gt-${k}" hidden data-ids="${list.map(p => p.id).join(',')}"></div>`
+            : `<div class="gpan" role="tabpanel" id="gp-${k}" aria-labelledby="gt-${k}">${rail(list)}</div>`;
+    }).join('');
+    S.homeDeals = () => rail(deals.slice(0, 10), 'r-deals', { showSave: 1 });
+    S.dealCount = () => deals.length;
+    S.dealMax = () => off(deals[0]);
     const SVC = [
         ['Laptop and PC repairs', 'Screens, keyboards, batteries, charging ports, overheating and slow machines, plus SSD and memory upgrades. Bring it in or open a ticket first so we know what to expect.'],
         ['Hydrogel screen protection', 'Self-healing hydrogel film cut to fit the screen of your phone, tablet or laptop.'],
@@ -67,6 +100,7 @@ export function makeSections(P, TT) {
     S.shopStock = () => Object.entries(STOCK).map(([k, v]) => `<label class="chk"><input type="checkbox" value="${k}"> ${v[0]}<small>${P.filter(p => p.stock === k).length}</small></label>`).join('');
     S.shopBrands = () => { const bc = {}; P.forEach(p => { if (p.brand) bc[p.brand] = (bc[p.brand] || 0) + 1; }); return Object.entries(bc).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([b, n]) => `<label class="chk"><input type="checkbox" value="${esc(b)}"> ${esc(b)}<small>${n}</small></label>`).join(''); };
     S.shopGrid = () => featured(P).slice(0, 24).map((p, i) => card(p, { r: 1, i: i % 4, eager: i < 4 })).join('');
+    S.shopChips = () => chips('', '', count);
     S.shopCount = () => `<b>${P.length}</b> products · ${inStock} on the shelf`;
 
     /* ------------------------------------------------------------- builder */

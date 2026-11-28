@@ -15,7 +15,7 @@ export const imgSrc = (f, small) => `${ROOT}assets/img/p/` + (small ? f.replace(
 /* ------------------------------------------------------------------ departments */
 export const DEPTS = [
     { k: 'laptops', n: 'Laptops', d: 'Dell, HP, ASUS, Lenovo, Acer and MSI, for school, office and gaming.', icon: 'laptop' },
-    { k: 'gaming', n: 'Gaming', d: 'Ready-built gaming towers and complete sets, controllers, chairs and desks.', icon: 'tower', subs: { towers: 'Gaming towers', sets: 'Complete sets', consoles: 'Controllers & wheels', chairs: 'Chairs & desks' } },
+    { k: 'gaming', n: 'Gaming', d: 'Ready-built gaming PCs and complete sets, controllers, chairs and desks.', icon: 'tower', subs: { pcs: 'Gaming PCs', towers: 'Gaming towers', sets: 'Complete sets with screen', consoles: 'Controllers & wheels', chairs: 'Chairs & desks' } },
     { k: 'desktops', n: 'Desktops', d: 'Office PCs and complete sets, all-in-ones, mini PCs and servers.', icon: 'desktop', subs: { servers: 'Servers' } },
     { k: 'components', n: 'Components', d: 'Every part for a build or an upgrade, checked to fit before you pay.', icon: 'gpu', subs: { cpu: 'Processors', motherboard: 'Motherboards', ram: 'Memory', gpu: 'Graphics cards', storage: 'Storage', psu: 'Power supplies', cooler: 'CPU coolers', fans: 'Case fans', case: 'Cases' } },
     { k: 'monitors', n: 'Monitors', d: 'Office screens to 240 Hz OLED.', icon: 'monitor' },
@@ -26,6 +26,33 @@ export const DEPTS = [
     { k: 'renewed', n: 'Renewed', d: 'Business-grade PCs and laptops, tested in our workshop.', icon: 'desktop', subs: { desktops: 'Renewed desktops', laptops: 'Renewed laptops', servers: 'Renewed servers' } }
 ];
 export const DEPT = Object.fromEntries(DEPTS.map(d => [d.k, d]));
+// sub-departments that group others ("Gaming PCs" = towers + complete sets)
+export const VSUB = { pcs: ['towers', 'sets'] };
+export const subOk = (p, s) => !s || p.sub === s || (VSUB[s] || []).includes(p.sub);
+// the store's main categories, in the order shoppers look for them (header, menu, home page)
+export const CATS = [
+    { n: 'Gaming PCs', d: 'gaming', s: 'pcs', icon: 'tower' },
+    { n: 'Laptops', d: 'laptops', icon: 'laptop' },
+    { n: 'Components', d: 'components', icon: 'gpu' },
+    { n: 'Monitors', d: 'monitors', icon: 'monitor' },
+    { n: 'Desktops', d: 'desktops', icon: 'desktop' },
+    { n: 'Accessories', d: 'accessories', icon: 'headset' },
+    { n: 'Networking', d: 'networking', icon: 'router' },
+    { n: 'Power & UPS', d: 'power', icon: 'ups' },
+    { n: 'Printers', d: 'printers', icon: 'printer' },
+    { n: 'Renewed', d: 'renewed', icon: 'desktop' }
+];
+export const catHref = c => `shop.html?d=${c.d}${c.s ? '&s=' + c.s : ''}`;
+// the chip row on the shop: the main categories, or the sub-departments of the one you are in
+export function chips(d, s, count) {
+    const chip = (dd, ss, label, n, on) => `<button type="button" data-d="${dd}" data-s="${ss}"${on ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"'}>${esc(label)}${n != null ? ` <small>${n}</small>` : ''}</button>`;
+    const dep = DEPT[d];
+    if (dep && dep.subs) {
+        const subs = Object.entries(dep.subs).filter(([k]) => count(d, k));
+        return chip('', '', 'All categories', null, false) + chip(d, '', `All ${dep.n.toLowerCase()}`, count(d), !s) + subs.map(([k, n]) => chip(d, k, n, count(d, k), s === k)).join('');
+    }
+    return CATS.map(c => chip(c.d, c.s || '', c.n, count(c.d, c.s), d === c.d && (s || '') === (c.s || ''))).join('');
+}
 export const STOCK = {
     in: ['In stock', 'On the shelf in Vacoas'],
     low: ['Few left', 'Only a few on the shelf'],

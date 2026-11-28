@@ -1,11 +1,12 @@
 /* Shop: departments, filters, search and sort. The state lives in the address bar, so a filtered
    list can be shared or bookmarked. The first 24 products are already in the HTML. */
 import { $, $$, on, P, ROOT, store, reduced, count, search, wa } from '../core.js';
-import { esc, rs, icon, card, DEPTS, DEPT, STOCK } from '../render.js';
+import { esc, rs, icon, card, chips, DEPTS, DEPT, STOCK, subOk } from '../render.js';
 import { reveal, images, swapGrid } from '../fx/motion.js';
 
 const PAGE = 24;
 const rank = { in: 0, low: 1, order: 2 };
+const pcFirst = p => (p.dept === 'gaming' && !['towers', 'sets'].includes(p.sub) ? 1 : 0);
 
 export default function shop() {
     const html = document.documentElement;
@@ -27,7 +28,7 @@ export default function shop() {
 
     let qKey = null, qSet = null;
     const textOk = p => { if (!S.q) return true; if (qKey !== S.q) { qKey = S.q; qSet = new Set(search(S.q, 1000).map(x => x.id)); } return qSet.has(p.id); };
-    const inDept = p => (!S.d || p.dept === S.d) && (!S.s || p.sub === S.s);
+    const inDept = p => (!S.d || p.dept === S.d) && subOk(p, S.s);
     const priceOk = p => (!S.min || p.price >= S.min) && (!S.max || p.price <= S.max);
     const stockOk = p => !S.st.length || S.st.includes(p.stock);
     const brandOk = p => !S.b.length || S.b.includes(p.brand);
@@ -36,7 +37,7 @@ export default function shop() {
         const r = P.filter(p => inDept(p) && textOk(p) && priceOk(p) && stockOk(p) && brandOk(p));
         if (S.sort === 'feat' && S.q) { const order = [...qSet]; return r.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id)); } // search relevance
         const by = {
-            feat: (a, b) => rank[a.stock] - rank[b.stock] || (b.photo ? 1 : 0) - (a.photo ? 1 : 0) || b.price - a.price,
+            feat: (a, b) => pcFirst(a) - pcFirst(b) || rank[a.stock] - rank[b.stock] || (b.photo ? 1 : 0) - (a.photo ? 1 : 0) || b.price - a.price,
             pa: (a, b) => a.price - b.price, pd: (a, b) => b.price - a.price, az: (a, b) => a.name.localeCompare(b.name),
             save: (a, b) => ((b.was || b.price) - b.price) - ((a.was || a.price) - a.price) || a.price - b.price
         }[S.sort];
@@ -56,6 +57,8 @@ export default function shop() {
         $('#lead').textContent = d ? d.d : S.q ? `Results from the shop's ${P.length} products.` : `${P.length} products from the shop's own stock, with the price you pay at the counter.`;
         $('#crumbs').innerHTML = `<a href="${ROOT}index.html">Home</a><span>${d || S.q ? `<a href="${ROOT}shop.html">Shop</a>` : 'Shop'}</span>${d ? `<span>${sub ? `<a href="${ROOT}shop.html?d=${S.d}">${esc(d.n)}</a>` : esc(d.n)}</span>` : ''}${sub ? `<span>${esc(sub)}</span>` : ''}`;
         document.title = `${sub || d?.n || (S.q ? `Search: ${S.q}` : 'Shop')} · Technotronics`;
+        $('#chips').innerHTML = chips(S.d, S.s, count);
+        $('#chips .on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
     }
 
     function filters() {
@@ -114,7 +117,9 @@ export default function shop() {
     const toTop = () => { const y = $('.shop').getBoundingClientRect().top + scrollY - 90; if (scrollY > y) scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' }); };
 
     /* events */
-    on($('#f-dept'), 'click', e => { const b = e.target.closest('[data-d]'); if (!b) return; S.d = b.dataset.d; S.s = b.dataset.s || ''; S.b = []; update(); toTop(); });
+    const pickDept = e => { const b = e.target.closest('[data-d]'); if (!b) return; S.d = b.dataset.d; S.s = b.dataset.s || ''; S.b = []; update(); toTop(); };
+    on($('#f-dept'), 'click', pickDept);
+    on($('#chips'), 'click', pickDept);
     on($('#f-stock'), 'change', () => { S.st = $$('#f-stock input:checked').map(i => i.value); update(); });
     on($('#f-brand'), 'change', () => { S.b = $$('#f-brand input:checked').map(i => i.value); update(); });
     let pt; const priceChange = () => { clearTimeout(pt); pt = setTimeout(() => { S.min = Math.max(0, Number($('#f-min').value)) || ''; S.max = Math.max(0, Number($('#f-max').value)) || ''; update(); }, 500); };

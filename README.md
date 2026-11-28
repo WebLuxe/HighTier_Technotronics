@@ -20,19 +20,19 @@ Add `?boot` to the home address to see the opening screen again (it shows once p
 
 ## The idea
 
-The current site copies a generic online-shop template: a strip of offers, a mega menu, department tiles, product rails and stat counters, one after the other. This one starts from what makes the shop different: **a counter in Vacoas with a workshop behind it**.
+A computer shop website that works the way shoppers expect, finished to a high standard. People arrive looking for a gaming PC, a laptop or a graphics card, so **every category is one click away from every page**, and the search is the biggest thing in the header.
 
-- **The home page is a landing page, not a catalogue.** Four moves and nothing else: a full-screen photo hero, one sentence about the shop, four chapters (Build, Shop, Repair, Business) that stack over each other as you scroll, and a "Come and see it" ending with address, live hours and WhatsApp.
-- **The catalogue lives in the Shop.** 358 products with filters, search and real prices, one click from every page. Gaming PCs and price drops are views of the shop (`shop.html?d=gaming`, `shop.html?sort=save`), not extra pages.
-- **Quiet chrome.** Logo, five links, search and cart. The header floats on the photo heroes and hides while you scroll down. On phones, one menu button opens a full-screen menu.
-- **Look:** near-black graphite and warm light grey, real photography, and the shop's own cyan (from the *TRONICS* half of their logo) used sparingly. Archivo (variable, up to 125 % wide) for headlines, JetBrains Mono for small labels. Both are hosted with the site.
+- **Header, on every page:** a slim info strip (free delivery over Rs 10,000, pay monthly, live open/closed, phone, WhatsApp), then logo, a large search bar, *Build a PC*, *Repairs* and the cart, then the category row: **Gaming PCs** first, Laptops, Components, Monitors, Desktops, Accessories, Networking, Power & UPS, Printers, Renewed, and *Price drops*. Categories with sub-departments open a drop-down (Components → Processors, Graphics cards, Motherboards…), by mouse or keyboard.
+- **On phones:** logo, menu and cart, the search bar right under them, and a row of category chips you can swipe (Gaming PCs first), so a gaming PC is one tap from the home page. The menu slides in from the side with every category and its sub-departments.
+- **One format everywhere:** every product appears in the same card (image on white, brand, name, key specs, stock, price, add to cart), and every block on the home page has the same head: a title, and "see all" on the right.
+- **Look:** near-black graphite and warm light grey, real photography, and the shop's own cyan (from the *TRONICS* half of their logo). Archivo (variable, up to 125 % wide) for headlines, JetBrains Mono for small labels. Both are hosted with the site.
 
 ## Pages ("tabs")
 
 | Page | What it is |
 |---|---|
-| `index.html` | **Home (landing page).** Photo hero ("Computers, built properly."), the shop in one sentence, four stacking chapters: Build your PC, Shop the shelves, Get it fixed, Equip the office. |
-| `shop.html` | All 358 products. Departments and sub-departments, availability, price and brand filters, search, sort, grid or list. Filters live in the address bar, so a filtered list can be shared (`shop.html?d=components&s=gpu`). |
+| `index.html` | **Home (the shop front).** Hero with *Shop gaming PCs* and *Build your PC*, two side panels (price drops, repairs), the reasons to buy here, **shop by category** (10 tiles), **gaming PCs by what they play** (Starter 1080p / Mid-range 1440p / High-end), **price drops**, and the services (PC Builder, repairs, IT for business). |
+| `shop.html` | All 358 products. A row of category chips at the top (the main categories, or the sub-departments of the one you are in: Gaming PCs → Gaming towers, Complete sets…), then departments, availability, price and brand filters, search, sort, grid or list. Filters live in the address bar, so a list can be shared: `shop.html?d=gaming&s=pcs` (gaming PCs), `shop.html?d=components&s=gpu` (graphics cards), `shop.html?sort=save` (price drops). |
 | `products/<id>.html` | **358 product pages**, each a real page with its own title, description, share picture and Google data. Gallery (zoom on desktop, swipe on phones), stock, quantity, cart, WhatsApp, call, delivery / pay monthly / warranty / collect, specifications, the shop's own posters, similar products. |
 | `builder.html` | Build a PC from the parts the shop stocks. It checks socket, DDR4/DDR5, built-in graphics and power supply headroom, greys out parts that don't fit and says why. Four ready builds, send on WhatsApp, add all to cart, or copy a link. |
 | `repairs.html` | Photo hero, services, a repair ticket that goes to WhatsApp or email with a reference, what happens next, questions. |
@@ -40,21 +40,20 @@ The current site copies a generic online-shop template: a strip of offers, a meg
 | `visit.html` | Address, hours (live), phones, map, the story since 2009, CIM Finance / Rogers Capital, delivery. |
 | `404.html`, `offline.html` | Not found; and the screen shown without signal for pages not opened before. |
 
-On every page: the header, search (press `/` or Ctrl K), the cart drawer that becomes a WhatsApp order, and the footer ("Come and see it" with address, live opening hours, WhatsApp, call and email).
+On every page: the store header, search (press `/` or Ctrl K), the cart drawer that becomes a WhatsApp order, and the footer ("Come and see it" with address, live opening hours, WhatsApp, call and email).
 
 ## Intro, transitions and motion
 
-- **Opening screen** (first visit, home page only, about a second): the TECHNOTRONICS wordmark fills with light as the page loads, then the screen lifts away and the hero photo settles while the headline rises line by line. It is part of the HTML, so it shows at once; a tap or any key skips it.
+- **Opening screen** (first visit, home page only, about a second): the TECHNOTRONICS wordmark fills with light as the page loads, then the screen lifts away and the hero photo settles while the headline rises line by line and the side panels follow. It is part of the HTML, so it shows at once; a tap or any key skips it.
 - **Page transitions** (Chrome, Edge, Safari 18.2+): the new page rises over the old one like a sheet, and comes down from the top when you go back. The header stays put. A tapped product photo grows into the product page and shrinks back into its card on the way back. Other browsers get a short dark shutter with the name of the page.
 - **Instant pages**: Chrome prepares the page under your mouse or finger before you click (speculation rules).
-- **On the home page**: the hero photo moves slower than the page and the headline fades as you leave it; the sentence about the shop lights up word by word as you read down; each chapter card stays in place and sinks back as the next one slides over it.
-- **Elsewhere**: headings rise word by word, cards reveal as you scroll, skeleton shimmer while product photos load, products fly into the cart, filtered grids glide to their new places.
+- **While you shop**: product rows slide sideways (arrows on desktop, swipe on phones), cards reveal as you scroll, skeleton shimmer while product photos load, products fly into the cart, filtered grids glide to their new places, the header hides while you scroll down and comes back as soon as you scroll up.
 - Everything turns off for visitors who ask their device for reduced motion.
 
 ## Phone and desktop
 
-- **Phone**: full-screen menu with large links, departments and WhatsApp / call buttons; filters in a side panel; a sticky "Add" bar on product pages and a build summary bar in the PC Builder; swipe through product photos; safe areas for notched phones; 16 px form fields so iPhones don't zoom.
-- **Desktop**: header links with a sliding underline, hover zoom on product photos, drag-to-scroll rails, keyboard shortcuts.
+- **Phone**: search bar always at the top, swipeable category chips, side menu with every category and sub-department, filters in a side panel, a sticky "Add" bar on product pages and a build summary bar in the PC Builder, swipe through product photos, safe areas for notched phones, 16 px form fields so iPhones don't zoom.
+- **Desktop**: category drop-downs, hover zoom on product photos, product rows with arrows, keyboard shortcuts (`/` to search).
 - **Installable** (manifest and icons) and **works offline**: pages already opened keep working without signal, and the cart is saved on the device.
 
 ## Measured quality
@@ -63,14 +62,16 @@ Lighthouse (mobile, throttled, served compressed as on GitHub Pages):
 
 | Page | Performance | Accessibility | Best practices | Largest paint | Layout shift |
 |---|---|---|---|---|---|
-| Home | 96 | 100 | 100 | 2.7 s | 0 |
-| Business | 99 | 100 | 100 | 2.1 s | 0 |
-| Repairs | 98 | 100 | 100 | 2.4 s | 0 |
+| Home | 95 | 100 | 100 | 2.9 s | 0 |
 | Shop | 97 | 100 | 100 | 2.5 s | 0 |
-| Product page | 97 | 100 | 100 | 2.3 s | 0 |
+| Product page | 98 | 100 | 100 | 2.3 s | 0 |
+| PC Builder | 99 | 100 | 100 | 2.2 s | 0 |
+| Repairs | 98 | 100 | 100 | 2.4 s | 0 |
+| Business | 99 | 100 | 100 | 2.1 s | 0 |
+| Visit | 99 | 100 | 100 | 2.0 s | 0 |
 
 SEO reads 100 with `demo: false` (in demo mode it reads lower, because the demo deliberately asks search engines not to index it).
-axe accessibility checks: **0 violations** on every page, desktop and phone. Tested: 37 interaction checks (search, cart, header, menu, shop filters, product page, builder, forms), and no sideways scrolling on any page at phone or desktop size.
+axe accessibility checks: **0 violations** on every page, desktop and phone. Tested: 44 interaction checks (search, category drop-downs, Gaming PCs in one click or tap, gaming tabs, product rows, cart, shop chips, filters and sort, product page, builder, forms, phone menu), and no sideways scrolling on any page at phone or desktop size.
 
 **Google**: every product page has its own title, description, canonical address and share picture, with Product and Breadcrumb structured data; the home page describes the shop (ComputerStore, opening hours); `sitemap.xml` lists every public page.
 
@@ -84,7 +85,7 @@ What the site does **not** do: no star ratings, no review counts, no "73 people 
 
 ## Photos
 
-**Atmosphere photos** (home, repairs and business heroes) are from Unsplash, free for commercial use under the Unsplash License. They are not of the shop, so the site never says they are. Credits:
+**Atmosphere photos** (home hero and side panel, services, repairs and business heroes) are from Unsplash, free for commercial use under the Unsplash License. They are not of the shop, so the site never says they are. Credits:
 
 | File (`assets/img/ph/`) | Photographer |
 |---|---|
@@ -110,6 +111,7 @@ To add a clean product photo: put it in `assets/img/p/` (WebP, about 720 px, plu
 | The business: phones, WhatsApp, email, address, hours, delivery, finance, social links, web address, demo mode | `src/data/config.mjs` |
 | Products | `src/data/catalog.json` (one object per product, see below) |
 | Page text and layout | `src/pages/*.html` (one per page) and `src/layout/*.html` (head, header and menu, footer, overlays) |
+| The main categories (order and names in the header, menu and home page) | `CATS` in `src/js/render.js` |
 | Sections built from the catalogue (navigation, shop grid, product page, photos…) | `tools/sections.mjs` |
 | Styles | `src/scss/` (tokens and mixins in `_abstracts.scss`, then base, chrome, components, motion, and one file per page group in `pages/`) |
 | Behaviour | `src/js/` (`core.js`, `render.js` shared with the build, `ui/` cart, search, header and menu, forms, demo; `fx/` opening screen, transitions, motion; `pages/` one per page) |

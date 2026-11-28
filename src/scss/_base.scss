@@ -29,11 +29,11 @@
     --r-s: 6px;
     --gut: clamp(16px, 4vw, 48px);
     --max: 1380px;
-    --head: 72px;
+    --head: 120px;
     --tb: 0px;
     --safe-b: env(safe-area-inset-bottom, 0px);
     color-scheme: light;
-    @include below('md') { --head: 62px; }
+    @include below('md') { --head: 112px; }
 }
 
 // ---------------------------------------------------------------- reset

@@ -1,6 +1,6 @@
 /* Core: data, helpers, opening hours, links, search. */
 import TT from '../data/config.mjs';
-import { setRoot, rs, openAt, DEPT } from './render.js';
+import { setRoot, rs, openAt, DEPT, subOk } from './render.js';
 
 export { TT };
 export const P = window.TT_PRODUCTS || [];
@@ -25,7 +25,7 @@ export const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matc
 // modest phones and data-saver get lighter effects
 export const lowPower = (navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 3) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4 && !finePointer);
 
-export const count = (d, s) => P.filter(p => p.dept === d && (!s || p.sub === s)).length;
+export const count = (d, s) => P.filter(p => p.dept === d && subOk(p, s)).length;
 export const tel = n => 'tel:+230' + String(n).replace(/\D/g, '');
 export const wa = text => 'https://wa.me/' + TT.whatsapp + (text ? '?text=' + encodeURIComponent(text) : '');
 

@@ -74,14 +74,14 @@ html.vt-grid::view-transition-group(*) { animation-duration: .5s; animation-timi
     .ph .wrap > :nth-child(3), .phx .wrap > div:first-child > :nth-child(3) { animation-delay: .14s; }
     .ph .wrap > :nth-child(n+4), .phx .wrap > div:first-child > :nth-child(n+4) { animation-delay: .21s; }
     // home: the photo settles, the headline rises line by line, the rest follows
-    .hx-media img { animation: heroIn 2.2s cubic-bezier(.2, .6, .2, 1) both; }
-    .hx-h .ln > span { animation: lineIn 1.15s $ease both; }
-    .hx-h .ln:nth-child(2) > span { animation-delay: .09s; }
-    .hx-b, .hx-foot { animation: riseIn 1.1s .35s $ease both; }
-    .hx-foot { animation-delay: .5s; }
+    .hb-main .hb-media img { animation: heroIn 2.2s cubic-bezier(.2, .6, .2, 1) both; }
+    .hb-h .ln > span { animation: lineIn 1.15s $ease both; }
+    .hb-h .ln:nth-child(2) > span { animation-delay: .09s; }
+    .hb-main .kick, .hb-p, .hb-cta { animation: riseIn 1.1s .3s $ease both; }
+    .hb-side { animation: riseIn 1.1s .4s $ease both; } .hb-rep { animation-delay: .5s; }
 }
 // while the opening screen is up, the entrances wait, then play as it lifts
-html.tt-boot :is(.hx, .ph, .phx) * { animation-play-state: paused !important; }
+html.tt-boot :is(.hb, .ph, .phx), html.tt-boot :is(.hb, .ph, .phx) * { animation-play-state: paused !important; }
 
 // ---------------------------------------------------------------- scroll reveals (only when JS runs, so content never hides without it)
 .js {
